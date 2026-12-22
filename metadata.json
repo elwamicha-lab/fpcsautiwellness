@@ -1,0 +1,6 @@
+{
+  "name": "[WORKING TITLE] — Women's Health & Community Support",
+  "description": "Mobile-first women's health, symptom guidance, and peer community support prototype for adult women in Kenya.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
