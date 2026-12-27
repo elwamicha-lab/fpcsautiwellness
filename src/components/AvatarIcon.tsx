@@ -9,12 +9,12 @@ export const AVATAR_OPTIONS: {
   fg: string;
   ring: string;
 }[] = [
-  { id: 'acacia', labelEn: 'Acacia', labelSw: 'Mgunga', bg: '#E9F0EB', fg: '#3A2A33', ring: '#8FA89A' },
-  { id: 'sunbird', labelEn: 'Sunbird', labelSw: 'Ndege', bg: '#F6E3DE', fg: '#6B2D5C', ring: '#D9B6AE' },
-  { id: 'lotus', labelEn: 'Lotus', labelSw: 'Ua', bg: '#F6E3DE', fg: '#A4513F', ring: '#D9B6AE' },
-  { id: 'river', labelEn: 'River', labelSw: 'Mto', bg: '#E9F0EB', fg: '#3A2A33', ring: '#8FA89A' },
-  { id: 'hills', labelEn: 'Hills', labelSw: 'Milima', bg: '#ECE8F1', fg: '#534766', ring: '#B8AFC4' },
-  { id: 'moon', labelEn: 'Moon', labelSw: 'Mwezi', bg: '#EFEBE7', fg: '#3A2A33', ring: '#C9BFC4' },
+  { id: 'acacia', labelEn: 'Acacia', labelSw: 'Mgunga', bg: '#EBEFE9', fg: '#2B211D', ring: '#8FA89A' },
+  { id: 'sunbird', labelEn: 'Sunbird', labelSw: 'Ndege', bg: '#F1DFD5', fg: '#9A4A32', ring: '#E6D8CC' },
+  { id: 'lotus', labelEn: 'Lotus', labelSw: 'Ua', bg: '#F1DFD5', fg: '#7A3824', ring: '#E2B04A' },
+  { id: 'river', labelEn: 'River', labelSw: 'Mto', bg: '#EBEFE9', fg: '#2B211D', ring: '#8FA89A' },
+  { id: 'hills', labelEn: 'Hills', labelSw: 'Milima', bg: '#ECE8F1', fg: '#2B211D', ring: '#B8AFC4' },
+  { id: 'moon', labelEn: 'Moon', labelSw: 'Mwezi', bg: '#F1DFD5', fg: '#2B211D', ring: '#E6D8CC' },
 ];
 
 export const AvatarIcon: React.FC<{

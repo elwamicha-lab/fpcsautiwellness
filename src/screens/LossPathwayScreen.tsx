@@ -5,6 +5,7 @@ import {
   Heart,
   HeartHandshake,
   Lock,
+  Phone,
   Plus,
   Share2,
   Users,
@@ -20,11 +21,13 @@ import {
 } from '../types/app';
 import { TRANSLATIONS } from '../config/translations';
 import { LOSS_MOOD_PALETTE } from '../config/theme';
+import { SAUTILUME_PHOTOS } from '../config/photos';
 import {
   BotanicalAccent,
   CalmEmptyIllustration,
   CurvedDivider,
 } from '../components/Illustrations';
+import { SafePhoto } from '../components/SautiLumeBrand';
 import { ThreeBreathingOrb } from '../components/ThreeBreathingOrb';
 import { ReadAloudButton, VoiceInputButton } from '../components/AccessibilityControls';
 
@@ -101,23 +104,17 @@ export const LossPathwayScreen: React.FC<LossPathwayScreenProps> = ({
     setSharedPerson('');
   };
 
-  // Muted palette strictly for Pregnancy Loss Pathway (lavender-grey #B8AFC4, sage #8FA89A, cream #FBF6F1 — no terracotta)
   const mutedCardStyle: React.CSSProperties = {
-    backgroundColor: LOSS_MOOD_PALETTE.surface,
+    backgroundColor: '#FFFCF8',
     borderColor: LOSS_MOOD_PALETTE.border,
-    boxShadow: '0 2px 12px rgba(58, 42, 51, 0.04)',
   };
 
-  // High-contrast warning signs kept clearly visible on every view of the loss pathway
   const WarningSignsBanner = (
-    <div
-      className="rounded-3xl border-2 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-      style={{ backgroundColor: '#FBF6F1', borderColor: '#B3261E' }}
-    >
+    <div className="rounded-[22px] border-[1.5px] border-[#2B211D] bg-[#F1DFD5] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div className="flex items-start gap-3">
-        <AlertTriangle className="w-5 h-5 text-[#B3261E] shrink-0 mt-0.5" />
-        <div className="text-base text-[#3A2A33] leading-relaxed">
-          <span className="font-semibold text-[#B3261E]">
+        <AlertTriangle className="w-5 h-5 text-[#2B211D] shrink-0 mt-0.5" />
+        <div className="text-[15px] text-[#2B211D] leading-[1.5]">
+          <span className="font-bold">
             {isSw ? 'Dalili za hatari baada ya kupoteza mimba:' : 'Recovery warning signs:'}
           </span>{' '}
           {isSw
@@ -128,39 +125,50 @@ export const LossPathwayScreen: React.FC<LossPathwayScreenProps> = ({
       <button
         type="button"
         onClick={onGetHelpNow}
-        className="min-h-[44px] px-5 py-2 rounded-full bg-[#B3261E] text-[#FBF6F1] text-sm font-semibold shrink-0"
+        className="min-h-[44px] px-5 py-2 rounded-full bg-[#2B211D] hover:bg-[#1A1310] text-white text-sm font-bold shrink-0 inline-flex items-center justify-center gap-1.5"
       >
-        {t.common.getHelpNow}
+        <Phone className="w-4 h-4 text-[#E2B04A]" />
+        <span>{t.common.getHelpNow}</span>
       </button>
     </div>
   );
 
   if (!lossState.recorded && !entryDeclined) {
     return (
-      <div className="max-w-2xl mx-auto space-y-8">
+      <div className="max-w-2xl mx-auto space-y-5">
         {WarningSignsBanner}
-        <div className="rounded-3xl border p-7 sm:p-9 space-y-6" style={mutedCardStyle}>
+        <div className="rounded-[22px] border p-5 sm:p-8 space-y-5" style={mutedCardStyle}>
+          <SafePhoto
+            src={SAUTILUME_PHOTOS.healing}
+            alt={
+              isSw
+                ? 'Mwanamke wa Kenya akiwa na kikombe cha chai karibu na mwanga tulivu'
+                : 'A Kenyan woman resting calmly with warm tea in soft light'
+            }
+            className="w-full h-56 sm:h-64"
+            roundedClass="rounded-[22px]"
+            imgClassName="object-cover object-center"
+          />
+
           <div className="flex items-center justify-between">
-            <div
-              className="w-12 h-12 rounded-full flex items-center justify-center"
-              style={{ backgroundColor: '#FBF6F1', color: LOSS_MOOD_PALETTE.primary }}
-            >
-              <Heart className="w-6 h-6" />
+            <div className="w-10 h-10 rounded-[12px] bg-[#F1EDE8] text-[#534766] flex items-center justify-center">
+              <Heart className="w-5 h-5 stroke-[1.75]" />
             </div>
-            <BotanicalAccent muted className="w-14 h-14" />
+            <BotanicalAccent muted className="w-12 h-12" />
           </div>
 
-          <CalmEmptyIllustration muted className="w-40 h-28 mx-auto" />
-
-          <h1
-            className="text-2xl sm:text-3xl font-semibold"
-            style={{ color: LOSS_MOOD_PALETTE.primary }}
-          >
-            {isSw
-              ? 'Je, ungependa msaada baada ya kupoteza mimba?'
-              : 'Would you like support after a loss?'}
+          <h1 className="font-display text-[30px] leading-[1.15] font-normal text-[#2B211D]">
+            {isSw ? (
+              <>
+                Msaada baada ya <em className="italic text-[#534766]">kupoteza mimba</em>
+              </>
+            ) : (
+              <>
+                Support after a <em className="italic text-[#534766]">loss</em>
+              </>
+            )}
           </h1>
-          <p className="text-base text-[#3A2A33] leading-relaxed">
+          <p className="text-[15.5px] text-[#2B211D] leading-[1.5]">
             {isSw
               ? 'Kila swali hapa linaweza kurukwa. Kupoteza mimba hakujawahi kuwa kosa lako. Ukirekodi hapa, tutaondoa mara moja maudhui yote ya ufuatiliaji wa ujauzito kwenye programu nzima.'
               : 'Every question here can be skipped. A pregnancy loss is never your fault. If you choose support here, all pregnancy-progress content and reminders are quietly removed across the entire app.'}
@@ -178,16 +186,14 @@ export const LossPathwayScreen: React.FC<LossPathwayScreenProps> = ({
             <button
               type="button"
               onClick={() => handleRecordLoss({})}
-              className="flex-1 min-h-[50px] px-6 py-3 rounded-full text-[#FBF6F1] text-base font-semibold"
-              style={{ backgroundColor: LOSS_MOOD_PALETTE.primary }}
+              className="flex-1 min-h-[48px] px-6 py-3 rounded-full bg-[#534766] hover:bg-[#413752] text-white text-[15.5px] font-bold"
             >
               {isSw ? 'Ndiyo, nionyeshe msaada wa kupoteza mimba' : 'Yes, enter loss support space'}
             </button>
             <button
               type="button"
               onClick={() => setEntryDeclined(true)}
-              className="min-h-[50px] px-6 py-3 rounded-full border bg-[#FBF6F1] text-base font-semibold text-[#3A2A33]"
-              style={{ borderColor: LOSS_MOOD_PALETTE.border }}
+              className="min-h-[48px] px-6 py-3 rounded-full border-[1.5px] border-[#534766] bg-transparent text-[#534766] hover:bg-[#F1EDE8] text-[15.5px] font-bold"
             >
               {isSw ? 'Si kwa sasa' : 'Not right now'}
             </button>
@@ -199,11 +205,11 @@ export const LossPathwayScreen: React.FC<LossPathwayScreenProps> = ({
 
   if (entryDeclined && !lossState.recorded) {
     return (
-      <div className="max-w-2xl mx-auto space-y-8">
+      <div className="max-w-2xl mx-auto space-y-5">
         {WarningSignsBanner}
-        <div className="rounded-3xl border p-7 space-y-5" style={mutedCardStyle}>
+        <div className="rounded-[22px] border p-7 space-y-5" style={mutedCardStyle}>
           <CalmEmptyIllustration muted />
-          <p className="text-base text-[#3A2A33] leading-relaxed text-center">
+          <p className="text-[15.5px] text-[#2B211D] leading-[1.5] text-center">
             {isSw
               ? 'Nafasi hii iko hapa wakati wowote utakapohitaji.'
               : 'This space is always here whenever you want it.'}
@@ -212,16 +218,14 @@ export const LossPathwayScreen: React.FC<LossPathwayScreenProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('home')}
-              className="min-h-[46px] px-6 py-2.5 rounded-full text-[#FBF6F1] text-base font-semibold"
-              style={{ backgroundColor: LOSS_MOOD_PALETTE.primary }}
+              className="min-h-[48px] px-6 py-2.5 rounded-full bg-[#534766] text-white text-[15px] font-bold"
             >
               {t.nav.home}
             </button>
             <button
               type="button"
               onClick={() => setEntryDeclined(false)}
-              className="min-h-[46px] px-6 py-2.5 rounded-full border bg-[#FBF6F1] text-base font-semibold text-[#3A2A33]"
-              style={{ borderColor: LOSS_MOOD_PALETTE.border }}
+              className="min-h-[48px] px-6 py-2.5 rounded-full border-[1.5px] border-[#534766] bg-transparent text-[#534766] text-[15px] font-bold"
             >
               {isSw ? 'Fungua nafasi ya kupoteza' : 'Open loss support'}
             </button>
@@ -232,19 +236,27 @@ export const LossPathwayScreen: React.FC<LossPathwayScreenProps> = ({
   }
 
   return (
-    <div className="max-w-3xl mx-auto space-y-8">
+    <div className="max-w-3xl mx-auto space-y-5">
       {WarningSignsBanner}
 
-      <div className="rounded-3xl border p-6 sm:p-8 space-y-3" style={mutedCardStyle}>
+      <div className="rounded-[22px] border p-5 sm:p-7 space-y-4" style={mutedCardStyle}>
+        <SafePhoto
+          src={SAUTILUME_PHOTOS.healing}
+          alt={
+            isSw
+              ? 'Mwanamke wa Kenya akiwa na kikombe cha chai karibu na mwanga tulivu'
+              : 'A Kenyan woman resting calmly with warm tea in soft light'
+          }
+          className="w-full h-52 sm:h-60"
+          roundedClass="rounded-[20px]"
+          imgClassName="object-cover object-center"
+        />
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-2">
-            <h1
-              className="text-2xl sm:text-3xl font-semibold"
-              style={{ color: LOSS_MOOD_PALETTE.primary }}
-            >
+            <h1 className="font-display text-[30px] leading-[1.15] font-normal text-[#2B211D]">
               {t.nav.lossPathway}
             </h1>
-            <p className="text-base text-[#3A2A33] leading-relaxed">
+            <p className="text-[15.5px] text-[#6B5A52] leading-[1.5]">
               {isSw
                 ? 'Maudhui yote ya ufuatiliaji wa ujauzito yameondolewa. Kila sehemu hapa ni ya hiari.'
                 : 'All pregnancy-progress content and reminders have been removed across the app. Every field below is optional.'}
@@ -267,23 +279,23 @@ export const LossPathwayScreen: React.FC<LossPathwayScreenProps> = ({
       <ThreeBreathingOrb language={language} muted />
 
       {/* Type of loss & Stage (skippable) */}
-      <section className="rounded-3xl border p-6 sm:p-8 space-y-6" style={mutedCardStyle}>
+      <section className="rounded-[22px] border p-5 sm:p-7 space-y-5" style={mutedCardStyle}>
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold text-[#3A2A33]">
+            <h2 className="font-display text-[19px] font-semibold text-[#2B211D]">
               {isSw ? 'Aina ya kupoteza (hiari)' : 'Type of loss (optional — skip anytime)'}
             </h2>
             {lossState.lossType && (
               <button
                 type="button"
                 onClick={() => handleRecordLoss({ lossType: undefined })}
-                className="text-sm text-[#5B5263] hover:text-[#3A2A33] min-h-[40px] px-3"
+                className="text-sm font-semibold text-[#6B5A52] hover:text-[#2B211D] min-h-[44px] px-3"
               >
                 {t.common.skip}
               </button>
             )}
           </div>
-          <div className="flex flex-wrap gap-2.5">
+          <div className="flex flex-wrap gap-2">
             {LOSS_TYPES.map((lt) => {
               const active = lossState.lossType === lt.id;
               return (
@@ -291,12 +303,11 @@ export const LossPathwayScreen: React.FC<LossPathwayScreenProps> = ({
                   key={lt.id}
                   type="button"
                   onClick={() => handleRecordLoss({ lossType: lt.id })}
-                  className="min-h-[42px] px-4 py-1.5 rounded-full text-sm font-semibold border"
-                  style={{
-                    backgroundColor: active ? LOSS_MOOD_PALETTE.primary : '#FBF6F1',
-                    borderColor: active ? LOSS_MOOD_PALETTE.primary : LOSS_MOOD_PALETTE.border,
-                    color: active ? '#FBF6F1' : '#3A2A33',
-                  }}
+                  className={`min-h-[44px] px-4 py-1.5 rounded-full text-sm font-bold border ${
+                    active
+                      ? 'bg-[#534766] border-[#534766] text-white'
+                      : 'bg-[#FFFCF8] border-[#E0D8D2] text-[#2B211D]'
+                  }`}
                 >
                   {isSw ? lt.sw : lt.en}
                 </button>
@@ -308,10 +319,10 @@ export const LossPathwayScreen: React.FC<LossPathwayScreenProps> = ({
         <CurvedDivider muted />
 
         <div className="space-y-3">
-          <h2 className="text-lg font-semibold text-[#3A2A33]">
+          <h2 className="font-display text-[19px] font-semibold text-[#2B211D]">
             {isSw ? 'Hatua uliyopo sasa (hiari)' : 'Where you are right now (optional)'}
           </h2>
-          <div className="flex flex-wrap gap-2.5">
+          <div className="flex flex-wrap gap-2">
             {LOSS_STAGES.map((st) => {
               const active = lossState.stage === st.id;
               return (
@@ -319,12 +330,11 @@ export const LossPathwayScreen: React.FC<LossPathwayScreenProps> = ({
                   key={st.id}
                   type="button"
                   onClick={() => handleRecordLoss({ stage: st.id })}
-                  className="min-h-[42px] px-4 py-1.5 rounded-full text-sm font-semibold border"
-                  style={{
-                    backgroundColor: active ? LOSS_MOOD_PALETTE.sage : '#FBF6F1',
-                    borderColor: active ? LOSS_MOOD_PALETTE.sage : LOSS_MOOD_PALETTE.border,
-                    color: '#3A2A33',
-                  }}
+                  className={`min-h-[44px] px-4 py-1.5 rounded-full text-sm font-bold border ${
+                    active
+                      ? 'bg-[#EAF0EC] border-[#8FA89A] text-[#2B211D]'
+                      : 'bg-[#FFFCF8] border-[#E0D8D2] text-[#2B211D]'
+                  }`}
                 >
                   {isSw ? st.sw : st.en}
                 </button>
@@ -336,12 +346,12 @@ export const LossPathwayScreen: React.FC<LossPathwayScreenProps> = ({
         <CurvedDivider muted />
 
         <div className="space-y-3">
-          <h2 className="text-lg font-semibold text-[#3A2A33]">
+          <h2 className="font-display text-[19px] font-semibold text-[#2B211D]">
             {isSw
               ? 'Ungependa tufanye nini na tarehe ya kujifungua iliyotarajiwa'
               : 'What would you like to do with the due date'}
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             {(
               [
                 { id: 'keep_private', en: 'Keep it privately', sw: 'Hifadhi kwa siri' },
@@ -360,12 +370,11 @@ export const LossPathwayScreen: React.FC<LossPathwayScreenProps> = ({
                       dueDateValue: opt.id === 'delete' ? undefined : lossState.dueDateValue,
                     })
                   }
-                  className="min-h-[48px] px-4 py-2.5 rounded-full border text-sm font-semibold text-center"
-                  style={{
-                    backgroundColor: active ? LOSS_MOOD_PALETTE.primary : '#FBF6F1',
-                    borderColor: active ? LOSS_MOOD_PALETTE.primary : LOSS_MOOD_PALETTE.border,
-                    color: active ? '#FBF6F1' : '#3A2A33',
-                  }}
+                  className={`min-h-[48px] px-4 py-2.5 rounded-full border text-sm font-bold text-center ${
+                    active
+                      ? 'bg-[#534766] border-[#534766] text-white'
+                      : 'bg-[#FFFCF8] border-[#E0D8D2] text-[#2B211D]'
+                  }`}
                 >
                   {isSw ? opt.sw : opt.en}
                 </button>
@@ -376,7 +385,7 @@ export const LossPathwayScreen: React.FC<LossPathwayScreenProps> = ({
           {(lossState.dueDateChoice === 'keep_private' ||
             lossState.dueDateChoice === 'gentle_reminder') && (
             <div className="max-w-xs space-y-1.5 pt-1">
-              <label htmlFor="loss-due-date" className="block text-sm text-[#5B5263]">
+              <label htmlFor="loss-due-date" className="block text-sm font-bold text-[#6B5A52]">
                 {isSw ? 'Tarehe (kwa faragha yako)' : 'Date (kept private for you)'}
               </label>
               <input
@@ -384,8 +393,7 @@ export const LossPathwayScreen: React.FC<LossPathwayScreenProps> = ({
                 type="date"
                 value={lossState.dueDateValue ?? ''}
                 onChange={(e) => handleRecordLoss({ dueDateValue: e.target.value })}
-                className="w-full min-h-[46px] px-4 py-2 rounded-2xl border bg-[#FBF6F1] text-base tabular-nums text-[#3A2A33]"
-                style={{ borderColor: LOSS_MOOD_PALETTE.border }}
+                className="w-full min-h-[50px] px-4 py-2 rounded-[14px] border border-[#E0D8D2] bg-[#FFFCF8] text-[15.5px] tabular-nums text-[#2B211D]"
               />
             </div>
           )}
@@ -397,59 +405,56 @@ export const LossPathwayScreen: React.FC<LossPathwayScreenProps> = ({
         <button
           type="button"
           onClick={() => onNavigate('library', 'art-recovery-loss')}
-          className="min-h-[64px] p-5 rounded-3xl border text-left space-y-1"
-          style={{ backgroundColor: LOSS_MOOD_PALETTE.sageTint, borderColor: LOSS_MOOD_PALETTE.sage }}
+          className="min-h-[68px] p-5 rounded-[22px] border border-[#8FA89A] bg-[#EAF0EC] text-left space-y-1"
         >
-          <p className="text-base font-semibold text-[#3A2A33]">
+          <p className="text-[15.5px] font-bold text-[#2B211D]">
             {isSw ? 'Mwongozo wa kupona' : 'Recovery guidance'}
           </p>
-          <p className="text-sm text-[#5B5263]">
+          <p className="text-sm text-[#6B5A52]">
             {isSw ? 'Kupona kimwili na kihisia' : 'Physical and emotional care'}
           </p>
         </button>
         <button
           type="button"
           onClick={() => onNavigate('care')}
-          className="min-h-[64px] p-5 rounded-3xl border text-left space-y-1"
+          className="min-h-[68px] p-5 rounded-[22px] border text-left space-y-1"
           style={mutedCardStyle}
         >
-          <p className="text-base font-semibold text-[#3A2A33] flex items-center gap-1.5">
-            <HeartHandshake className="w-4 h-4" style={{ color: LOSS_MOOD_PALETTE.primary }} />
+          <p className="text-[15.5px] font-bold text-[#2B211D] flex items-center gap-1.5">
+            <HeartHandshake className="w-4 h-4 text-[#534766]" />
             <span>{isSw ? 'Pata mshauri' : 'Bereavement counselling'}</span>
           </p>
-          <p className="text-sm text-[#5B5263]">
+          <p className="text-sm text-[#6B5A52]">
             {isSw ? 'Washauri walioidhinishwa' : 'Accredited counsellors'}
           </p>
         </button>
         <button
           type="button"
           onClick={() => onNavigate('circles')}
-          className="min-h-[64px] p-5 rounded-3xl border text-left space-y-1"
-          style={{ backgroundColor: LOSS_MOOD_PALETTE.sageTint, borderColor: LOSS_MOOD_PALETTE.sage }}
+          className="min-h-[68px] p-5 rounded-[22px] border border-[#8FA89A] bg-[#EAF0EC] text-left space-y-1"
         >
-          <p className="text-base font-semibold text-[#3A2A33] flex items-center gap-1.5">
-            <Users className="w-4 h-4" style={{ color: LOSS_MOOD_PALETTE.primary }} />
+          <p className="text-[15.5px] font-bold text-[#2B211D] flex items-center gap-1.5">
+            <Users className="w-4 h-4 text-[#534766]" />
             <span>{isSw ? 'Mduara wa kupoteza mimba' : 'Loss support circle'}</span>
           </p>
-          <p className="text-sm text-[#5B5263]">
+          <p className="text-sm text-[#6B5A52]">
             {isSw ? 'Hakuna picha za watoto' : 'Protected peer group'}
           </p>
         </button>
       </div>
 
       {/* Private remembrance space */}
-      <section className="rounded-3xl border p-6 sm:p-8 space-y-6" style={mutedCardStyle}>
+      <section className="rounded-[22px] border p-5 sm:p-7 space-y-5" style={mutedCardStyle}>
         <div className="flex items-center gap-2.5">
-          <BookHeart className="w-5 h-5" style={{ color: LOSS_MOOD_PALETTE.primary }} />
-          <h2 className="text-xl font-semibold text-[#3A2A33]">
+          <BookHeart className="w-5 h-5 text-[#534766]" />
+          <h2 className="font-display text-[19px] font-semibold text-[#2B211D]">
             {isSw ? 'Nafasi ya siri ya kumbukumbu' : 'Private remembrance space'}
           </h2>
         </div>
 
         <form
           onSubmit={handleAddNote}
-          className="space-y-4 rounded-2xl p-5 border"
-          style={{ backgroundColor: '#FBF6F1', borderColor: LOSS_MOOD_PALETTE.border }}
+          className="space-y-4 rounded-[18px] p-4 sm:p-5 border border-[#E0D8D2] bg-[#F7F1EA]"
         >
           <input
             type="text"
@@ -458,8 +463,7 @@ export const LossPathwayScreen: React.FC<LossPathwayScreenProps> = ({
             placeholder={
               isSw ? 'Kichwa cha barua au kumbukumbu (hiari)' : 'Title of note or letter (optional)'
             }
-            className="w-full min-h-[46px] px-4 py-2 rounded-2xl border bg-[#FBF6F1] text-base text-[#3A2A33]"
-            style={{ borderColor: LOSS_MOOD_PALETTE.border }}
+            className="w-full min-h-[50px] px-4 py-2 rounded-[14px] border border-[#E0D8D2] bg-[#FFFCF8] text-[15.5px] text-[#2B211D]"
           />
           <div className="space-y-2">
             <textarea
@@ -471,8 +475,7 @@ export const LossPathwayScreen: React.FC<LossPathwayScreenProps> = ({
                   ? 'Andika barua, kumbukumbu, au hisia zako kwa nafasi yako mwenyewe...'
                   : 'Write a private note, letter, or memory in your own words...'
               }
-              className="w-full p-4 rounded-2xl border bg-[#FBF6F1] text-base text-[#3A2A33] leading-relaxed"
-              style={{ borderColor: LOSS_MOOD_PALETTE.border }}
+              className="w-full p-4 rounded-[14px] border border-[#E0D8D2] bg-[#FFFCF8] text-[15.5px] text-[#2B211D] leading-[1.5]"
             />
             <VoiceInputButton
               language={language}
@@ -482,16 +485,15 @@ export const LossPathwayScreen: React.FC<LossPathwayScreenProps> = ({
             />
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
             <button
               type="button"
               onClick={() => setNoteVis('private')}
-              className="min-h-[42px] px-4 py-1.5 rounded-full border text-sm font-semibold flex items-center gap-1.5"
-              style={{
-                backgroundColor: noteVis === 'private' ? LOSS_MOOD_PALETTE.primary : '#FBF6F1',
-                borderColor: LOSS_MOOD_PALETTE.border,
-                color: noteVis === 'private' ? '#FBF6F1' : '#3A2A33',
-              }}
+              className={`min-h-[44px] px-4 py-1.5 rounded-full border text-sm font-bold flex items-center gap-1.5 ${
+                noteVis === 'private'
+                  ? 'bg-[#534766] border-[#534766] text-white'
+                  : 'bg-[#FFFCF8] border-[#E0D8D2] text-[#2B211D]'
+              }`}
             >
               <Lock className="w-3.5 h-3.5" />
               <span>{isSw ? 'Siri (mimi pekee)' : 'Private (only me)'}</span>
@@ -499,12 +501,11 @@ export const LossPathwayScreen: React.FC<LossPathwayScreenProps> = ({
             <button
               type="button"
               onClick={() => setNoteVis('shared')}
-              className="min-h-[42px] px-4 py-1.5 rounded-full border text-sm font-semibold flex items-center gap-1.5"
-              style={{
-                backgroundColor: noteVis === 'shared' ? LOSS_MOOD_PALETTE.sage : '#FBF6F1',
-                borderColor: LOSS_MOOD_PALETTE.border,
-                color: '#3A2A33',
-              }}
+              className={`min-h-[44px] px-4 py-1.5 rounded-full border text-sm font-bold flex items-center gap-1.5 ${
+                noteVis === 'shared'
+                  ? 'bg-[#EAF0EC] border-[#8FA89A] text-[#2B211D]'
+                  : 'bg-[#FFFCF8] border-[#E0D8D2] text-[#2B211D]'
+              }`}
             >
               <Share2 className="w-3.5 h-3.5" />
               <span>{isSw ? 'Shiriki na mtu aliyealikwa' : 'Share with an invited person'}</span>
@@ -519,32 +520,29 @@ export const LossPathwayScreen: React.FC<LossPathwayScreenProps> = ({
               placeholder={
                 isSw ? 'Jina la mtu aliyealikwa (mf. Dada au Mwenzi)' : 'Invited person name (e.g. Partner or Sister)'
               }
-              className="w-full min-h-[46px] px-4 py-2 rounded-2xl border bg-[#FBF6F1] text-base text-[#3A2A33]"
-              style={{ borderColor: LOSS_MOOD_PALETTE.border }}
+              className="w-full min-h-[50px] px-4 py-2 rounded-[14px] border border-[#E0D8D2] bg-[#FFFCF8] text-[15.5px] text-[#2B211D]"
             />
           )}
 
           <button
             type="submit"
             disabled={!noteBody.trim()}
-            className="min-h-[46px] px-6 py-2.5 rounded-full disabled:opacity-45 text-[#FBF6F1] text-base font-semibold inline-flex items-center gap-1.5"
-            style={{ backgroundColor: LOSS_MOOD_PALETTE.primary }}
+            className="min-h-[48px] px-6 py-2.5 rounded-full bg-[#534766] hover:bg-[#413752] disabled:opacity-45 text-white text-[15.5px] font-bold inline-flex items-center gap-1.5"
           >
             <Plus className="w-4 h-4" />
             <span>{isSw ? 'Hifadhi kumbukumbu' : 'Save note'}</span>
           </button>
         </form>
 
-        <div className="space-y-4">
+        <div className="space-y-3">
           {lossState.remembranceNotes.map((note) => (
             <div
               key={note.id}
-              className="p-5 rounded-2xl border space-y-2"
-              style={{ backgroundColor: '#FBF6F1', borderColor: LOSS_MOOD_PALETTE.border }}
+              className="p-4 sm:p-5 rounded-[18px] border border-[#E0D8D2] bg-[#F7F1EA] space-y-2"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-base font-semibold text-[#3A2A33]">{note.title}</p>
-                <span className="text-sm text-[#5B5263] tabular-nums">
+                <p className="text-[15.5px] font-bold text-[#2B211D]">{note.title}</p>
+                <span className="text-sm text-[#6B5A52] tabular-nums">
                   {note.visibility === 'private'
                     ? isSw
                       ? 'Siri'
@@ -553,7 +551,7 @@ export const LossPathwayScreen: React.FC<LossPathwayScreenProps> = ({
                   · {note.createdAt}
                 </span>
               </div>
-              <p className="text-base text-[#3A2A33] whitespace-pre-wrap leading-relaxed">
+              <p className="text-[15.5px] text-[#2B211D] whitespace-pre-wrap leading-[1.5]">
                 {note.content}
               </p>
               <ReadAloudButton language={language} text={`${note.title}. ${note.content}`} />

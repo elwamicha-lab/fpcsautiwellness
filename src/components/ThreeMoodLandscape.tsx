@@ -71,8 +71,8 @@ export const ThreeMoodLandscape: React.FC<ThreeMoodLandscapeProps> = ({
 
     const palette = APP_THEMES[theme];
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#FBF6F1');
-    scene.fog = new THREE.FogExp2('#FBF6F1', 0.038);
+    scene.background = new THREE.Color('#F7F1EA');
+    scene.fog = new THREE.FogExp2('#F7F1EA', 0.038);
 
     const envTexture = populateRoomEnvironment(renderer, scene);
 
@@ -210,9 +210,9 @@ export const ThreeMoodLandscape: React.FC<ThreeMoodLandscapeProps> = ({
       // Base pain/bleeding ring
       const bleedingColor =
         entry.bleeding === 'heavy'
-          ? '#B3261E'
+          ? '#2B211D'
           : entry.bleeding === 'moderate'
-          ? '#A4513F'
+          ? '#9A4A32'
           : entry.bleeding === 'light' || entry.bleeding === 'spotting'
           ? '#D6A49B'
           : '#8FA89A';
@@ -382,21 +382,14 @@ export const ThreeMoodLandscape: React.FC<ThreeMoodLandscapeProps> = ({
   return (
     <div className="space-y-3">
       <div
-        className="relative h-64 sm:h-72 rounded-2xl border overflow-hidden"
-        style={{
-          backgroundColor: '#FBF6F1',
-          borderColor: 'var(--theme-border)',
-        }}
+        className="relative h-64 sm:h-72 rounded-[18px] border border-[#E6D8CC] overflow-hidden bg-[#F7F1EA]"
       >
         <div ref={mountRef} className="w-full h-full" />
 
         <div className="absolute top-2.5 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
           <span
-            className="pointer-events-auto text-xs font-semibold px-3 py-1 rounded-full border text-[#3A2A33]"
-            style={{
-              backgroundColor: 'rgba(253, 248, 244, 0.94)',
-              borderColor: 'var(--theme-border)',
-            }}
+            className="pointer-events-auto text-xs font-bold px-3 py-1 rounded-full border border-[#E6D8CC] text-[#2B211D]"
+            style={{ backgroundColor: 'rgba(255, 252, 248, 0.94)' }}
           >
             {isSw
               ? 'Buruta kuzungusha · Gusa nguzo ya siku kuona maelezo'
@@ -409,11 +402,8 @@ export const ThreeMoodLandscape: React.FC<ThreeMoodLandscapeProps> = ({
               focusDateRef.current = null;
             }}
             aria-label={isSw ? 'Weka kamera upya' : 'Reset 3D view'}
-            className="pointer-events-auto min-w-[38px] min-h-[38px] rounded-full border flex items-center justify-center text-[#3A2A33]"
-            style={{
-              backgroundColor: 'rgba(253, 248, 244, 0.94)',
-              borderColor: 'var(--theme-border)',
-            }}
+            className="pointer-events-auto min-w-[38px] min-h-[38px] rounded-full border border-[#E6D8CC] flex items-center justify-center text-[#2B211D]"
+            style={{ backgroundColor: 'rgba(255, 252, 248, 0.94)' }}
           >
             <RotateCcw className="w-4 h-4" />
           </button>
@@ -421,19 +411,16 @@ export const ThreeMoodLandscape: React.FC<ThreeMoodLandscapeProps> = ({
       </div>
 
       {activeEntry && (
-        <div
-          className="rounded-2xl border bg-[#FBF6F1] p-4 flex flex-wrap items-center justify-between gap-3 text-sm"
-          style={{ borderColor: 'var(--theme-border)' }}
-        >
+        <div className="rounded-[18px] border border-[#E6D8CC] bg-[#F7F1EA] p-4 flex flex-wrap items-center justify-between gap-3 text-[14px]">
           <div>
-            <p className="font-semibold text-base text-[#3A2A33] tabular-nums">
+            <p className="font-bold text-[15.5px] text-[#2B211D] tabular-nums">
               {activeEntry.date}
             </p>
-            <p className="text-[#5C4752]">
+            <p className="text-[#6B5A52]">
               {isSw ? 'Chagua nguzo nyingine kwenye mandhari ya 3D kuchunguza siku zote.' : 'Tap another pillar in the 3D trail to compare days.'}
             </p>
           </div>
-          <div className="flex flex-wrap gap-4 text-[#3A2A33] tabular-nums">
+          <div className="flex flex-wrap gap-4 text-[#2B211D] tabular-nums">
             <span>
               {isSw ? 'Hisia' : 'Mood'}: <strong>{activeEntry.mood}/5</strong>
             </span>

@@ -9,7 +9,6 @@ import {
   ThemeChoice,
   TrackerEntry,
 } from '../types/app';
-import { URGENT_PALETTE } from '../config/theme';
 import {
   BotanicalAccent,
   CalmEmptyIllustration,
@@ -192,13 +191,10 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
     <div className="max-w-3xl mx-auto space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1
-            className="text-2xl sm:text-3xl font-semibold"
-            style={{ color: 'var(--theme-primary)' }}
-          >
+          <h1 className="text-[30px] leading-[1.15] font-semibold text-[#2B211D] font-display">
             {isSw ? 'Kifuatiliaji na shajara ya siri' : 'My tracker & private journal'}
           </h1>
-          <p className="text-base text-[#5C4752] mt-1 leading-relaxed">
+          <p className="text-[15.5px] text-[#6B5A52] mt-1 leading-[1.5]">
             {isSw
               ? 'Fuatilia hisia za siku 30, maumivu na mzunguko, au andika katika shajara yako ya siri.'
               : 'Track 30-day mood, pain, bleeding and sleep, or write in your PIN-protected private journal.'}
@@ -208,12 +204,11 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
         <button
           type="button"
           onClick={onToggleTracking}
-          className="min-h-[44px] px-5 py-2 rounded-full border text-sm font-semibold flex items-center gap-2 self-start"
-          style={{
-            backgroundColor: trackingEnabled ? 'var(--theme-surface-elevated)' : 'var(--theme-primary)',
-            borderColor: trackingEnabled ? 'var(--theme-border)' : 'var(--theme-primary)',
-            color: trackingEnabled ? '#3A2A33' : '#FBF6F1',
-          }}
+          className={`min-h-[44px] px-5 py-2 rounded-full border text-[14px] font-bold flex items-center gap-2 self-start ${
+            trackingEnabled
+              ? 'bg-[#FFFCF8] border-[#E6D8CC] text-[#2B211D] hover:bg-[#F1DFD5]'
+              : 'bg-[#9A4A32] border-[#9A4A32] text-white hover:bg-[#7A3824]'
+          }`}
         >
           <Power className="w-4 h-4" />
           <span>
@@ -235,12 +230,11 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
           role="tab"
           aria-selected={activeTab === 'mood'}
           onClick={() => setActiveTab('mood')}
-          className="min-h-[48px] px-5 py-2.5 rounded-full border text-base font-semibold"
-          style={{
-            backgroundColor: activeTab === 'mood' ? 'var(--theme-primary)' : '#FBF6F1',
-            borderColor: activeTab === 'mood' ? 'var(--theme-primary)' : 'var(--theme-border)',
-            color: activeTab === 'mood' ? '#FBF6F1' : '#3A2A33',
-          }}
+          className={`min-h-[48px] px-5 py-2.5 rounded-full border text-[15px] font-bold ${
+            activeTab === 'mood'
+              ? 'bg-[#9A4A32] border-[#9A4A32] text-white'
+              : 'bg-[#FFFCF8] border-[#E6D8CC] text-[#2B211D] hover:bg-[#F1DFD5]'
+          }`}
         >
           {isSw ? 'Kifuatiliaji cha hisia (Siku 30)' : 'Mood & cycle tracker'}
         </button>
@@ -249,12 +243,11 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
           role="tab"
           aria-selected={activeTab === 'journal'}
           onClick={() => setActiveTab('journal')}
-          className="min-h-[48px] px-5 py-2.5 rounded-full border text-base font-semibold flex items-center justify-center gap-2"
-          style={{
-            backgroundColor: activeTab === 'journal' ? 'var(--theme-primary)' : '#FBF6F1',
-            borderColor: activeTab === 'journal' ? 'var(--theme-primary)' : 'var(--theme-border)',
-            color: activeTab === 'journal' ? '#FBF6F1' : '#3A2A33',
-          }}
+          className={`min-h-[48px] px-5 py-2.5 rounded-full border text-[15px] font-bold flex items-center justify-center gap-2 ${
+            activeTab === 'journal'
+              ? 'bg-[#9A4A32] border-[#9A4A32] text-white'
+              : 'bg-[#FFFCF8] border-[#E6D8CC] text-[#2B211D] hover:bg-[#F1DFD5]'
+          }`}
         >
           <BookLock className="w-4 h-4" />
           <span>{isSw ? 'Shajara ya siri' : 'Private journal'}</span>
@@ -267,24 +260,16 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
           {appLockPin && !journalUnlocked ? (
             <form
               onSubmit={handleUnlockJournal}
-              className="rounded-3xl border p-6 sm:p-8 max-w-md mx-auto text-center space-y-5"
-              style={{
-                backgroundColor: 'var(--theme-surface)',
-                borderColor: 'var(--theme-border)',
-                boxShadow: 'var(--theme-shadow)',
-              }}
+              className="rounded-[22px] border border-[#E6D8CC] bg-[#FFFCF8] p-6 sm:p-8 max-w-md mx-auto text-center space-y-5"
             >
-              <div
-                className="w-12 h-12 rounded-full mx-auto flex items-center justify-center"
-                style={{ backgroundColor: '#FBF6F1', color: 'var(--theme-primary)' }}
-              >
+              <div className="w-12 h-12 rounded-[14px] bg-[#F1DFD5] text-[#9A4A32] mx-auto flex items-center justify-center">
                 <Lock className="w-6 h-6" />
               </div>
               <div className="space-y-1">
-                <h2 className="text-xl font-semibold text-[#3A2A33]">
+                <h2 className="text-[20px] font-semibold text-[#2B211D] font-display">
                   {isSw ? 'Shajara imefungwa kwa PIN' : 'Private journal locked'}
                 </h2>
-                <p className="text-sm text-[#5C4752]">
+                <p className="text-[14.5px] text-[#6B5A52]">
                   {isSw
                     ? 'Weka PIN yako ya tarakimu 4 kufungua shajara.'
                     : 'Enter your 4-digit PIN to read or add journal entries.'}
@@ -300,33 +285,25 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
                   setJournalPinInput(e.target.value.replace(/\D/g, '').slice(0, 4));
                 }}
                 placeholder="••••"
-                className="w-44 mx-auto block text-center tracking-widest min-h-[48px] px-4 py-2 rounded-2xl border bg-[#FBF6F1] text-lg tabular-nums"
-                style={{ borderColor: 'var(--theme-border)' }}
+                className="w-44 mx-auto block sl-input text-center tracking-widest min-h-[50px] px-4 py-2 text-lg tabular-nums text-[#2B211D]"
               />
               {journalPinError && (
-                <p className="text-sm font-semibold text-[#B3261E]">
+                <p className="text-[14px] font-bold text-[#7A3824]">
                   {isSw ? 'PIN si sahihi. Jaribu tena.' : 'Incorrect PIN. Please try again.'}
                 </p>
               )}
               <button
                 type="submit"
                 disabled={journalPinInput.length !== 4}
-                className="min-h-[48px] px-7 py-2.5 rounded-full disabled:opacity-45 text-[#FBF6F1] text-base font-semibold"
-                style={{ backgroundColor: 'var(--theme-primary)' }}
+                className="min-h-[48px] px-7 py-2.5 rounded-full disabled:opacity-45 bg-[#9A4A32] hover:bg-[#7A3824] text-white text-[15.5px] font-bold"
               >
                 {isSw ? 'Fungua shajara' : 'Unlock journal'}
               </button>
             </form>
           ) : (
             <>
-              <div
-                className="rounded-2xl border p-4 flex flex-wrap items-center justify-between gap-3"
-                style={{
-                  backgroundColor: 'var(--theme-secondary-tint)',
-                  borderColor: 'var(--theme-secondary)',
-                }}
-              >
-                <p className="text-sm text-[#3A2A33]">
+              <div className="rounded-[18px] border border-[#E6D8CC] bg-[#F1DFD5] p-4 flex flex-wrap items-center justify-between gap-3">
+                <p className="text-[14.5px] text-[#2B211D]">
                   {appLockPin
                     ? isSw
                       ? 'Shajara inalindwa na PIN yako ya tarakimu 4.'
@@ -339,10 +316,9 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
                   <button
                     type="button"
                     onClick={() => setJournalUnlocked(false)}
-                    className="min-h-[40px] px-4 py-1.5 rounded-full border bg-[#FBF6F1] text-sm font-semibold text-[#3A2A33] flex items-center gap-1.5"
-                    style={{ borderColor: 'var(--theme-border)' }}
+                    className="min-h-[44px] px-4 py-1.5 rounded-full border border-[#E6D8CC] bg-[#FFFCF8] text-[14px] font-bold text-[#2B211D] flex items-center gap-1.5"
                   >
-                    <Lock className="w-3.5 h-3.5" />
+                    <Lock className="w-3.5 h-3.5 text-[#9A4A32]" />
                     <span>{isSw ? 'Funga shajara' : 'Lock journal'}</span>
                   </button>
                 ) : (
@@ -350,8 +326,7 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
                     <button
                       type="button"
                       onClick={() => onNavigate('privacy')}
-                      className="min-h-[40px] px-4 py-1.5 rounded-full border bg-[#FBF6F1] text-sm font-semibold"
-                      style={{ borderColor: 'var(--theme-primary)', color: 'var(--theme-primary)' }}
+                      className="min-h-[44px] px-4 py-1.5 rounded-full border-[1.5px] border-[#9A4A32] bg-[#FFFCF8] text-[14px] font-bold text-[#7A3824]"
                     >
                       {isSw ? 'Weka PIN' : 'Set 4-digit PIN'}
                     </button>
@@ -362,20 +337,15 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
               {/* New Journal Entry Form */}
               <form
                 onSubmit={handleSaveJournal}
-                className="rounded-3xl border p-6 space-y-4"
-                style={{
-                  backgroundColor: 'var(--theme-surface)',
-                  borderColor: 'var(--theme-border)',
-                  boxShadow: 'var(--theme-shadow)',
-                }}
+                className="rounded-[22px] border border-[#E6D8CC] bg-[#FFFCF8] p-6 space-y-4"
               >
-                <h2 className="text-xl font-semibold text-[#3A2A33]">
+                <h2 className="text-[20px] font-semibold text-[#2B211D] font-display">
                   {isSw ? 'Andika kwenye shajara yako' : 'Write a private journal entry'}
                 </h2>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label htmlFor="jrn-date" className="block text-sm font-semibold text-[#3A2A33]">
+                    <label htmlFor="jrn-date" className="block text-[14px] font-bold text-[#2B211D]">
                       {isSw ? 'Tarehe' : 'Date'}
                     </label>
                     <input
@@ -383,21 +353,19 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
                       type="date"
                       value={journalDate}
                       onChange={(e) => setJournalDate(e.target.value)}
-                      className="w-full min-h-[48px] px-4 py-2 rounded-2xl border bg-[#FBF6F1] text-base tabular-nums"
-                      style={{ borderColor: 'var(--theme-border)' }}
+                      className="w-full sl-input min-h-[50px] px-4 py-2 text-[15.5px] tabular-nums text-[#2B211D]"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label htmlFor="jrn-folder" className="block text-sm font-semibold text-[#3A2A33]">
+                    <label htmlFor="jrn-folder" className="block text-[14px] font-bold text-[#2B211D]">
                       {isSw ? 'Folda / Lebo (hiari)' : 'Folder / Tag (optional)'}
                     </label>
                     <select
                       id="jrn-folder"
                       value={journalFolder}
                       onChange={(e) => setJournalFolder(e.target.value as JournalFolder | '')}
-                      className="w-full min-h-[48px] px-4 py-2 rounded-2xl border bg-[#FBF6F1] text-base text-[#3A2A33]"
-                      style={{ borderColor: 'var(--theme-border)' }}
+                      className="w-full sl-input min-h-[50px] px-4 py-2 text-[15.5px] text-[#2B211D]"
                     >
                       <option value="">{isSw ? 'Hakuna folda (Jumla)' : 'No folder (General)'}</option>
                       {JOURNAL_FOLDERS.map((f) => (
@@ -411,7 +379,7 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
 
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <label htmlFor="jrn-text" className="block text-sm font-semibold text-[#3A2A33]">
+                    <label htmlFor="jrn-text" className="block text-[14px] font-bold text-[#2B211D]">
                       {isSw ? 'Maelezo yako' : 'Your note'}
                     </label>
                     <VoiceInputButton
@@ -431,16 +399,14 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
                         ? 'Andika au zungumza hisia zako, dalili, au tafakari ya leo...'
                         : 'Write or speak whatever is on your mind today...'
                     }
-                    className="w-full p-4 rounded-2xl border bg-[#FBF6F1] text-base text-[#3A2A33] leading-relaxed"
-                    style={{ borderColor: 'var(--theme-border)' }}
+                    className="w-full sl-input p-4 text-[15.5px] text-[#2B211D] leading-[1.5]"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={!journalText.trim()}
-                  className="min-h-[48px] px-6 py-2.5 rounded-full disabled:opacity-45 text-[#FBF6F1] text-base font-semibold inline-flex items-center gap-2"
-                  style={{ backgroundColor: 'var(--theme-primary)' }}
+                  className="min-h-[50px] px-6 py-2.5 rounded-full disabled:opacity-45 bg-[#9A4A32] hover:bg-[#7A3824] text-white text-[15.5px] font-bold inline-flex items-center gap-2"
                 >
                   <Plus className="w-4 h-4" />
                   <span>{isSw ? 'Hifadhi kwenye shajara' : 'Save journal entry'}</span>
@@ -453,12 +419,11 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
                   <button
                     type="button"
                     onClick={() => setFolderFilter('all')}
-                    className="min-h-[40px] px-4 py-1.5 rounded-full border text-sm font-semibold"
-                    style={{
-                      backgroundColor: folderFilter === 'all' ? 'var(--theme-primary)' : '#FBF6F1',
-                      borderColor: folderFilter === 'all' ? 'var(--theme-primary)' : 'var(--theme-border)',
-                      color: folderFilter === 'all' ? '#FBF6F1' : '#3A2A33',
-                    }}
+                    className={`min-h-[42px] px-4 py-1.5 rounded-full border text-[14px] font-bold ${
+                      folderFilter === 'all'
+                        ? 'bg-[#9A4A32] border-[#9A4A32] text-white'
+                        : 'bg-[#FFFCF8] border-[#E6D8CC] text-[#2B211D] hover:bg-[#F1DFD5]'
+                    }`}
                   >
                     {isSw ? 'Zote' : 'All folders'}
                   </button>
@@ -469,12 +434,11 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
                         key={f.id}
                         type="button"
                         onClick={() => setFolderFilter(f.id)}
-                        className="min-h-[40px] px-4 py-1.5 rounded-full border text-sm font-semibold inline-flex items-center gap-1.5"
-                        style={{
-                          backgroundColor: active ? 'var(--theme-primary)' : '#FBF6F1',
-                          borderColor: active ? 'var(--theme-primary)' : 'var(--theme-border)',
-                          color: active ? '#FBF6F1' : '#3A2A33',
-                        }}
+                        className={`min-h-[42px] px-4 py-1.5 rounded-full border text-[14px] font-bold inline-flex items-center gap-1.5 ${
+                          active
+                            ? 'bg-[#9A4A32] border-[#9A4A32] text-white'
+                            : 'bg-[#FFFCF8] border-[#E6D8CC] text-[#2B211D] hover:bg-[#F1DFD5]'
+                        }`}
                       >
                         <Folder className="w-3.5 h-3.5" />
                         <span>{isSw ? f.sw : f.en}</span>
@@ -484,15 +448,9 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
                 </div>
 
                 {filteredJournal.length === 0 ? (
-                  <div
-                    className="rounded-3xl border p-8 text-center space-y-3"
-                    style={{
-                      backgroundColor: 'var(--theme-surface-elevated)',
-                      borderColor: 'var(--theme-border)',
-                    }}
-                  >
+                  <div className="rounded-[22px] border border-[#E6D8CC] bg-[#FFFCF8] p-8 text-center space-y-3">
                     <CalmEmptyIllustration />
-                    <p className="text-base text-[#5C4752]">
+                    <p className="text-[15.5px] text-[#6B5A52]">
                       {isSw
                         ? 'Hakuna maandishi katika folda hii bado.'
                         : 'No journal entries in this view yet.'}
@@ -503,26 +461,15 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
                     {filteredJournal.map((item) => (
                       <article
                         key={item.id}
-                        className="rounded-3xl border p-5 space-y-3"
-                        style={{
-                          backgroundColor: 'var(--theme-surface-elevated)',
-                          borderColor: 'var(--theme-border)',
-                          boxShadow: 'var(--theme-shadow)',
-                        }}
+                        className="rounded-[22px] border border-[#E6D8CC] bg-[#FFFCF8] p-5 space-y-3"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div className="flex items-center gap-2.5 text-sm">
-                            <span className="font-semibold text-[#3A2A33] tabular-nums">
+                          <div className="flex items-center gap-2.5 text-[14px]">
+                            <span className="font-bold text-[#2B211D] tabular-nums">
                               {item.date} · {item.createdAt}
                             </span>
                             {item.folder && (
-                              <span
-                                className="px-3 py-0.5 rounded-full text-xs font-semibold"
-                                style={{
-                                  backgroundColor: 'var(--theme-secondary-tint)',
-                                  color: '#3A2A33',
-                                }}
-                              >
+                              <span className="px-3 py-0.5 rounded-full text-[12.5px] font-bold bg-[#F1DFD5] text-[#7A3824]">
                                 {folderName(item.folder)}
                               </span>
                             )}
@@ -531,13 +478,13 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
                             type="button"
                             onClick={() => onDeleteJournalEntry(item.id)}
                             aria-label={isSw ? 'Futa kumbukumbu' : 'Delete entry'}
-                            className="min-w-[40px] min-h-[40px] rounded-full flex items-center justify-center text-[#B3261E] hover:bg-[#F6E4E1]"
+                            className="min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center text-[#7A3824] hover:bg-[#F1DFD5]"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
                         </div>
 
-                        <p className="text-base text-[#3A2A33] whitespace-pre-wrap leading-relaxed">
+                        <p className="text-[15.5px] text-[#2B211D] whitespace-pre-wrap leading-[1.5]">
                           {item.text}
                         </p>
 
@@ -551,18 +498,12 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
           )}
         </div>
       ) : !trackingEnabled ? (
-        <section
-          className="rounded-3xl border p-8 text-center space-y-4"
-          style={{
-            backgroundColor: 'var(--theme-surface-elevated)',
-            borderColor: 'var(--theme-border)',
-          }}
-        >
+        <section className="rounded-[22px] border border-[#E6D8CC] bg-[#FFFCF8] p-8 text-center space-y-4">
           <CalmEmptyIllustration />
-          <h2 className="text-xl font-semibold text-[#3A2A33]">
+          <h2 className="text-[20px] font-semibold text-[#2B211D] font-display">
             {isSw ? 'Ufuatiliaji umezimwa' : 'Tracking is turned off'}
           </h2>
-          <p className="text-base text-[#5C4752] leading-relaxed">
+          <p className="text-[15.5px] text-[#6B5A52] leading-[1.5]">
             {isSw
               ? 'Kumbukumbu zilizopo hazitaongezwa na vikumbusho vyote vimezimwa.'
               : 'No new logs or cycle estimates will appear until you turn tracking back on.'}
@@ -571,27 +512,18 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
       ) : (
         <>
           {!lossState.recorded && (
-            <section
-              className="rounded-3xl border p-5 flex items-center justify-between gap-4"
-              style={{
-                backgroundColor: 'var(--theme-secondary-tint)',
-                borderColor: 'var(--theme-secondary)',
-              }}
-            >
+            <section className="rounded-[22px] border border-[#E6D8CC] bg-[#F1DFD5] p-5 flex items-center justify-between gap-4">
               <div className="flex items-center gap-3.5">
-                <span
-                  className="w-11 h-11 rounded-full bg-[#FBF6F1] flex items-center justify-center shrink-0"
-                  style={{ color: 'var(--theme-primary)' }}
-                >
+                <span className="w-10 h-10 rounded-[12px] bg-[#FFFCF8] text-[#9A4A32] flex items-center justify-center shrink-0">
                   <Calendar className="w-5 h-5" />
                 </span>
                 <div>
-                  <p className="text-base font-semibold text-[#3A2A33]">
+                  <p className="text-[15.5px] font-bold text-[#2B211D]">
                     {isSw
                       ? 'Mzunguko unaofuata unakadiriwa: Siku 14 zijazo'
                       : 'Next period window: ~14 days away'}
                   </p>
-                  <p className="text-sm font-semibold" style={{ color: 'var(--theme-primary)' }}>
+                  <p className="text-[13.5px] font-bold text-[#9A4A32]">
                     {isSw ? 'Makadirio – si njia ya uzazi wa mpango' : 'Estimate – not contraception'}
                   </p>
                 </div>
@@ -601,60 +533,44 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
           )}
 
           {/* Circular Wellbeing Rings + 30-day SVG Chart */}
-          <section
-            className="rounded-3xl border p-6 space-y-5"
-            style={{
-              backgroundColor: 'var(--theme-surface)',
-              borderColor: 'var(--theme-border)',
-              boxShadow: 'var(--theme-shadow)',
-            }}
-          >
+          <section className="rounded-[22px] border border-[#E6D8CC] bg-[#FFFCF8] p-6 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-lg font-semibold text-[#3A2A33]">
+              <h2 className="text-[19px] font-semibold text-[#2B211D] font-display">
                 {isSw ? 'Mwenendo wa hisia na maumivu (Siku 30)' : '30-day mood & pain trend'}
               </h2>
               <div className="flex flex-wrap items-center gap-3">
-                <div
-                  className="inline-flex rounded-full border p-1 bg-[#FBF6F1]"
-                  style={{ borderColor: 'var(--theme-border)' }}
-                >
+                <div className="inline-flex rounded-full border border-[#E6D8CC] p-1 bg-[#F7F1EA]">
                   <button
                     type="button"
                     onClick={() => setChartMode('3d')}
-                    className="min-h-[38px] px-3.5 py-1 rounded-full text-xs sm:text-sm font-semibold"
-                    style={{
-                      backgroundColor: chartMode === '3d' ? 'var(--theme-primary)' : 'transparent',
-                      color: chartMode === '3d' ? '#FBF6F1' : '#3A2A33',
-                    }}
+                    className={`min-h-[38px] px-3.5 py-1 rounded-full text-[13px] font-bold ${
+                      chartMode === '3d'
+                        ? 'bg-[#9A4A32] text-white'
+                        : 'bg-transparent text-[#2B211D]'
+                    }`}
                   >
                     {isSw ? 'Mandhari ya 3D' : '3D Landscape'}
                   </button>
                   <button
                     type="button"
                     onClick={() => setChartMode('2d')}
-                    className="min-h-[38px] px-3.5 py-1 rounded-full text-xs sm:text-sm font-semibold"
-                    style={{
-                      backgroundColor: chartMode === '2d' ? 'var(--theme-primary)' : 'transparent',
-                      color: chartMode === '2d' ? '#FBF6F1' : '#3A2A33',
-                    }}
+                    className={`min-h-[38px] px-3.5 py-1 rounded-full text-[13px] font-bold ${
+                      chartMode === '2d'
+                        ? 'bg-[#9A4A32] text-white'
+                        : 'bg-transparent text-[#2B211D]'
+                    }`}
                   >
                     {isSw ? 'Chati ya 2D' : '2D Chart'}
                   </button>
                 </div>
 
-                <div className="flex items-center gap-4 text-sm text-[#5C4752]">
+                <div className="flex items-center gap-4 text-[13.5px] text-[#6B5A52]">
                   <span className="inline-flex items-center gap-2">
-                    <span
-                      className="w-3.5 h-1 rounded-full inline-block"
-                      style={{ backgroundColor: 'var(--theme-accent)' }}
-                    />
+                    <span className="w-3.5 h-1 rounded-full inline-block bg-[#7A3824]" />
                     {isSw ? 'Maumivu (0–10)' : 'Pain (0–10)'}
                   </span>
                   <span className="inline-flex items-center gap-2">
-                    <span
-                      className="w-3.5 h-1 rounded-full inline-block"
-                      style={{ backgroundColor: 'var(--theme-primary)' }}
-                    />
+                    <span className="w-3.5 h-1 rounded-full inline-block bg-[#9A4A32]" />
                     {isSw ? 'Hisia (1–5)' : 'Mood (1–5)'}
                   </span>
                 </div>
@@ -663,39 +579,33 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
 
             {chartData.length > 0 && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div
-                  className="rounded-2xl border bg-[#FBF6F1] p-4 flex items-center gap-4"
-                  style={{ borderColor: 'var(--theme-border)' }}
-                >
+                <div className="rounded-[18px] border border-[#E6D8CC] bg-[#F7F1EA] p-4 flex items-center gap-4">
                   <CircleProgressRing
                     progress={avgMood / 5}
                     size={54}
                     label={`${avgMood.toFixed(1)}`}
                   />
                   <div>
-                    <p className="text-sm font-semibold text-[#3A2A33]">
+                    <p className="text-[14.5px] font-bold text-[#2B211D]">
                       {isSw ? 'Wastani wa hisia' : 'Average mood'}
                     </p>
-                    <p className="text-sm text-[#5C4752]">
+                    <p className="text-[14px] text-[#6B5A52]">
                       {isSw ? `Siku ${chartData.length} zilizorekodiwa` : `${chartData.length} logged days (out of 5)`}
                     </p>
                   </div>
                 </div>
 
-                <div
-                  className="rounded-2xl border bg-[#FBF6F1] p-4 flex items-center gap-4"
-                  style={{ borderColor: 'var(--theme-border)' }}
-                >
+                <div className="rounded-[18px] border border-[#E6D8CC] bg-[#F7F1EA] p-4 flex items-center gap-4">
                   <CircleProgressRing
                     progress={avgEnergy / 5}
                     size={54}
                     label={`${avgEnergy.toFixed(1)}`}
                   />
                   <div>
-                    <p className="text-sm font-semibold text-[#3A2A33]">
+                    <p className="text-[14.5px] font-bold text-[#2B211D]">
                       {isSw ? 'Wastani wa nguvu' : 'Average energy'}
                     </p>
-                    <p className="text-sm text-[#5C4752]">
+                    <p className="text-[14px] text-[#6B5A52]">
                       {isSw ? 'Kiwango cha ustawi (1–5)' : 'Daily energy balance (out of 5)'}
                     </p>
                   </div>
@@ -706,31 +616,28 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
             {chartData.length === 0 ? (
               <div className="py-6 text-center space-y-3">
                 <CalmEmptyIllustration />
-                <p className="text-base text-[#5C4752]">
+                <p className="text-[15.5px] text-[#6B5A52]">
                   {isSw ? 'Hakuna data iliyohifadhiwa bado.' : 'No entries logged yet.'}
                 </p>
               </div>
             ) : chartMode === '3d' ? (
               <ThreeMoodLandscape language={language} theme={theme} entries={chartData} />
             ) : (
-              <div
-                className="overflow-x-auto rounded-2xl bg-[#FBF6F1] p-3 border"
-                style={{ borderColor: 'var(--theme-border)' }}
-              >
+              <div className="overflow-x-auto rounded-[18px] bg-[#F7F1EA] p-3 border border-[#E6D8CC]">
                 <svg
                   viewBox={`0 0 ${chartW} ${chartH}`}
                   className="w-full h-40 min-w-[320px]"
                   role="img"
                   aria-label="30-day pain and mood chart"
                 >
-                  <line x1={padX} y1={padY} x2={chartW - padX} y2={padY} stroke="var(--theme-border)" />
-                  <line x1={padX} y1={chartH / 2} x2={chartW - padX} y2={chartH / 2} stroke="var(--theme-border)" />
-                  <line x1={padX} y1={chartH - padY} x2={chartW - padX} y2={chartH - padY} stroke="var(--theme-border)" />
+                  <line x1={padX} y1={padY} x2={chartW - padX} y2={padY} stroke="#E6D8CC" />
+                  <line x1={padX} y1={chartH / 2} x2={chartW - padX} y2={chartH / 2} stroke="#E6D8CC" />
+                  <line x1={padX} y1={chartH - padY} x2={chartW - padX} y2={chartH - padY} stroke="#E6D8CC" />
                   {chartData.length > 1 && (
                     <>
                       <polyline
                         fill="none"
-                        stroke="var(--theme-accent)"
+                        stroke="#7A3824"
                         strokeWidth="2.8"
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -738,7 +645,7 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
                       />
                       <polyline
                         fill="none"
-                        stroke="var(--theme-primary)"
+                        stroke="#9A4A32"
                         strokeWidth="2.8"
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -756,32 +663,21 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
           {/* Daily Logger Form */}
           <form
             onSubmit={handleSave}
-            className="rounded-3xl border p-6 sm:p-7 space-y-5"
-            style={{
-              backgroundColor: 'var(--theme-surface-elevated)',
-              borderColor: 'var(--theme-border)',
-              boxShadow: 'var(--theme-shadow)',
-            }}
+            className="rounded-[22px] border border-[#E6D8CC] bg-[#FFFCF8] p-6 sm:p-7 space-y-5"
           >
-            <h2 className="text-xl font-semibold text-[#3A2A33]">
+            <h2 className="text-[20px] font-semibold text-[#2B211D] font-display">
               {isSw ? 'Ongeza kumbukumbu ya siku' : 'Log a day'}
             </h2>
 
             {savedNotice && (
-              <div
-                className="p-3.5 rounded-2xl border text-sm font-semibold text-[#3A2A33]"
-                style={{
-                  backgroundColor: 'var(--theme-secondary-tint)',
-                  borderColor: 'var(--theme-secondary)',
-                }}
-              >
+              <div className="p-3.5 rounded-[16px] border border-[#9A4A32] bg-[#F1DFD5] text-[14.5px] font-bold text-[#2B211D]">
                 {isSw ? 'Kumbukumbu imehifadhiwa.' : 'Entry saved for this date.'}
               </div>
             )}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <label htmlFor="tr-date" className="block text-sm font-semibold text-[#3A2A33]">
+                <label htmlFor="tr-date" className="block text-[14px] font-bold text-[#2B211D]">
                   {isSw ? 'Tarehe' : 'Date'}
                 </label>
                 <input
@@ -789,21 +685,19 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
                   type="date"
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
-                  className="w-full min-h-[48px] px-4 py-2.5 rounded-2xl border bg-[#FBF6F1] text-base text-[#3A2A33] tabular-nums"
-                  style={{ borderColor: 'var(--theme-border)' }}
+                  className="w-full sl-input min-h-[50px] px-4 py-2.5 text-[15.5px] text-[#2B211D] tabular-nums"
                 />
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="tr-bleed" className="block text-sm font-semibold text-[#3A2A33]">
+                <label htmlFor="tr-bleed" className="block text-[14px] font-bold text-[#2B211D]">
                   {isSw ? 'Kiwango cha damu' : 'Bleeding'}
                 </label>
                 <select
                   id="tr-bleed"
                   value={bleeding}
                   onChange={(e) => setBleeding(e.target.value as TrackerEntry['bleeding'])}
-                  className="w-full min-h-[48px] px-4 py-2.5 rounded-2xl border bg-[#FBF6F1] text-base text-[#3A2A33]"
-                  style={{ borderColor: 'var(--theme-border)' }}
+                  className="w-full sl-input min-h-[50px] px-4 py-2.5 text-[15.5px] text-[#2B211D]"
                 >
                   <option value="none">{isSw ? 'Hakuna' : 'None'}</option>
                   <option value="spotting">{isSw ? 'Matone' : 'Spotting'}</option>
@@ -816,9 +710,9 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
               <div>
-                <div className="flex justify-between text-sm font-semibold mb-1 text-[#3A2A33]">
+                <div className="flex justify-between text-[14px] font-bold mb-1 text-[#2B211D]">
                   <span>{isSw ? 'Hisia (1–5)' : 'Mood (1–5)'}</span>
-                  <span className="tabular-nums" style={{ color: 'var(--theme-primary)' }}>{mood}</span>
+                  <span className="tabular-nums text-[#9A4A32]">{mood}</span>
                 </div>
                 <input
                   type="range"
@@ -826,14 +720,14 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
                   max={5}
                   value={mood}
                   onChange={(e) => setMood(Number(e.target.value))}
-                  className="w-full accent-[#6B2D5C] h-9"
+                  className="w-full accent-[#9A4A32] h-9"
                 />
               </div>
 
               <div>
-                <div className="flex justify-between text-sm font-semibold mb-1 text-[#3A2A33]">
+                <div className="flex justify-between text-[14px] font-bold mb-1 text-[#2B211D]">
                   <span>{isSw ? 'Maumivu (0–10)' : 'Pain (0–10)'}</span>
-                  <span className="tabular-nums" style={{ color: 'var(--theme-accent)' }}>{pain}</span>
+                  <span className="tabular-nums text-[#7A3824]">{pain}</span>
                 </div>
                 <input
                   type="range"
@@ -841,14 +735,14 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
                   max={10}
                   value={pain}
                   onChange={(e) => setPain(Number(e.target.value))}
-                  className="w-full accent-[#A4513F] h-9"
+                  className="w-full accent-[#7A3824] h-9"
                 />
               </div>
 
               <div>
-                <div className="flex justify-between text-sm font-semibold mb-1 text-[#3A2A33]">
+                <div className="flex justify-between text-[14px] font-bold mb-1 text-[#2B211D]">
                   <span>{isSw ? 'Nguvu (1–5)' : 'Energy (1–5)'}</span>
-                  <span className="tabular-nums" style={{ color: 'var(--theme-primary)' }}>{energy}</span>
+                  <span className="tabular-nums text-[#9A4A32]">{energy}</span>
                 </div>
                 <input
                   type="range"
@@ -856,14 +750,14 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
                   max={5}
                   value={energy}
                   onChange={(e) => setEnergy(Number(e.target.value))}
-                  className="w-full accent-[#6B2D5C] h-9"
+                  className="w-full accent-[#9A4A32] h-9"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
               <div className="space-y-2">
-                <label htmlFor="tr-sleep" className="block text-sm font-semibold text-[#3A2A33]">
+                <label htmlFor="tr-sleep" className="block text-[14px] font-bold text-[#2B211D]">
                   {isSw ? 'Saa za kulala' : 'Sleep (hours)'}
                 </label>
                 <input
@@ -874,13 +768,12 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
                   step={0.5}
                   value={sleepHours}
                   onChange={(e) => setSleepHours(Number(e.target.value))}
-                  className="w-full min-h-[48px] px-4 py-2.5 rounded-2xl border bg-[#FBF6F1] text-base text-[#3A2A33] tabular-nums"
-                  style={{ borderColor: 'var(--theme-border)' }}
+                  className="w-full sl-input min-h-[50px] px-4 py-2.5 text-[15.5px] text-[#2B211D] tabular-nums"
                 />
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="tr-cday" className="block text-sm font-semibold text-[#3A2A33]">
+                <label htmlFor="tr-cday" className="block text-[14px] font-bold text-[#2B211D]">
                   {isSw ? 'Siku ya mzunguko (hiari)' : 'Cycle day (optional)'}
                 </label>
                 <input
@@ -891,26 +784,28 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
                   value={cycleDay}
                   onChange={(e) => setCycleDay(e.target.value)}
                   placeholder="e.g. 15"
-                  className="w-full min-h-[48px] px-4 py-2.5 rounded-2xl border bg-[#FBF6F1] text-base text-[#3A2A33] tabular-nums"
-                  style={{ borderColor: 'var(--theme-border)' }}
+                  className="w-full sl-input min-h-[50px] px-4 py-2.5 text-[15.5px] text-[#2B211D] tabular-nums"
                 />
               </div>
             </div>
 
-            <label className="flex items-center gap-3 min-h-[48px] cursor-pointer text-base text-[#3A2A33]">
+            <label
+              className={`flex items-center gap-3 min-h-[50px] px-4 rounded-[16px] border cursor-pointer text-[15.5px] text-[#2B211D] transition-colors ${
+                hotFlushes ? 'bg-[#F1DFD5] border-[#9A4A32]' : 'bg-[#F7F1EA] border-[#E6D8CC]'
+              }`}
+            >
               <input
                 type="checkbox"
                 checked={hotFlushes}
                 onChange={(e) => setHotFlushes(e.target.checked)}
-                className="w-5 h-5 accent-[#6B2D5C]"
+                className="w-5 h-5 rounded-[7px] accent-[#9A4A32]"
               />
               <span>{isSw ? 'Nilipata joto la ghafla leo' : 'Experienced hot flushes today'}</span>
             </label>
 
             <button
               type="submit"
-              className="min-h-[48px] px-7 py-3 rounded-full text-[#FBF6F1] text-base font-semibold"
-              style={{ backgroundColor: 'var(--theme-primary)' }}
+              className="min-h-[50px] px-7 py-3 rounded-full bg-[#9A4A32] hover:bg-[#7A3824] text-white text-[15.5px] font-bold"
             >
               {isSw ? 'Hifadhi kumbukumbu ya leo' : 'Save entry'}
             </button>
@@ -921,8 +816,7 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
             <button
               type="button"
               onClick={handleExportMockPdf}
-              className="min-h-[44px] px-5 py-2.5 rounded-full border bg-[#FBF6F1] text-sm font-semibold flex items-center gap-2"
-              style={{ borderColor: 'var(--theme-primary)', color: 'var(--theme-primary)' }}
+              className="min-h-[46px] px-5 py-2.5 rounded-full border-[1.5px] border-[#9A4A32] bg-transparent hover:bg-[#F1DFD5] text-[#7A3824] text-[14px] font-bold flex items-center gap-2"
             >
               <Download className="w-4 h-4" />
               <span>{isSw ? 'Toa muhtasari (Siku 30)' : 'Export summary (30 days)'}</span>
@@ -932,14 +826,9 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
               <button
                 type="button"
                 onClick={() => setConfirmDelete(true)}
-                className="min-h-[44px] px-5 py-2.5 rounded-full border text-sm font-semibold flex items-center gap-2"
-                style={{
-                  backgroundColor: URGENT_PALETTE.surface,
-                  borderColor: URGENT_PALETTE.border,
-                  color: URGENT_PALETTE.red,
-                }}
+                className="min-h-[46px] px-5 py-2.5 rounded-full border border-[#2B211D] bg-[#FFFCF8] hover:bg-[#F1DFD5] text-[#2B211D] text-[14px] font-bold flex items-center gap-2"
               >
-                <Trash2 className="w-4 h-4" />
+                <Trash2 className="w-4 h-4 text-[#9A4A32]" />
                 <span>{isSw ? 'Futa historia yote' : 'Delete history'}</span>
               </button>
             ) : (
@@ -951,16 +840,14 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
                     setConfirmDelete(false);
                     setExportPreview(null);
                   }}
-                  className="min-h-[44px] px-5 py-2 rounded-full text-[#FBF6F1] text-sm font-semibold"
-                  style={{ backgroundColor: URGENT_PALETTE.red }}
+                  className="min-h-[46px] px-5 py-2 rounded-full bg-[#2B211D] hover:bg-[#1A1310] text-white text-[14px] font-bold"
                 >
                   {isSw ? 'Thibitisha kufuta' : 'Confirm delete all'}
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirmDelete(false)}
-                  className="min-h-[44px] px-4 py-2 rounded-full border text-sm font-semibold text-[#3A2A33] bg-[#FBF6F1]"
-                  style={{ borderColor: 'var(--theme-border)' }}
+                  className="min-h-[46px] px-4 py-2 rounded-full border border-[#E6D8CC] text-[14px] font-bold text-[#2B211D] bg-[#FFFCF8] hover:bg-[#F1DFD5]"
                 >
                   {isSw ? 'Ghairi' : 'Cancel'}
                 </button>
@@ -969,13 +856,7 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
           </div>
 
           {exportPreview && (
-            <pre
-              className="rounded-3xl border p-5 text-sm text-[#3A2A33] overflow-x-auto whitespace-pre-wrap leading-relaxed"
-              style={{
-                backgroundColor: 'var(--theme-surface-elevated)',
-                borderColor: 'var(--theme-border)',
-              }}
-            >
+            <pre className="rounded-[22px] border border-[#E6D8CC] bg-[#FFFCF8] p-5 text-[14px] text-[#2B211D] overflow-x-auto whitespace-pre-wrap leading-[1.5]">
               {exportPreview}
             </pre>
           )}

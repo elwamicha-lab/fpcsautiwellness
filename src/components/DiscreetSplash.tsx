@@ -31,7 +31,7 @@ export const DiscreetSplash: React.FC<DiscreetSplashProps> = ({ language, onCont
         <button
           type="button"
           onClick={onContinue}
-          className="w-full min-h-[48px] px-6 py-3 rounded-full bg-[#4A4A4A] hover:bg-[#333333] text-[#FBF6F1] text-base font-semibold"
+          className="w-full min-h-[48px] px-6 py-3 rounded-full bg-[#4A4A4A] hover:bg-[#333333] text-white text-base font-bold"
         >
           {isSw ? 'Fungua Notes' : 'Open Notes'}
         </button>

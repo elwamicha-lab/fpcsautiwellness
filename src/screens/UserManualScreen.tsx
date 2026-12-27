@@ -10,7 +10,6 @@ import {
 } from 'lucide-react';
 import { Language, ScreenId } from '../types/app';
 import { APP_CONFIG } from '../config/appConfig';
-import { URGENT_PALETTE } from '../config/theme';
 import { BotanicalAccent, CurvedDivider } from '../components/Illustrations';
 import { ReadAloudButton } from '../components/AccessibilityControls';
 
@@ -288,25 +287,20 @@ export const UserManualScreen: React.FC<UserManualScreenProps> = ({
   return (
     <div className="max-w-3xl mx-auto space-y-6">
       {/* Header */}
-      <section
-        className="rounded-3xl border p-6 sm:p-7 flex items-start justify-between gap-4"
-        style={{
-          backgroundColor: 'var(--theme-surface)',
-          borderColor: 'var(--theme-border)',
-          boxShadow: 'var(--theme-shadow)',
-        }}
-      >
+      <section className="rounded-[22px] border border-[#E6D8CC] bg-[#FFFCF8] p-6 sm:p-7 flex items-start justify-between gap-4">
         <div className="space-y-2.5">
-          <div className="flex items-center gap-2.5" style={{ color: 'var(--theme-primary)' }}>
-            <BookOpenCheck className="w-5 h-5" />
-            <span className="text-sm font-semibold">
+          <div className="flex items-center gap-2.5 text-[#9A4A32]">
+            <span className="w-10 h-10 rounded-[12px] bg-[#F1DFD5] flex items-center justify-center shrink-0">
+              <BookOpenCheck className="w-5 h-5 text-[#9A4A32]" />
+            </span>
+            <span className="text-[14px] font-bold">
               {isSw ? 'Mwongozo wa Mtumiaji na Majaribio' : 'User Manual and Testing Guide'}
             </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-semibold text-[#3A2A33]">
+          <h1 className="text-[30px] leading-[1.15] font-semibold text-[#2B211D] font-display">
             {APP_CONFIG.workingTitle}
           </h1>
-          <p className="text-base text-[#5C4752] leading-relaxed">
+          <p className="text-[15.5px] text-[#6B5A52] leading-[1.5]">
             {isSw
               ? 'Mwongozo huu wa hatua kwa hatua unaeleza jinsi ya kutumia na kujaribu kila sehemu ya mfano huu kwa usalama. Namba zote za simu zimewekwa kama PLACEHOLDER - VERIFY.'
               : 'This step-by-step manual explains how to use and test every feature in the prototype safely. All records, providers, and phone numbers are placeholders marked "PLACEHOLDER - VERIFY".'}
@@ -324,15 +318,11 @@ export const UserManualScreen: React.FC<UserManualScreenProps> = ({
       </section>
 
       {/* Global Controls Quick Reference */}
-      <section
-        className="rounded-3xl border p-6 space-y-4"
-        style={{
-          backgroundColor: 'var(--theme-secondary-tint)',
-          borderColor: 'var(--theme-secondary)',
-        }}
-      >
-        <h2 className="text-lg font-semibold text-[#3A2A33] flex items-center gap-2">
-          <ShieldCheck className="w-5 h-5" style={{ color: 'var(--theme-primary)' }} />
+      <section className="rounded-[22px] border border-[#E6D8CC] bg-[#F1DFD5] p-6 space-y-4">
+        <h2 className="text-[19px] font-semibold text-[#2B211D] font-display flex items-center gap-2.5">
+          <span className="w-10 h-10 rounded-[12px] bg-[#FFFCF8] flex items-center justify-center shrink-0">
+            <ShieldCheck className="w-5 h-5 text-[#9A4A32]" />
+          </span>
           <span>
             {isSw
               ? 'Vidhibiti vya Usalama Vilivyopo Kwenye Kila Skrini'
@@ -340,15 +330,12 @@ export const UserManualScreen: React.FC<UserManualScreenProps> = ({
           </span>
         </h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-base">
-          <div
-            className="bg-[#FBF6F1] rounded-2xl border p-4 space-y-2.5"
-            style={{ borderColor: URGENT_PALETTE.border }}
-          >
-            <p className="font-semibold" style={{ color: URGENT_PALETTE.red }}>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-[15.5px]">
+          <div className="bg-[#FFFCF8] rounded-[18px] border border-[#E6D8CC] p-4 space-y-2.5">
+            <p className="font-bold text-[#2B211D]">
               {isSw ? 'Pata msaada sasa' : 'Get help now'}
             </p>
-            <p className="text-sm text-[#5C4752] leading-relaxed">
+            <p className="text-[14px] text-[#6B5A52] leading-[1.5]">
               {isSw
                 ? 'Hufungua njia 4 za dharura, namba za msaada (PLACEHOLDER - VERIFY), vituo vilivyo karibu, na Zungumza na mtu.'
                 : 'Opens 4 emergency pathways, helpline numbers (PLACEHOLDER - VERIFY), nearest facilities, and Talk to a person.'}
@@ -356,21 +343,17 @@ export const UserManualScreen: React.FC<UserManualScreenProps> = ({
             <button
               type="button"
               onClick={onGetHelpNow}
-              className="min-h-[42px] px-4 py-1.5 rounded-full text-[#FBF6F1] text-sm font-semibold"
-              style={{ backgroundColor: URGENT_PALETTE.red }}
+              className="min-h-[44px] px-4 py-1.5 rounded-full bg-[#2B211D] hover:bg-[#1A1310] text-white text-[14px] font-bold"
             >
               {isSw ? 'Jaribu sasa' : 'Try now'}
             </button>
           </div>
 
-          <div
-            className="bg-[#FBF6F1] rounded-2xl border p-4 space-y-2.5"
-            style={{ borderColor: 'var(--theme-border)' }}
-          >
-            <p className="font-semibold text-[#3A2A33]">
+          <div className="bg-[#FFFCF8] rounded-[18px] border border-[#E6D8CC] p-4 space-y-2.5">
+            <p className="font-bold text-[#2B211D]">
               {isSw ? 'Toka haraka (Quick exit)' : 'Quick exit'}
             </p>
-            <p className="text-sm text-[#5C4752] leading-relaxed">
+            <p className="text-[14px] text-[#6B5A52] leading-[1.5]">
               {isSw
                 ? 'Hubadilisha skrini mara moja kuwa ukurasa wa hali ya hewa Kenya. Bofya chini ya ukurasa kurudi.'
                 : 'Instantly replaces the screen with a neutral Kenya weather page. Tap the bottom footer link to return.'}
@@ -378,25 +361,18 @@ export const UserManualScreen: React.FC<UserManualScreenProps> = ({
             <button
               type="button"
               onClick={onQuickExit}
-              className="min-h-[42px] px-4 py-1.5 rounded-full border text-sm font-semibold text-[#3A2A33]"
-              style={{ borderColor: 'var(--theme-border)' }}
+              className="min-h-[44px] px-4 py-1.5 rounded-full border-[1.5px] border-[#9A4A32] bg-transparent hover:bg-[#F1DFD5] text-[14px] font-bold text-[#7A3824]"
             >
               {isSw ? 'Jaribu sasa' : 'Try now'}
             </button>
           </div>
 
-          <div
-            className="bg-[#FBF6F1] rounded-2xl border p-4 space-y-2.5"
-            style={{ borderColor: 'var(--theme-border)' }}
-          >
-            <p
-              className="font-semibold flex items-center gap-1.5"
-              style={{ color: 'var(--theme-primary)' }}
-            >
+          <div className="bg-[#FFFCF8] rounded-[18px] border border-[#E6D8CC] p-4 space-y-2.5">
+            <p className="font-bold flex items-center gap-1.5 text-[#9A4A32]">
               <Globe className="w-4 h-4" />
               <span>{isSw ? 'Lugha (EN / SW)' : 'Language (EN / SW)'}</span>
             </p>
-            <p className="text-sm text-[#5C4752] leading-relaxed">
+            <p className="text-[14px] text-[#6B5A52] leading-[1.5]">
               {isSw
                 ? 'Kitufe cha EN / SW juu ya skrini hubadilisha maandishi yote kati ya Kiingereza na Kiswahili.'
                 : 'The EN / SW button in the top bar translates all interface screens between English and Kiswahili.'}
@@ -406,22 +382,18 @@ export const UserManualScreen: React.FC<UserManualScreenProps> = ({
       </section>
 
       {/* Red-Flag Testing Tip */}
-      <section
-        className="rounded-3xl border p-5 sm:p-6 space-y-2"
-        style={{
-          backgroundColor: URGENT_PALETTE.surface,
-          borderColor: URGENT_PALETTE.border,
-        }}
-      >
-        <p className="text-base font-semibold flex items-center gap-2" style={{ color: URGENT_PALETTE.red }}>
-          <AlertTriangle className="w-5 h-5 shrink-0" />
+      <section className="rounded-[22px] border border-[#2B211D] bg-[#F1DFD5] p-5 sm:p-6 space-y-2">
+        <p className="text-[16px] font-bold flex items-center gap-2.5 text-[#2B211D]">
+          <span className="w-9 h-9 rounded-[12px] bg-[#2B211D] flex items-center justify-center shrink-0">
+            <AlertTriangle className="w-4 h-4 text-[#E2B04A] shrink-0" />
+          </span>
           <span>
             {isSw
               ? 'Jinsi ya kujaribu tahadhari za dharura (Urgent Rules)'
               : 'How to test urgent emergency pathway rules'}
           </span>
         </p>
-        <p className="text-base text-[#3A2A33] leading-relaxed">
+        <p className="text-[15.5px] text-[#2B211D] leading-[1.5]">
           {isSw
             ? 'Katika Ukaguzi wa Dalili, chagua damu nyingi kwa zaidi ya siku 7 au damu nyingi yenye kizunguzungu, au andika "suicidal thoughts", "physical violence", au "sexual violence". Skrini ya dharura inayolingana itafunguka mara moja ndani ya kivinjari.'
             : 'In Symptom Check-In, select heavy bleeding for more than 7 days or heavy bleeding with dizziness/fainting, or report suicidal thoughts, physical violence, or sexual violence. The matching emergency pathway opens immediately without sending symptom inputs to any external platform.'}
@@ -433,22 +405,21 @@ export const UserManualScreen: React.FC<UserManualScreenProps> = ({
       {/* Expandable Sections */}
       <div className="space-y-3.5">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="text-xl font-semibold text-[#3A2A33]">
+          <h2 className="text-[20px] font-semibold text-[#2B211D] font-display">
             {isSw ? 'Mwongozo wa Skrini Zote' : 'Guide to Every Screen'}
           </h2>
           <div className="flex gap-2">
             <button
               type="button"
               onClick={() => setOpenIds(MANUAL_SECTIONS.map((s) => s.id))}
-              className="text-sm font-semibold min-h-[40px] px-3 rounded-full"
-              style={{ color: 'var(--theme-primary)' }}
+              className="text-[14px] font-bold min-h-[40px] px-3 rounded-full text-[#9A4A32] hover:bg-[#F1DFD5]"
             >
               {isSw ? 'Fungua zote' : 'Expand all'}
             </button>
             <button
               type="button"
               onClick={() => setOpenIds([])}
-              className="text-sm font-semibold text-[#5C4752] min-h-[40px] px-3 rounded-full"
+              className="text-[14px] font-bold text-[#6B5A52] hover:bg-[#F1DFD5] min-h-[40px] px-3 rounded-full"
             >
               {isSw ? 'Funga zote' : 'Collapse all'}
             </button>
@@ -460,38 +431,30 @@ export const UserManualScreen: React.FC<UserManualScreenProps> = ({
           return (
             <article
               key={sec.id}
-              className="rounded-3xl border overflow-hidden"
-              style={{
-                backgroundColor: 'var(--theme-surface-elevated)',
-                borderColor: 'var(--theme-border)',
-                boxShadow: 'var(--theme-shadow)',
-              }}
+              className="rounded-[22px] border border-[#E6D8CC] bg-[#FFFCF8] overflow-hidden"
             >
               <button
                 type="button"
                 onClick={() => toggleSection(sec.id)}
-                className="w-full min-h-[60px] p-5 flex items-center justify-between gap-3 text-left transition-colors"
+                className="w-full min-h-[60px] p-5 flex items-center justify-between gap-3 text-left transition-colors hover:bg-[#F7F1EA]/50"
               >
                 <div>
-                  <h3 className="text-lg font-semibold text-[#3A2A33]">
+                  <h3 className="text-[18px] font-semibold text-[#2B211D] font-display">
                     {isSw ? sec.titleSw : sec.titleEn}
                   </h3>
-                  <p className="text-sm text-[#5C4752] mt-0.5 leading-relaxed">
+                  <p className="text-[14px] text-[#6B5A52] mt-0.5 leading-[1.5]">
                     {isSw ? sec.summarySw : sec.summaryEn}
                   </p>
                 </div>
                 {isOpen ? (
-                  <ChevronUp className="w-5 h-5 text-[#5C4752] shrink-0" />
+                  <ChevronUp className="w-5 h-5 text-[#6B5A52] shrink-0" />
                 ) : (
-                  <ChevronDown className="w-5 h-5 text-[#5C4752] shrink-0" />
+                  <ChevronDown className="w-5 h-5 text-[#6B5A52] shrink-0" />
                 )}
               </button>
 
               {isOpen && (
-                <div
-                  className="px-5 pb-5 pt-3 border-t space-y-4"
-                  style={{ borderColor: 'var(--theme-border)' }}
-                >
+                <div className="px-5 pb-5 pt-3 border-t border-[#E6D8CC] space-y-4">
                   <ReadAloudButton
                     language={language}
                     text={`${isSw ? sec.titleSw : sec.titleEn}. ${(isSw
@@ -499,7 +462,7 @@ export const UserManualScreen: React.FC<UserManualScreenProps> = ({
                       : sec.stepsEn
                     ).join(' ')}`}
                   />
-                  <ol className="list-decimal list-inside space-y-2 text-base text-[#3A2A33] leading-relaxed">
+                  <ol className="list-decimal list-inside space-y-2 text-[15.5px] text-[#2B211D] leading-[1.5]">
                     {(isSw ? sec.stepsSw : sec.stepsEn).map((step, idx) => (
                       <li key={idx}>{step}</li>
                     ))}
@@ -508,12 +471,7 @@ export const UserManualScreen: React.FC<UserManualScreenProps> = ({
                     <button
                       type="button"
                       onClick={() => onNavigate(sec.targetScreen!)}
-                      className="min-h-[44px] px-5 py-2 rounded-full text-sm font-semibold inline-flex items-center gap-2 border"
-                      style={{
-                        backgroundColor: 'var(--theme-surface)',
-                        borderColor: 'var(--theme-border)',
-                        color: 'var(--theme-primary)',
-                      }}
+                      className="min-h-[44px] px-5 py-2 rounded-full text-[14px] font-bold inline-flex items-center gap-2 border-[1.5px] border-[#9A4A32] bg-transparent hover:bg-[#F1DFD5] text-[#7A3824]"
                     >
                       <span>{isSw ? sec.buttonLabelSw : sec.buttonLabelEn}</span>
                       <ArrowRight className="w-4 h-4" />

@@ -63,10 +63,10 @@ export const ThreeBreathingOrb: React.FC<ThreeBreathingOrbProps> = ({
     };
     renderer.domElement.addEventListener('webglcontextlost', onContextLost);
 
-    const bgHex = muted ? '#F5F2F8' : '#FDF8F4';
-    const primaryHex = muted ? LOSS_MOOD_PALETTE.primary : '#6B2D5C';
+    const bgHex = muted ? '#F5F2F8' : '#F7F1EA';
+    const primaryHex = muted ? LOSS_MOOD_PALETTE.primary : '#9A4A32';
     const secondaryHex = muted ? LOSS_MOOD_PALETTE.sage : '#8FA89A';
-    const accentHex = muted ? LOSS_MOOD_PALETTE.lavenderGrey : '#A4513F';
+    const accentHex = muted ? LOSS_MOOD_PALETTE.lavenderGrey : '#E2B04A';
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(bgHex);
@@ -334,34 +334,33 @@ export const ThreeBreathingOrb: React.FC<ThreeBreathingOrbProps> = ({
 
   return (
     <div
-      className="rounded-3xl border p-5 flex flex-col sm:flex-row items-center justify-between gap-5"
+      className="rounded-[22px] border p-5 flex flex-col sm:flex-row items-center justify-between gap-5"
       style={{
-        backgroundColor: muted ? '#F5F2F8' : 'var(--theme-surface-elevated)',
-        borderColor: muted ? LOSS_MOOD_PALETTE.border : 'var(--theme-border)',
-        boxShadow: 'var(--theme-shadow)',
+        backgroundColor: muted ? '#F5F2F8' : '#FFFCF8',
+        borderColor: muted ? LOSS_MOOD_PALETTE.border : '#E6D8CC',
       }}
     >
       <div className="space-y-3 min-w-0 flex-1">
         <div>
-          <p className="text-lg font-semibold text-[#3A2A33] font-display">
+          <p className="text-[19px] font-semibold text-[#2B211D] font-display">
             {isSw ? 'Mduara wa Utulivu (3D)' : 'Circle of Care 3D breathing'}
           </p>
-          <p className="text-base text-[#5C4752] leading-relaxed">{phaseText}</p>
+          <p className="text-[15.5px] text-[#6B5A52] leading-[1.5]">{phaseText}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
           <button
             type="button"
             onClick={() => setActive((v) => !v)}
-            className="min-h-[44px] px-5 py-2 rounded-full text-sm font-semibold border"
+            className="min-h-[44px] px-5 py-2 rounded-full text-[14px] font-bold border"
             style={{
               backgroundColor: active
                 ? muted
                   ? LOSS_MOOD_PALETTE.primary
-                  : 'var(--theme-primary)'
-                : '#FBF6F1',
-              borderColor: muted ? LOSS_MOOD_PALETTE.primary : 'var(--theme-primary)',
-              color: active ? '#FBF6F1' : muted ? LOSS_MOOD_PALETTE.primary : 'var(--theme-primary)',
+                  : '#9A4A32'
+                : '#FFFCF8',
+              borderColor: muted ? LOSS_MOOD_PALETTE.primary : '#9A4A32',
+              color: active ? '#FFFFFF' : muted ? LOSS_MOOD_PALETTE.primary : '#7A3824',
             }}
           >
             {active
@@ -376,8 +375,8 @@ export const ThreeBreathingOrb: React.FC<ThreeBreathingOrbProps> = ({
           <button
             type="button"
             onClick={() => setPace((p) => (p === 'gentle' ? 'deep' : 'gentle'))}
-            className="min-h-[44px] px-4 py-2 rounded-full text-sm font-semibold border bg-[#FBF6F1] text-[#3A2A33]"
-            style={{ borderColor: muted ? LOSS_MOOD_PALETTE.border : 'var(--theme-border)' }}
+            className="min-h-[44px] px-4 py-2 rounded-full text-[14px] font-bold border bg-[#F7F1EA] text-[#2B211D] hover:bg-[#F1DFD5]"
+            style={{ borderColor: muted ? LOSS_MOOD_PALETTE.border : '#E6D8CC' }}
           >
             {pace === 'gentle'
               ? isSw
@@ -392,10 +391,10 @@ export const ThreeBreathingOrb: React.FC<ThreeBreathingOrbProps> = ({
 
       <div
         ref={mountRef}
-        className="w-full sm:w-52 h-44 rounded-2xl overflow-hidden shrink-0 border"
+        className="w-full sm:w-52 h-44 rounded-[18px] overflow-hidden shrink-0 border"
         style={{
-          borderColor: muted ? LOSS_MOOD_PALETTE.border : 'var(--theme-border)',
-          backgroundColor: muted ? '#F5F2F8' : '#FDF8F4',
+          borderColor: muted ? LOSS_MOOD_PALETTE.border : '#E6D8CC',
+          backgroundColor: muted ? '#F5F2F8' : '#F7F1EA',
         }}
         aria-label={isSw ? 'Tufe la 3D la kupumua' : 'Interactive 3D breathing sculpture'}
       />

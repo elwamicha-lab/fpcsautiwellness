@@ -13,7 +13,6 @@ import { CallbackRequest, EmergencyPathwayType, Language, RedFlagRule } from '..
 import { TRANSLATIONS } from '../config/translations';
 import { MOCK_URGENT_FACILITIES, PHONE_NUMBERS } from '../config/phoneNumbers';
 import { KENYA_COUNTIES, KENYA_COUNTY_TOWNS } from '../data/counties';
-import { URGENT_PALETTE } from '../config/theme';
 import { ReadAloudButton } from './AccessibilityControls';
 
 interface RedFlagUrgentScreenProps {
@@ -174,22 +173,14 @@ export const RedFlagUrgentScreen: React.FC<RedFlagUrgentScreenProps> = ({
 
   if (step === 'followup') {
     return (
-      <div
-        className="fixed inset-0 z-50 overflow-y-auto p-4 sm:p-8 flex items-center justify-center"
-        style={{ backgroundColor: URGENT_PALETTE.bg }}
-      >
-        <div
-          className="w-full max-w-lg rounded-3xl border-2 p-6 sm:p-8 space-y-6"
-          style={{
-            backgroundColor: URGENT_PALETTE.bg,
-            borderColor: URGENT_PALETTE.red,
-            boxShadow: '0 4px 20px rgba(179, 38, 30, 0.1)',
-          }}
-        >
+      <div className="fixed inset-0 z-50 overflow-y-auto p-4 sm:p-8 flex items-center justify-center bg-[#F7F1EA]">
+        <div className="w-full max-w-lg rounded-[22px] border-2 border-[#2B211D] bg-[#FFFCF8] p-6 sm:p-8 space-y-6">
           <div className="space-y-2">
-            <p className="text-sm font-semibold text-[#B3261E]">{t.redFlag.badge}</p>
-            <h1 className="text-2xl font-semibold text-[#3A2A33]">{t.redFlag.followUpTitle}</h1>
-            <p className="text-base text-[#3A2A33] leading-relaxed">{t.redFlag.followUpBody}</p>
+            <p className="text-[14px] font-bold text-[#9A4A32]">{t.redFlag.badge}</p>
+            <h1 className="text-[26px] leading-[1.15] font-semibold text-[#2B211D] font-display">
+              {t.redFlag.followUpTitle}
+            </h1>
+            <p className="text-[15.5px] text-[#2B211D] leading-[1.5]">{t.redFlag.followUpBody}</p>
           </div>
 
           <div className="space-y-3">
@@ -199,7 +190,7 @@ export const RedFlagUrgentScreen: React.FC<RedFlagUrgentScreenProps> = ({
                 setRecordedChoice('yes');
                 setStep('recorded');
               }}
-              className="w-full min-h-[52px] px-6 py-3 rounded-full bg-[#6B2D5C] hover:bg-[#56234A] text-[#FBF6F1] font-semibold text-base text-center"
+              className="w-full min-h-[52px] px-6 py-3 rounded-full bg-[#9A4A32] hover:bg-[#7A3824] text-white font-bold text-[15.5px] text-center"
             >
               {t.redFlag.gotCareYes}
             </button>
@@ -209,14 +200,14 @@ export const RedFlagUrgentScreen: React.FC<RedFlagUrgentScreenProps> = ({
                 setRecordedChoice('not_yet');
                 setStep('recorded');
               }}
-              className="w-full min-h-[52px] px-6 py-3 rounded-full border-2 border-[#6B2D5C] text-[#6B2D5C] bg-[#FBF6F1] font-semibold text-base text-center"
+              className="w-full min-h-[52px] px-6 py-3 rounded-full border-[1.5px] border-[#9A4A32] text-[#7A3824] bg-transparent hover:bg-[#F1DFD5] font-bold text-[15.5px] text-center"
             >
               {t.redFlag.gotCareNotYet}
             </button>
             <button
               type="button"
               onClick={() => setStep('urgent')}
-              className="w-full min-h-[52px] px-6 py-3 rounded-full bg-[#B3261E] hover:bg-[#921D17] text-[#FBF6F1] font-semibold text-base text-center"
+              className="w-full min-h-[52px] px-6 py-3 rounded-full bg-[#2B211D] hover:bg-[#1A1310] text-white font-bold text-[15.5px] text-center"
             >
               {t.redFlag.gotCareNeedHelp}
             </button>
@@ -228,20 +219,16 @@ export const RedFlagUrgentScreen: React.FC<RedFlagUrgentScreenProps> = ({
 
   if (step === 'recorded' && recordedChoice) {
     return (
-      <div
-        className="fixed inset-0 z-50 overflow-y-auto p-4 sm:p-8 flex items-center justify-center"
-        style={{ backgroundColor: URGENT_PALETTE.bg }}
-      >
-        <div
-          className="w-full max-w-lg rounded-3xl border p-6 sm:p-8 space-y-5"
-          style={{ backgroundColor: '#F6E3DE', borderColor: '#E5CFC9' }}
-        >
-          <div className="flex items-center gap-3 text-[#6B2D5C]">
+      <div className="fixed inset-0 z-50 overflow-y-auto p-4 sm:p-8 flex items-center justify-center bg-[#F7F1EA]">
+        <div className="w-full max-w-lg rounded-[22px] border border-[#E6D8CC] bg-[#FFFCF8] p-6 sm:p-8 space-y-5">
+          <div className="flex items-center gap-3 text-[#9A4A32]">
             <CheckCircle2 className="w-7 h-7 shrink-0" />
-            <h1 className="text-xl font-semibold text-[#3A2A33]">{t.redFlag.followUpRecorded}</h1>
+            <h1 className="text-[22px] font-semibold text-[#2B211D] font-display">
+              {t.redFlag.followUpRecorded}
+            </h1>
           </div>
           {recordedChoice === 'not_yet' && (
-            <p className="text-base text-[#3A2A33] bg-[#FBF6F1] border border-[#B3261E] rounded-2xl p-4 leading-relaxed">
+            <p className="text-[15.5px] text-[#2B211D] bg-[#F1DFD5] border border-[#9A4A32] rounded-[18px] p-4 leading-[1.5]">
               {isSw
                 ? 'Tafadhali endelea kufika kituo cha afya haraka iwezekanavyo. Unaweza kubonyeza "Pata msaada sasa" wakati wowote.'
                 : 'Please keep arranging transport to reach care as soon as you can. You can tap "Get help now" at any time.'}
@@ -250,7 +237,7 @@ export const RedFlagUrgentScreen: React.FC<RedFlagUrgentScreenProps> = ({
           <button
             type="button"
             onClick={() => onCompleteFollowUp(recordedChoice)}
-            className="w-full min-h-[48px] px-6 py-3 rounded-full bg-[#6B2D5C] hover:bg-[#56234A] text-[#FBF6F1] font-semibold text-base"
+            className="w-full min-h-[50px] px-6 py-3 rounded-full bg-[#9A4A32] hover:bg-[#7A3824] text-white font-bold text-[15.5px]"
           >
             {t.redFlag.returnSafe}
           </button>
@@ -301,23 +288,22 @@ export const RedFlagUrgentScreen: React.FC<RedFlagUrgentScreenProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 overflow-y-auto"
-      style={{ backgroundColor: URGENT_PALETTE.bg, color: URGENT_PALETTE.text }}
+      className="fixed inset-0 z-50 overflow-y-auto bg-[#F7F1EA] text-[#2B211D]"
       role="alertdialog"
       aria-modal="true"
       aria-labelledby="redflag-urgent-title"
     >
-      {/* Solid #B3261E Urgent Header Band */}
-      <div className="bg-[#B3261E] text-[#FBF6F1] px-4 py-4">
+      {/* High-Contrast Ink #2B211D Emergency Header Band with Lume gold icon */}
+      <div className="bg-[#2B211D] text-white px-4 py-4">
         <div className="max-w-2xl mx-auto flex items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
-            <AlertTriangle className="w-6 h-6 shrink-0" />
-            <span className="text-base font-semibold">{t.redFlag.badge}</span>
+            <AlertTriangle className="w-6 h-6 text-[#E2B04A] shrink-0" />
+            <span className="text-[15.5px] font-bold">{t.redFlag.badge}</span>
           </div>
           <button
             type="button"
             onClick={onQuickExit}
-            className="min-h-[44px] px-4 py-2 rounded-full bg-[#FBF6F1] text-[#3A2A33] text-sm font-semibold shrink-0"
+            className="min-h-[44px] px-4 py-2 rounded-full bg-[#FFFCF8] hover:bg-[#F1DFD5] text-[#2B211D] text-[14px] font-bold shrink-0"
           >
             {t.common.quickExit}
           </button>
@@ -337,12 +323,11 @@ export const RedFlagUrgentScreen: React.FC<RedFlagUrgentScreenProps> = ({
                 key={pid}
                 type="button"
                 onClick={() => setActivePathway(pid)}
-                className="min-h-[44px] px-3 py-2 rounded-2xl border text-xs sm:text-sm font-semibold text-center transition-colors"
-                style={{
-                  backgroundColor: active ? URGENT_PALETTE.red : '#FBF6F1',
-                  borderColor: URGENT_PALETTE.red,
-                  color: active ? '#FBF6F1' : URGENT_PALETTE.red,
-                }}
+                className={`min-h-[46px] px-3 py-2 rounded-full border text-[13px] sm:text-[13.5px] font-bold text-center transition-colors ${
+                  active
+                    ? 'bg-[#2B211D] border-[#2B211D] text-white'
+                    : 'bg-[#FFFCF8] border-[#E6D8CC] text-[#2B211D] hover:bg-[#F1DFD5]'
+                }`}
               >
                 {isSw ? pCopy.tabSw : pCopy.tabEn}
               </button>
@@ -352,26 +337,23 @@ export const RedFlagUrgentScreen: React.FC<RedFlagUrgentScreenProps> = ({
 
         <div className="space-y-3">
           <div className="flex flex-wrap items-start justify-between gap-3">
-            <h1 id="redflag-urgent-title" className="text-3xl sm:text-4xl font-semibold text-[#B3261E]">
+            <h1 id="redflag-urgent-title" className="text-[30px] leading-[1.15] font-semibold text-[#2B211D] font-display">
               {isSw ? copy.titleSw : copy.titleEn}
             </h1>
             <ReadAloudButton language={language} text={readAloudPayload} />
           </div>
-          <p className="text-base text-[#3A2A33] leading-relaxed">
+          <p className="text-[16px] text-[#2B211D] leading-[1.5]">
             {isSw ? copy.subtitleSw : copy.subtitleEn}
           </p>
         </div>
 
         {matchedRules.length > 0 && (
-          <div
-            className="rounded-3xl border-2 p-5 space-y-3"
-            style={{ backgroundColor: URGENT_PALETTE.surface, borderColor: URGENT_PALETTE.red }}
-          >
-            <p className="text-sm font-semibold text-[#B3261E]">{t.redFlag.matchedSigns}</p>
+          <div className="rounded-[22px] border-2 border-[#2B211D] bg-[#F1DFD5] p-5 space-y-3">
+            <p className="text-[14px] font-bold text-[#2B211D]">{t.redFlag.matchedSigns}</p>
             <ul className="space-y-2.5">
               {matchedRules.map((rule) => (
-                <li key={rule.id} className="text-base text-[#3A2A33] leading-relaxed">
-                  <span className="font-semibold">
+                <li key={rule.id} className="text-[15.5px] text-[#2B211D] leading-[1.5]">
+                  <span className="font-bold">
                     {isSw ? rule.titleSw : rule.titleEn}:
                   </span>{' '}
                   <span>{isSw ? rule.descriptionSw : rule.descriptionEn}</span>
@@ -382,17 +364,14 @@ export const RedFlagUrgentScreen: React.FC<RedFlagUrgentScreenProps> = ({
         )}
 
         {dialNote && (
-          <div className="bg-[#E9F0EB] border border-[#8FA89A] text-[#3A2A33] rounded-2xl p-4 text-base font-semibold">
+          <div className="bg-[#F1DFD5] border border-[#9A4A32] text-[#2B211D] rounded-[18px] p-4 text-[15.5px] font-bold">
             {dialNote}
           </div>
         )}
 
-        {/* Emergency Phone Numbers — actual phone number text shown inside every button */}
-        <div
-          className="rounded-3xl border-2 p-5 space-y-4"
-          style={{ backgroundColor: '#FBF6F1', borderColor: URGENT_PALETTE.red }}
-        >
-          <h2 className="text-lg font-semibold text-[#B3261E] font-display">
+        {/* Emergency Phone Numbers — Ink #2B211D fill + white text + Lume gold Phone icon + Call */}
+        <div className="rounded-[22px] border-2 border-[#2B211D] bg-[#FFFCF8] p-5 space-y-4">
+          <h2 className="text-[19px] font-semibold text-[#2B211D] font-display">
             {t.redFlag.emergencyNumbers}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -401,15 +380,15 @@ export const RedFlagUrgentScreen: React.FC<RedFlagUrgentScreenProps> = ({
                 key={item.label}
                 type="button"
                 onClick={() => handleCall(item.label, item.number)}
-                className="min-h-[60px] px-5 py-3 rounded-full bg-[#B3261E] hover:bg-[#921D17] text-[#FBF6F1] text-left flex items-center justify-between gap-3"
+                className="min-h-[60px] px-5 py-3 rounded-full bg-[#2B211D] hover:bg-[#1A1310] text-white text-left flex items-center justify-between gap-3"
               >
                 <div className="min-w-0">
-                  <p className="text-xs text-[#FBF6F1]/90">{item.label}</p>
-                  <p className="text-sm font-semibold tabular-nums">
+                  <p className="text-[12.5px] text-white/85">{item.label}</p>
+                  <p className="text-[14px] font-bold tabular-nums">
                     {t.common.call} {item.number}
                   </p>
                 </div>
-                <Phone className="w-5 h-5 shrink-0" />
+                <Phone className="w-5 h-5 text-[#E2B04A] shrink-0" />
               </button>
             ))}
           </div>
@@ -417,7 +396,7 @@ export const RedFlagUrgentScreen: React.FC<RedFlagUrgentScreenProps> = ({
           <button
             type="button"
             onClick={onTalkToPerson}
-            className="w-full min-h-[52px] px-6 py-3 rounded-full bg-[#6B2D5C] hover:bg-[#56234A] text-[#FBF6F1] font-semibold text-base flex items-center justify-center gap-2"
+            className="w-full min-h-[52px] px-6 py-3 rounded-full bg-[#9A4A32] hover:bg-[#7A3824] text-white font-bold text-[15.5px] flex items-center justify-center gap-2"
           >
             <HeartHandshake className="w-5 h-5" />
             <span>
@@ -428,17 +407,16 @@ export const RedFlagUrgentScreen: React.FC<RedFlagUrgentScreenProps> = ({
 
         {/* Dedicated Mental-Wellness Callback option on Mental Health Crisis screen */}
         {activePathway === 'mental_health' && (
-          <div
-            className="rounded-3xl border p-5 space-y-4"
-            style={{ backgroundColor: '#F6E3DE', borderColor: '#6B2D5C' }}
-          >
+          <div className="rounded-[22px] border border-[#9A4A32] bg-[#F1DFD5] p-5 space-y-4">
             <div className="flex items-start gap-3">
-              <PhoneCall className="w-5 h-5 text-[#6B2D5C] shrink-0 mt-1" />
+              <span className="w-10 h-10 rounded-[12px] bg-[#FFFCF8] flex items-center justify-center shrink-0">
+                <PhoneCall className="w-5 h-5 text-[#9A4A32]" />
+              </span>
               <div className="space-y-1">
-                <h2 className="text-lg font-semibold text-[#3A2A33] font-display">
+                <h2 className="text-[19px] font-semibold text-[#2B211D] font-display">
                   {t.helpModal.mentalWellnessCallback}
                 </h2>
-                <p className="text-sm text-[#3A2A33]">
+                <p className="text-[14.5px] text-[#2B211D] leading-[1.5]">
                   {isSw
                     ? `Namba maalumu ya kupigiwa simu ya afya ya akili: ${PHONE_NUMBERS.mentalWellnessCallback}. Chagua muda na mshauri atakupigia kwa siri.`
                     : `Dedicated mental-wellness callback number: ${PHONE_NUMBERS.mentalWellnessCallback}. Choose a time and a trained counsellor will call you discreetly.`}
@@ -451,8 +429,7 @@ export const RedFlagUrgentScreen: React.FC<RedFlagUrgentScreenProps> = ({
                 aria-label={isSw ? 'Muda salama wa kupigiwa simu' : 'Safe callback window'}
                 value={callbackWindow}
                 onChange={(e) => setCallbackWindow(e.target.value)}
-                className="flex-1 min-h-[48px] px-4 py-2 rounded-2xl border bg-[#FBF6F1] text-base text-[#3A2A33]"
-                style={{ borderColor: '#E5CFC9' }}
+                className="flex-1 sl-input min-h-[50px] px-4 py-2 text-[15.5px] text-[#2B211D]"
               >
                 <option value="As soon as possible (within 15 min)">
                   {isSw ? 'Haraka iwezekanavyo (ndani ya dakika 15)' : 'As soon as possible (within 15 min)'}
@@ -467,14 +444,14 @@ export const RedFlagUrgentScreen: React.FC<RedFlagUrgentScreenProps> = ({
               <button
                 type="button"
                 onClick={handleMentalWellnessCallback}
-                className="min-h-[48px] px-5 py-2.5 rounded-full bg-[#6B2D5C] text-[#FBF6F1] text-sm font-semibold"
+                className="min-h-[50px] px-5 py-2.5 rounded-full bg-[#9A4A32] hover:bg-[#7A3824] text-white text-[14.5px] font-bold"
               >
                 {isSw ? 'Omba kupigiwa simu' : 'Request wellness callback'}
               </button>
             </div>
 
             {callbackSent && (
-              <p className="text-sm font-semibold text-[#3A2A33] bg-[#E9F0EB] border border-[#8FA89A] rounded-2xl p-3.5">
+              <p className="text-[14.5px] font-bold text-[#2B211D] bg-[#FFFCF8] border border-[#9A4A32] rounded-[14px] p-3.5">
                 {isSw
                   ? `Ombi limehifadhiwa (${PHONE_NUMBERS.mentalWellnessCallback}). Mshauri atakupigia katika dirisha ulilochagua.`
                   : `Mental-wellness callback queued (${PHONE_NUMBERS.mentalWellnessCallback}). A counsellor will reach out in your chosen window.`}
@@ -485,19 +462,18 @@ export const RedFlagUrgentScreen: React.FC<RedFlagUrgentScreenProps> = ({
 
         {/* How to report safely steps on GBV and Sexual Violence screens */}
         {(activePathway === 'gbv' || activePathway === 'sexual_violence') && (
-          <div
-            className="rounded-3xl border p-5 space-y-3"
-            style={{ backgroundColor: '#F6E3DE', borderColor: '#B3261E' }}
-          >
+          <div className="rounded-[22px] border border-[#2B211D] bg-[#F1DFD5] p-5 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-lg font-semibold text-[#3A2A33] flex items-center gap-2 font-display">
-                <ShieldAlert className="w-5 h-5 text-[#B3261E]" />
+              <h2 className="text-[19px] font-semibold text-[#2B211D] flex items-center gap-2 font-display">
+                <span className="w-9 h-9 rounded-[12px] bg-[#2B211D] flex items-center justify-center shrink-0">
+                  <ShieldAlert className="w-4 h-4 text-[#E2B04A]" />
+                </span>
                 <span>{isSw ? 'Jinsi ya kuripoti kwa usalama' : 'How to report safely'}</span>
               </h2>
               <button
                 type="button"
                 onClick={() => setShowReportingSteps((v) => !v)}
-                className="min-h-[42px] px-4 py-1.5 rounded-full border border-[#B3261E] bg-[#FBF6F1] text-[#B3261E] text-sm font-semibold"
+                className="min-h-[44px] px-4 py-1.5 rounded-full border-[1.5px] border-[#9A4A32] bg-[#FFFCF8] text-[#7A3824] text-[14px] font-bold"
               >
                 {showReportingSteps
                   ? isSw
@@ -510,9 +486,9 @@ export const RedFlagUrgentScreen: React.FC<RedFlagUrgentScreenProps> = ({
             </div>
 
             {showReportingSteps || activePathway === 'gbv' || activePathway === 'sexual_violence' ? (
-              <ul className="space-y-2.5 text-base text-[#3A2A33] leading-relaxed">
+              <ul className="space-y-2.5 text-[15.5px] text-[#2B211D] leading-[1.5]">
                 {(isSw ? reportingStepsSw : reportingStepsEn).map((st) => (
-                  <li key={st} className="bg-[#FBF6F1] rounded-2xl p-3.5 border border-[#E5CFC9]">
+                  <li key={st} className="bg-[#FFFCF8] rounded-[16px] p-3.5 border border-[#E6D8CC]">
                     {st}
                   </li>
                 ))}
@@ -522,13 +498,12 @@ export const RedFlagUrgentScreen: React.FC<RedFlagUrgentScreenProps> = ({
         )}
 
         {/* Nearest Centres / Find a GBV Support Centre Near Me (County -> Town) */}
-        <div
-          className="rounded-3xl border p-5 space-y-4"
-          style={{ backgroundColor: URGENT_PALETTE.surface, borderColor: URGENT_PALETTE.border }}
-        >
+        <div className="rounded-[22px] border border-[#E6D8CC] bg-[#FFFCF8] p-5 space-y-4">
           <div className="space-y-1">
-            <h2 className="text-lg font-semibold text-[#3A2A33] font-display flex items-center gap-2">
-              <ShieldCheck className="w-5 h-5 text-[#B3261E]" />
+            <h2 className="text-[19px] font-semibold text-[#2B211D] font-display flex items-center gap-2.5">
+              <span className="w-9 h-9 rounded-[12px] bg-[#F1DFD5] flex items-center justify-center shrink-0">
+                <ShieldCheck className="w-4 h-4 text-[#9A4A32]" />
+              </span>
               <span>
                 {activePathway === 'gbv' || activePathway === 'sexual_violence'
                   ? isSw
@@ -537,7 +512,7 @@ export const RedFlagUrgentScreen: React.FC<RedFlagUrgentScreenProps> = ({
                   : t.redFlag.nearestFacilities}
               </span>
             </h2>
-            <p className="text-sm text-[#5C4752]">
+            <p className="text-[14.5px] text-[#6B5A52]">
               {isSw
                 ? 'Chagua kaunti na mji kuona vituo vinavyopatikana bila kushiriki GPS.'
                 : 'Select a county and town to view available centres without sharing GPS.'}
@@ -552,8 +527,7 @@ export const RedFlagUrgentScreen: React.FC<RedFlagUrgentScreenProps> = ({
                 setCentreCounty(e.target.value);
                 setCentreTown('all');
               }}
-              className="min-h-[46px] px-4 py-2 rounded-2xl border bg-[#FBF6F1] text-base text-[#3A2A33]"
-              style={{ borderColor: URGENT_PALETTE.border }}
+              className="sl-input min-h-[50px] px-4 py-2 text-[15.5px] text-[#2B211D]"
             >
               {KENYA_COUNTIES.map((c) => (
                 <option key={c} value={c}>
@@ -566,8 +540,7 @@ export const RedFlagUrgentScreen: React.FC<RedFlagUrgentScreenProps> = ({
               aria-label={isSw ? 'Mji' : 'Town'}
               value={centreTown}
               onChange={(e) => setCentreTown(e.target.value)}
-              className="min-h-[46px] px-4 py-2 rounded-2xl border bg-[#FBF6F1] text-base text-[#3A2A33]"
-              style={{ borderColor: URGENT_PALETTE.border }}
+              className="sl-input min-h-[50px] px-4 py-2 text-[15.5px] text-[#2B211D]"
             >
               <option value="all">{isSw ? 'Miji yote katika kaunti' : 'All towns in county'}</option>
               {townsInCounty.map((tn) => (
@@ -579,7 +552,7 @@ export const RedFlagUrgentScreen: React.FC<RedFlagUrgentScreenProps> = ({
           </div>
 
           {matchedFacilities.length === 0 ? (
-            <div className="p-4 rounded-2xl bg-[#FBF6F1] border border-[#D89691] text-base text-[#3A2A33]">
+            <div className="p-4 rounded-[16px] bg-[#F1DFD5] border border-[#E6D8CC] text-[15.5px] text-[#2B211D]">
               {isSw
                 ? `Hakuna kituo kilichoorodheshwa bado katika ${centreCounty}${
                     centreTown !== 'all' ? ` (${centreTown})` : ''
@@ -589,25 +562,25 @@ export const RedFlagUrgentScreen: React.FC<RedFlagUrgentScreenProps> = ({
                   }. Please call the 24/7 helpline above (${PHONE_NUMBERS.crisisLine24h}).`}
             </div>
           ) : (
-            <div className="divide-y divide-[#D89691]/50">
+            <div className="divide-y divide-[#E6D8CC]">
               {matchedFacilities.map((fac) => (
                 <div
                   key={fac.id}
-                  className="py-3 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  className="py-3.5 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                 >
                   <div className="min-w-0">
-                    <p className="text-base font-semibold text-[#3A2A33]">{fac.name}</p>
-                    <p className="text-sm text-[#3A2A33] mt-0.5">
+                    <p className="text-[15.5px] font-bold text-[#2B211D]">{fac.name}</p>
+                    <p className="text-[14px] text-[#6B5A52] mt-0.5">
                       {fac.county} · {fac.town} · {isSw ? fac.hoursSw : fac.hoursEn}
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => handleCall(fac.name, fac.phone)}
-                    className="min-h-[44px] px-4 py-2 rounded-full border-2 border-[#B3261E] bg-[#FBF6F1] text-[#B3261E] text-sm font-semibold shrink-0 flex items-center gap-1.5"
+                    className="min-h-[44px] px-4 py-2 rounded-full bg-[#2B211D] hover:bg-[#1A1310] text-white text-[14px] font-bold shrink-0 flex items-center gap-1.5"
                   >
-                    <MapPin className="w-4 h-4" />
-                    <span>
+                    <MapPin className="w-4 h-4 text-[#E2B04A] shrink-0" />
+                    <span className="tabular-nums">
                       {t.common.call} {fac.phone}
                     </span>
                   </button>
@@ -618,11 +591,11 @@ export const RedFlagUrgentScreen: React.FC<RedFlagUrgentScreenProps> = ({
         </div>
 
         <div className="pt-2 space-y-3 text-center">
-          <p className="text-sm text-[#3A2A33]">{t.redFlag.cannotDismissNote}</p>
+          <p className="text-[14.5px] text-[#6B5A52]">{t.redFlag.cannotDismissNote}</p>
           <button
             type="button"
             onClick={() => setStep('followup')}
-            className="w-full min-h-[50px] px-6 py-3 rounded-full border-2 border-[#B3261E] bg-[#FBF6F1] text-[#B3261E] hover:bg-[#F6E4E1] text-base font-semibold"
+            className="w-full min-h-[50px] px-6 py-3 rounded-full border-[1.5px] border-[#9A4A32] bg-[#FFFCF8] text-[#7A3824] hover:bg-[#F1DFD5] text-[15.5px] font-bold"
           >
             {t.redFlag.followUpButton}
           </button>

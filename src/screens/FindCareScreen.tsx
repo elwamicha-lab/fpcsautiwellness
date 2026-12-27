@@ -24,7 +24,9 @@ import { CARE_PROVIDERS } from '../data/providers';
 import { KENYA_COUNTIES, KENYA_COUNTY_TOWNS } from '../data/counties';
 import { INSURANCE_OPTIONS } from '../data/insurers';
 import { TRANSLATIONS } from '../config/translations';
+import { SAUTILUME_PHOTOS } from '../config/photos';
 import { CalmEmptyIllustration, CurvedDivider } from '../components/Illustrations';
+import { SafePhoto } from '../components/SautiLumeBrand';
 import { VoiceInputButton } from '../components/AccessibilityControls';
 import { Tilt3DCard } from '../components/Tilt3DCard';
 
@@ -215,53 +217,61 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
   return (
     <div className="space-y-6">
       <div className="space-y-2">
-        <h1
-          className="text-2xl sm:text-3xl font-semibold"
-          style={{ color: 'var(--theme-primary)' }}
-        >
-          {t.nav.findCare}
+        <h1 className="font-display text-[30px] leading-[1.15] font-normal text-[#2B211D]">
+          {isSw ? (
+            <>
+              Tafuta <em className="italic text-[#9A4A32]">huduma</em> za afya
+            </>
+          ) : (
+            <>
+              Find <em className="italic text-[#9A4A32]">care</em> near you
+            </>
+          )}
         </h1>
-        <p className="text-base text-[#5C4752] leading-relaxed">
+        <p className="text-[15.5px] text-[#6B5A52] leading-[1.5]">
           {isSw
             ? 'Chagua kaunti (kati ya kaunti zote 47), mji, na bima (ikiwemo SHA) kupata watoa huduma wanaolingana.'
             : 'Choose your county (all 47 Kenyan counties), town, and accepted insurance (including SHA) to view matching clinics and support centres.'}
         </p>
       </div>
 
+      <SafePhoto
+        src={SAUTILUME_PHOTOS.clinician}
+        alt={
+          isSw
+            ? 'Daktari mwanamke wa Kenya akiwa kliniki katika mwanga wa utulivu'
+            : 'A reassuring Kenyan doctor in a calm clinic setting'
+        }
+        className="w-full h-52 sm:h-60"
+        roundedClass="rounded-[22px]"
+        imgClassName="object-cover object-top"
+      />
+
       {dialNote && (
-        <div className="p-4 rounded-2xl bg-[#E9F0EB] border border-[#8FA89A] text-base font-semibold text-[#3A2A33]">
+        <div className="p-4 rounded-[18px] bg-[#F1DFD5] border border-[#9A4A32] text-[15px] font-bold text-[#2B211D]">
           {dialNote}
         </div>
       )}
 
       {/* Request Status Tracker */}
       {requests.length > 0 && (
-        <section
-          className="rounded-3xl border p-5 sm:p-6 space-y-4"
-          style={{
-            backgroundColor: 'var(--theme-surface)',
-            borderColor: 'var(--theme-border)',
-            boxShadow: 'var(--theme-shadow)',
-          }}
-        >
-          <h2 className="text-lg font-semibold text-[#3A2A33] flex items-center gap-2">
-            <CalendarCheck className="w-5 h-5" style={{ color: 'var(--theme-primary)' }} />
+        <section className="rounded-[22px] border border-[#E6D8CC] bg-[#FFFCF8] p-5 sm:p-6 space-y-4">
+          <h2 className="text-[19px] font-semibold text-[#2B211D] font-display flex items-center gap-2.5">
+            <span className="w-10 h-10 rounded-[12px] bg-[#F1DFD5] flex items-center justify-center shrink-0">
+              <CalendarCheck className="w-5 h-5 text-[#9A4A32]" />
+            </span>
             <span>{isSw ? 'Ufuatiliaji wa maombi yako' : 'Your appointment and referral requests'}</span>
           </h2>
           <div className="space-y-3">
             {requests.map((req) => (
               <div
                 key={req.id}
-                className="p-4 sm:p-5 rounded-2xl border space-y-3"
-                style={{
-                  backgroundColor: 'var(--theme-surface-elevated)',
-                  borderColor: 'var(--theme-border)',
-                }}
+                className="p-4 sm:p-5 rounded-[18px] border border-[#E6D8CC] bg-[#F7F1EA] space-y-3"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <p className="text-base font-semibold text-[#3A2A33]">{req.providerName}</p>
-                    <p className="text-sm text-[#5C4752] mt-0.5">
+                    <p className="text-[16px] font-bold text-[#2B211D]">{req.providerName}</p>
+                    <p className="text-[14px] text-[#6B5A52] mt-0.5">
                       {req.requestType === 'appointment'
                         ? isSw
                           ? 'Miadi'
@@ -270,7 +280,7 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
                         ? 'Rufaa'
                         : 'Referral'}{' '}
                       · {req.preferredTime} ·{' '}
-                      <span className="font-semibold" style={{ color: 'var(--theme-primary)' }}>
+                      <span className="font-bold text-[#9A4A32]">
                         {statusLabel(req.status)}
                       </span>
                     </p>
@@ -280,12 +290,7 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
                       <button
                         type="button"
                         onClick={() => setSummaryRequest(req)}
-                        className="min-h-[40px] px-3.5 py-1.5 rounded-full text-sm font-semibold border flex items-center gap-1.5"
-                        style={{
-                          backgroundColor: 'var(--theme-secondary-tint)',
-                          borderColor: 'var(--theme-secondary)',
-                          color: '#3A2A33',
-                        }}
+                        className="min-h-[40px] px-3.5 py-1.5 rounded-full text-[13.5px] font-bold border border-[#9A4A32] bg-[#F1DFD5] text-[#7A3824] flex items-center gap-1.5"
                       >
                         <FileText className="w-4 h-4" />
                         <span>{isSw ? 'Muhtasari wa rufaa' : 'View summary'}</span>
@@ -300,12 +305,11 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
                           key={st}
                           type="button"
                           onClick={() => onUpdateRequestStatus(req.id, st)}
-                          className="min-h-[40px] px-3.5 py-1.5 rounded-full text-sm font-semibold border"
-                          style={{
-                            backgroundColor: active ? 'var(--theme-primary)' : '#FBF6F1',
-                            borderColor: active ? 'var(--theme-primary)' : 'var(--theme-border)',
-                            color: active ? '#FBF6F1' : '#3A2A33',
-                          }}
+                          className={`min-h-[40px] px-3.5 py-1.5 rounded-full text-[13.5px] font-bold border ${
+                            active
+                              ? 'bg-[#9A4A32] border-[#9A4A32] text-white'
+                              : 'bg-[#FFFCF8] border-[#E6D8CC] text-[#2B211D] hover:bg-[#F1DFD5]'
+                          }`}
                         >
                           {statusLabel(st)}
                         </button>
@@ -317,18 +321,15 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
                 {req.status === 'declined_alternatives' &&
                   req.alternativeProviderIds &&
                   req.alternativeProviderIds.length > 0 && (
-                    <div
-                      className="p-4 rounded-2xl border text-base space-y-1.5 bg-[#FBF6F1]"
-                      style={{ borderColor: 'var(--theme-border)' }}
-                    >
-                      <p className="font-semibold" style={{ color: 'var(--theme-primary)' }}>
+                    <div className="p-4 rounded-[16px] border border-[#E6D8CC] text-[15px] space-y-1.5 bg-[#FFFCF8]">
+                      <p className="font-bold text-[#9A4A32]">
                         {isSw ? 'Watoa huduma mbadala walio karibu:' : 'Suggested alternative providers nearby:'}
                       </p>
                       {req.alternativeProviderIds.map((altId) => {
                         const alt = CARE_PROVIDERS.find((p) => p.id === altId);
                         if (!alt) return null;
                         return (
-                          <p key={alt.id} className="text-[#3A2A33]">
+                          <p key={alt.id} className="text-[#2B211D]">
                             · {alt.name} ({isSw ? alt.feesTextSw : alt.feesTextEn})
                           </p>
                         );
@@ -342,17 +343,10 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
       )}
 
       {/* County -> Town Cascading Picker + Insurance & Speciality Filters */}
-      <section
-        className="rounded-3xl border p-5 space-y-4"
-        style={{
-          backgroundColor: 'var(--theme-surface-elevated)',
-          borderColor: 'var(--theme-border)',
-          boxShadow: 'var(--theme-shadow)',
-        }}
-      >
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+      <section className="rounded-[22px] border border-[#E6D8CC] bg-[#FFFCF8] p-5 space-y-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
           <div className="space-y-1">
-            <label htmlFor="care-county" className="text-xs font-semibold text-[#5C4752]">
+            <label htmlFor="care-county" className="text-[13px] font-bold text-[#6B5A52]">
               {isSw ? 'Kaunti (zote 47)' : 'County (all 47)'}
             </label>
             <select
@@ -362,8 +356,7 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
                 setCountyFilter(e.target.value);
                 setTownFilter('all');
               }}
-              className="w-full min-h-[48px] px-4 py-2.5 rounded-2xl border bg-[#FBF6F1] text-base text-[#3A2A33]"
-              style={{ borderColor: 'var(--theme-border)' }}
+              className="w-full sl-input min-h-[50px] px-4 py-2.5 text-[15.5px] text-[#2B211D]"
             >
               {KENYA_COUNTIES.map((c) => (
                 <option key={c} value={c}>
@@ -374,15 +367,14 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
           </div>
 
           <div className="space-y-1">
-            <label htmlFor="care-town" className="text-xs font-semibold text-[#5C4752]">
+            <label htmlFor="care-town" className="text-[13px] font-bold text-[#6B5A52]">
               {isSw ? 'Mji / Eneo' : 'Town / Area'}
             </label>
             <select
               id="care-town"
               value={townFilter}
               onChange={(e) => setTownFilter(e.target.value)}
-              className="w-full min-h-[48px] px-4 py-2.5 rounded-2xl border bg-[#FBF6F1] text-base text-[#3A2A33]"
-              style={{ borderColor: 'var(--theme-border)' }}
+              className="w-full sl-input min-h-[50px] px-4 py-2.5 text-[15.5px] text-[#2B211D]"
             >
               <option value="all">{isSw ? 'Miji yote katika kaunti' : 'All towns in county'}</option>
               {availableTowns.map((tn) => (
@@ -394,15 +386,14 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
           </div>
 
           <div className="space-y-1">
-            <label htmlFor="care-insurance" className="text-xs font-semibold text-[#5C4752]">
+            <label htmlFor="care-insurance" className="text-[13px] font-bold text-[#6B5A52]">
               {isSw ? 'Bima inayokubaliwa' : 'Insurance accepted'}
             </label>
             <select
               id="care-insurance"
               value={insuranceFilter}
               onChange={(e) => setInsuranceFilter(e.target.value)}
-              className="w-full min-h-[48px] px-4 py-2.5 rounded-2xl border bg-[#FBF6F1] text-base text-[#3A2A33]"
-              style={{ borderColor: 'var(--theme-border)' }}
+              className="w-full sl-input min-h-[50px] px-4 py-2.5 text-[15.5px] text-[#2B211D]"
             >
               <option value="all">{isSw ? 'Bima zote / Bila bima' : 'All insurers / Self-pay'}</option>
               {INSURANCE_OPTIONS.map((ins) => (
@@ -414,15 +405,14 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
           </div>
 
           <div className="space-y-1">
-            <label htmlFor="care-speciality" className="text-xs font-semibold text-[#5C4752]">
+            <label htmlFor="care-speciality" className="text-[13px] font-bold text-[#6B5A52]">
               {isSw ? 'Taaluma' : 'Speciality'}
             </label>
             <select
               id="care-speciality"
               value={specialityFilter}
               onChange={(e) => setSpecialityFilter(e.target.value as 'all' | CareSpeciality)}
-              className="w-full min-h-[48px] px-4 py-2.5 rounded-2xl border bg-[#FBF6F1] text-base text-[#3A2A33]"
-              style={{ borderColor: 'var(--theme-border)' }}
+              className="w-full sl-input min-h-[50px] px-4 py-2.5 text-[15.5px] text-[#2B211D]"
             >
               {SPECIALITIES.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -433,15 +423,14 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
           </div>
 
           <div className="space-y-1">
-            <label htmlFor="care-cost" className="text-xs font-semibold text-[#5C4752]">
+            <label htmlFor="care-cost" className="text-[13px] font-bold text-[#6B5A52]">
               {isSw ? 'Gharama' : 'Cost tier'}
             </label>
             <select
               id="care-cost"
               value={costFilter}
               onChange={(e) => setCostFilter(e.target.value as 'all' | CareCostTier)}
-              className="w-full min-h-[48px] px-4 py-2.5 rounded-2xl border bg-[#FBF6F1] text-base text-[#3A2A33]"
-              style={{ borderColor: 'var(--theme-border)' }}
+              className="w-full sl-input min-h-[50px] px-4 py-2.5 text-[15.5px] text-[#2B211D]"
             >
               <option value="all">{isSw ? 'Gharama zote' : 'All cost tiers'}</option>
               <option value="free">{isSw ? 'Bure' : 'Free'}</option>
@@ -451,15 +440,14 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
           </div>
 
           <div className="space-y-1">
-            <label htmlFor="care-lang" className="text-xs font-semibold text-[#5C4752]">
+            <label htmlFor="care-lang" className="text-[13px] font-bold text-[#6B5A52]">
               {isSw ? 'Lugha' : 'Language'}
             </label>
             <select
               id="care-lang"
               value={langFilter}
               onChange={(e) => setLangFilter(e.target.value as 'all' | 'English' | 'Kiswahili')}
-              className="w-full min-h-[48px] px-4 py-2.5 rounded-2xl border bg-[#FBF6F1] text-base text-[#3A2A33]"
-              style={{ borderColor: 'var(--theme-border)' }}
+              className="w-full sl-input min-h-[50px] px-4 py-2.5 text-[15.5px] text-[#2B211D]"
             >
               <option value="all">{isSw ? 'Lugha zote' : 'Any language'}</option>
               <option value="English">English</option>
@@ -472,12 +460,11 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
           <button
             type="button"
             onClick={() => setTelehealthOnly((v) => !v)}
-            className="min-h-[44px] px-5 py-2 rounded-full border text-sm font-semibold"
-            style={{
-              backgroundColor: telehealthOnly ? 'var(--theme-primary)' : '#FBF6F1',
-              borderColor: telehealthOnly ? 'var(--theme-primary)' : 'var(--theme-border)',
-              color: telehealthOnly ? '#FBF6F1' : '#3A2A33',
-            }}
+            className={`min-h-[44px] px-5 py-2 rounded-full border text-[14px] font-bold ${
+              telehealthOnly
+                ? 'bg-[#9A4A32] border-[#9A4A32] text-white'
+                : 'bg-[#FFFCF8] border-[#E6D8CC] text-[#2B211D] hover:bg-[#F1DFD5]'
+            }`}
           >
             {telehealthOnly ? '✓ ' : ''}
             {isSw ? 'Huduma kwa simu / mtandao' : 'Telehealth available'}
@@ -492,29 +479,21 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
         {filteredProviders.map((prov) => (
           <Tilt3DCard
             key={prov.id}
-            className="rounded-3xl border p-6"
-            style={{
-              backgroundColor: 'var(--theme-surface)',
-              borderColor: 'var(--theme-border)',
-              boxShadow: 'var(--theme-shadow)',
-            }}
+            className="rounded-[22px] border border-[#E6D8CC] bg-[#FFFCF8] p-6"
           >
             <article className="h-full flex flex-col justify-between gap-4">
             <div className="space-y-3">
               <div className="flex items-start justify-between gap-3">
-                <h2 className="text-lg font-semibold text-[#3A2A33] leading-snug">
+                <h2 className="text-[19px] font-semibold text-[#2B211D] font-display leading-snug">
                   {prov.name}
                 </h2>
-                <span
-                  className="text-sm font-semibold shrink-0 flex items-center gap-1"
-                  style={{ color: 'var(--theme-primary)' }}
-                >
+                <span className="text-[13.5px] font-bold shrink-0 flex items-center gap-1 text-[#9A4A32]">
                   <MapPin className="w-4 h-4" />
                   {prov.county} · {prov.town}
                 </span>
               </div>
 
-              <p className="text-sm text-[#5C4752]">
+              <p className="text-[14px] text-[#6B5A52]">
                 {prov.registrationStatus} · {prov.languages.join(', ')}
                 {prov.telehealth ? ' · Telehealth' : ''}
                 {prov.acceptedInsurances.length > 0
@@ -522,23 +501,20 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
                   : ''}
               </p>
 
-              <ul className="text-base text-[#3A2A33] space-y-1.5 pt-1">
+              <ul className="text-[15.5px] text-[#2B211D] space-y-1.5 pt-1">
                 {(isSw ? prov.servicesSw : prov.servicesEn).map((srv) => (
                   <li key={srv} className="flex items-start gap-2.5">
-                    <CheckCircle2
-                      className="w-4 h-4 shrink-0 mt-1"
-                      style={{ color: 'var(--theme-primary)' }}
-                    />
+                    <CheckCircle2 className="w-4 h-4 shrink-0 mt-1 text-[#9A4A32]" />
                     <span>{srv}</span>
                   </li>
                 ))}
               </ul>
 
-              <p className="text-base font-semibold pt-1" style={{ color: 'var(--theme-accent)' }}>
+              <p className="text-[15.5px] font-bold pt-1 text-[#7A3824]">
                 {isSw ? prov.feesTextSw : prov.feesTextEn}
               </p>
 
-              <div className="text-sm text-[#5C4752] tabular-nums flex flex-wrap items-center gap-3">
+              <div className="text-[14px] text-[#6B5A52] tabular-nums flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   onClick={() =>
@@ -546,9 +522,9 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
                       `${isSw ? 'Mfano wa simu kwa' : 'Prototype call to'} ${prov.name}: ${prov.phone}`
                     )
                   }
-                  className="min-h-[40px] px-3.5 py-1.5 rounded-full border border-[#6B2D5C] bg-[#FBF6F1] text-[#6B2D5C] font-semibold inline-flex items-center gap-1.5"
+                  className="min-h-[44px] px-4 py-1.5 rounded-full bg-[#2B211D] hover:bg-[#1A1310] text-white font-bold inline-flex items-center gap-1.5"
                 >
-                  <Phone className="w-3.5 h-3.5" />
+                  <Phone className="w-3.5 h-3.5 text-[#E2B04A]" />
                   <span>
                     {t.common.call} {prov.phone}
                   </span>
@@ -567,21 +543,19 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
 
             <div
               className="flex flex-wrap gap-2.5 pt-3 border-t"
-              style={{ borderColor: 'var(--theme-border)' }}
+              style={{ borderColor: '#E6D8CC' }}
             >
               <button
                 type="button"
                 onClick={() => openModal(prov, 'appointment')}
-                className="flex-1 min-h-[48px] px-4 py-2.5 rounded-full text-[#FBF6F1] text-sm font-semibold"
-                style={{ backgroundColor: 'var(--theme-primary)' }}
+                className="flex-1 min-h-[48px] px-4 py-2.5 rounded-full bg-[#9A4A32] hover:bg-[#7A3824] text-white text-sm font-bold"
               >
                 {isSw ? 'Omba miadi' : 'Request appointment'}
               </button>
               <button
                 type="button"
                 onClick={() => openModal(prov, 'referral')}
-                className="flex-1 min-h-[48px] px-4 py-2.5 rounded-full border bg-[#FBF6F1] text-sm font-semibold"
-                style={{ borderColor: 'var(--theme-primary)', color: 'var(--theme-primary)' }}
+                className="flex-1 min-h-[48px] px-4 py-2.5 rounded-full border-[1.5px] border-[#9A4A32] bg-transparent text-[#7A3824] hover:bg-[#F1DFD5] text-sm font-bold"
               >
                 {isSw ? 'Omba rufaa' : 'Request referral'}
               </button>
@@ -592,15 +566,9 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
       </div>
 
       {filteredProviders.length === 0 && (
-        <div
-          className="rounded-3xl border p-8 text-center space-y-4"
-          style={{
-            backgroundColor: 'var(--theme-surface-elevated)',
-            borderColor: 'var(--theme-border)',
-          }}
-        >
+        <div className="rounded-[22px] border border-[#E6D8CC] bg-[#FFFCF8] p-8 text-center space-y-4">
           <CalmEmptyIllustration />
-          <p className="text-base text-[#5C4752] leading-relaxed">
+          <p className="text-[15.5px] text-[#6B5A52] leading-[1.5]">
             {isSw
               ? `Hakuna vituo vilivyoorodheshwa katika ${countyFilter}${
                   townFilter !== 'all' ? ` (${townFilter})` : ''
@@ -615,18 +583,17 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
       {/* Request Appointment / Structured Referral Modal */}
       {modalProvider && (
         <div
-          className="fixed inset-0 z-50 bg-[#3A2A33]/45 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+          className="fixed inset-0 z-50 bg-[#2B211D]/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
           role="dialog"
           aria-modal="true"
         >
           <form
             onSubmit={handleSubmitRequest}
-            className="w-full sm:max-w-lg max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl p-6 sm:p-7 space-y-4 border bg-[#FBF6F1]"
-            style={{ borderColor: 'var(--theme-border)', boxShadow: 'var(--theme-shadow)' }}
+            className="w-full sm:max-w-lg max-h-[90vh] overflow-y-auto rounded-t-[24px] sm:rounded-[22px] p-6 sm:p-7 space-y-4 border border-[#E6D8CC] bg-[#F7F1EA]"
           >
             <div className="flex items-start justify-between gap-2">
               <div>
-                <h2 className="text-xl font-semibold text-[#3A2A33]">
+                <h2 className="text-[22px] font-semibold text-[#2B211D] font-display">
                   {reqType === 'appointment'
                     ? isSw
                       ? 'Omba miadi'
@@ -635,14 +602,14 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
                     ? 'Fomu ya rufaa ya kliniki'
                     : 'Structured referral form'}
                 </h2>
-                <p className="text-sm text-[#5C4752] mt-1">
+                <p className="text-[14px] text-[#6B5A52] mt-1">
                   {modalProvider.name} · {modalProvider.county}, {modalProvider.town}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setModalProvider(null)}
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-[#5C4752]"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-[#2B211D] hover:bg-[#F1DFD5]"
                 aria-label={t.common.close}
               >
                 <X className="w-5 h-5" />
@@ -652,7 +619,7 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
             {reqType === 'referral' && (
               <div className="space-y-4">
                 <div className="space-y-1.5">
-                  <label htmlFor="ref-main-sym" className="block text-sm font-semibold text-[#3A2A33]">
+                  <label htmlFor="ref-main-sym" className="block text-[14px] font-bold text-[#2B211D]">
                     {isSw ? 'Dalili kuu (lazima)' : 'Main symptom (required)'}
                   </label>
                   <input
@@ -666,14 +633,13 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
                         ? 'mf. Maumivu makali ya hedhi au kutokwa damu'
                         : 'e.g. Heavy bleeding or pelvic pain'
                     }
-                    className="w-full min-h-[48px] px-4 py-2.5 rounded-2xl border bg-[#FBF6F1] text-base text-[#3A2A33]"
-                    style={{ borderColor: 'var(--theme-border)' }}
+                    className="w-full sl-input min-h-[50px] px-4 py-2.5 text-[15.5px] text-[#2B211D]"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="space-y-1.5">
-                    <label className="block text-sm font-semibold text-[#3A2A33]">
+                    <label className="block text-[14px] font-bold text-[#2B211D]">
                       {isSw ? 'Ilianza lini?' : 'Onset (when did it start?)'}
                     </label>
                     <div className="grid grid-cols-2 gap-2">
@@ -688,8 +654,7 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
                           const v = Math.max(min, Math.min(max, Number(e.target.value) || min));
                           setRefOnsetValue(v);
                         }}
-                        className="w-full min-h-[46px] px-3 py-2 rounded-2xl border bg-[#FBF6F1] text-base tabular-nums"
-                        style={{ borderColor: 'var(--theme-border)' }}
+                        className="w-full sl-input min-h-[50px] px-3 py-2 text-[15.5px] tabular-nums text-[#2B211D]"
                       />
                       <select
                         value={refOnsetUnit}
@@ -698,8 +663,7 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
                           setRefOnsetUnit(u);
                           if (u === 'months' && refOnsetValue < 1) setRefOnsetValue(1);
                         }}
-                        className="w-full min-h-[46px] px-2 py-2 rounded-2xl border bg-[#FBF6F1] text-sm"
-                        style={{ borderColor: 'var(--theme-border)' }}
+                        className="w-full sl-input min-h-[50px] px-2 py-2 text-[14px] text-[#2B211D]"
                       >
                         <option value="days">{t.symptoms.daysUnit}</option>
                         <option value="months">{t.symptoms.monthsUnit}</option>
@@ -708,15 +672,14 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
                   </div>
 
                   <div className="space-y-1.5">
-                    <label htmlFor="ref-freq" className="block text-sm font-semibold text-[#3A2A33]">
+                    <label htmlFor="ref-freq" className="block text-[14px] font-bold text-[#2B211D]">
                       {t.symptoms.frequencyLabel}
                     </label>
                     <select
                       id="ref-freq"
                       value={refFrequency}
                       onChange={(e) => setRefFrequency(e.target.value as FrequencyOption)}
-                      className="w-full min-h-[46px] px-3 py-2 rounded-2xl border bg-[#FBF6F1] text-base text-[#3A2A33]"
-                      style={{ borderColor: 'var(--theme-border)' }}
+                      className="w-full sl-input min-h-[50px] px-3 py-2 text-[15.5px] text-[#2B211D]"
                     >
                       <option value="one_off">{isSw ? 'Mara moja' : 'One-off'}</option>
                       <option value="recurring">{isSw ? 'Inajirudia' : 'Comes and goes'}</option>
@@ -726,9 +689,9 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
                 </div>
 
                 <div className="space-y-1.5">
-                  <div className="flex justify-between text-sm font-semibold text-[#3A2A33]">
+                  <div className="flex justify-between text-[14px] font-bold text-[#2B211D]">
                     <label htmlFor="ref-int">{isSw ? 'Ukali (1–10)' : 'Intensity (1–10)'}</label>
-                    <span className="tabular-nums" style={{ color: 'var(--theme-primary)' }}>
+                    <span className="tabular-nums text-[#9A4A32]">
                       {refIntensity} / 10
                     </span>
                   </div>
@@ -739,12 +702,12 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
                     max={10}
                     value={refIntensity}
                     onChange={(e) => setRefIntensity(Number(e.target.value))}
-                    className="w-full accent-[#6B2D5C] h-9"
+                    className="w-full accent-[#9A4A32] h-9"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="ref-other-sym" className="block text-sm font-semibold text-[#3A2A33]">
+                  <label htmlFor="ref-other-sym" className="block text-[14px] font-bold text-[#2B211D]">
                     {isSw ? 'Dalili zingine (hiari)' : 'Other symptoms (optional)'}
                   </label>
                   <input
@@ -757,26 +720,21 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
                         ? 'mf. Uchovu, kichefuchefu, kukosa usingizi'
                         : 'e.g. Fatigue, mild cramping, poor sleep'
                     }
-                    className="w-full min-h-[46px] px-4 py-2 rounded-2xl border bg-[#FBF6F1] text-base text-[#3A2A33]"
-                    style={{ borderColor: 'var(--theme-border)' }}
+                    className="w-full sl-input min-h-[50px] px-4 py-2 text-[15.5px] text-[#2B211D]"
                   />
                 </div>
               </div>
             )}
 
             <div className="space-y-2">
-              <label htmlFor="req-time" className="block text-sm font-semibold text-[#3A2A33]">
+              <label htmlFor="req-time" className="block text-[14px] font-bold text-[#2B211D]">
                 {isSw ? 'Muda unaopendelea' : 'Preferred time'}
               </label>
               <select
                 id="req-time"
                 value={preferredTime}
                 onChange={(e) => setPreferredTime(e.target.value)}
-                className="w-full min-h-[48px] px-4 py-2.5 rounded-2xl border text-base text-[#3A2A33]"
-                style={{
-                  backgroundColor: 'var(--theme-surface-elevated)',
-                  borderColor: 'var(--theme-border)',
-                }}
+                className="w-full sl-input min-h-[50px] px-4 py-2.5 text-[15.5px] text-[#2B211D]"
               >
                 <option>Morning (9:00 AM – 12:00 PM)</option>
                 <option>Afternoon (2:00 PM – 5:00 PM)</option>
@@ -786,7 +744,7 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
 
             <div className="space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <label htmlFor="req-note" className="block text-sm font-semibold text-[#3A2A33]">
+                <label htmlFor="req-note" className="block text-[14px] font-bold text-[#2B211D]">
                   {isSw ? 'Maelezo yako (hiari)' : 'Free-text note (optional)'}
                 </label>
                 <VoiceInputButton
@@ -807,29 +765,25 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
                     ? 'Andika unachotaka kituo kifahamu...'
                     : 'Share only what you feel comfortable sharing...'
                 }
-                className="w-full p-4 rounded-2xl border text-base text-[#3A2A33]"
-                style={{
-                  backgroundColor: 'var(--theme-surface-elevated)',
-                  borderColor: 'var(--theme-border)',
-                }}
+                className="w-full sl-input p-4 text-[15.5px] text-[#2B211D]"
               />
             </div>
 
             {reqType === 'referral' && (
               <label
-                className="flex items-start gap-3 p-4 rounded-2xl border cursor-pointer"
-                style={{
-                  backgroundColor: 'var(--theme-secondary-tint)',
-                  borderColor: 'var(--theme-secondary)',
-                }}
+                className={`flex items-start gap-3 p-4 rounded-[18px] border cursor-pointer transition-colors ${
+                  referralConsentAgreed
+                    ? 'bg-[#F1DFD5] border-[#9A4A32]'
+                    : 'bg-[#FFFCF8] border-[#E6D8CC]'
+                }`}
               >
                 <input
                   type="checkbox"
                   checked={referralConsentAgreed}
                   onChange={(e) => setReferralConsentAgreed(e.target.checked)}
-                  className="mt-1 w-5 h-5 accent-[#6B2D5C] shrink-0"
+                  className="mt-0.5 w-5 h-5 rounded-[7px] accent-[#9A4A32] shrink-0"
                 />
-                <span className="text-base font-semibold text-[#3A2A33]">
+                <span className="text-[15.5px] font-bold text-[#2B211D]">
                   {isSw
                     ? 'Ninakubali kushiriki taarifa hizi na kituo cha rufaa.'
                     : 'I agree to share this information with the referral centre.'}
@@ -840,8 +794,7 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
             <button
               type="submit"
               disabled={reqType === 'referral' && (!mainSymptom.trim() || !referralConsentAgreed)}
-              className="w-full min-h-[52px] px-6 py-3 rounded-full disabled:opacity-45 text-[#FBF6F1] text-base font-semibold"
-              style={{ backgroundColor: 'var(--theme-primary)' }}
+              className="w-full min-h-[52px] px-6 py-3 rounded-full disabled:opacity-45 bg-[#9A4A32] hover:bg-[#7A3824] text-white text-[15.5px] font-bold"
             >
               {reqType === 'referral'
                 ? isSw
@@ -858,37 +811,31 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
       {/* Completed Referral Summary Modal (Printable / Downloadable / Screenshot-ready) */}
       {summaryRequest && summaryRequest.referralDetails && (
         <div
-          className="fixed inset-0 z-50 bg-[#3A2A33]/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+          className="fixed inset-0 z-50 bg-[#2B211D]/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
           role="dialog"
           aria-modal="true"
         >
-          <div
-            className="w-full sm:max-w-lg max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl p-6 sm:p-7 space-y-5 border bg-[#FBF6F1]"
-            style={{ borderColor: 'var(--theme-border)', boxShadow: 'var(--theme-shadow)' }}
-          >
+          <div className="w-full sm:max-w-lg max-h-[90vh] overflow-y-auto rounded-t-[24px] sm:rounded-[22px] p-6 sm:p-7 space-y-5 border border-[#E6D8CC] bg-[#F7F1EA]">
             <div className="flex items-start justify-between gap-2">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: 'var(--theme-primary)' }}>
+                <p className="text-[12.5px] font-bold uppercase tracking-wide text-[#9A4A32]">
                   {isSw ? 'Rufaa imekamilika' : 'Completed referral summary'}
                 </p>
-                <h2 className="text-xl font-semibold text-[#3A2A33] mt-0.5">
+                <h2 className="text-[22px] font-semibold text-[#2B211D] font-display mt-0.5">
                   {summaryRequest.providerName}
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setSummaryRequest(null)}
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-[#5C4752]"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-[#2B211D] hover:bg-[#F1DFD5]"
                 aria-label={t.common.close}
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div
-              className="rounded-2xl border p-5 space-y-2.5 text-base text-[#3A2A33]"
-              style={{ backgroundColor: 'var(--theme-surface)', borderColor: 'var(--theme-border)' }}
-            >
+            <div className="rounded-[18px] border border-[#E6D8CC] bg-[#FFFCF8] p-5 space-y-2.5 text-[15.5px] text-[#2B211D]">
               <p>
                 <strong>{isSw ? 'Mahali:' : 'Location:'}</strong>{' '}
                 {summaryRequest.providerCounty || countyFilter}
@@ -931,14 +878,14 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
                   <strong>{isSw ? 'Maelezo:' : 'Note:'}</strong> {summaryRequest.note}
                 </p>
               )}
-              <p className="text-sm font-semibold pt-2 border-t" style={{ borderColor: 'var(--theme-border)', color: 'var(--theme-primary)' }}>
+              <p className="text-[14px] font-bold pt-2 border-t border-[#E6D8CC] text-[#9A4A32]">
                 {isSw
                   ? 'Idhini imetolewa: Ninakubali kushiriki taarifa hizi na kituo cha rufaa.'
                   : 'Consent recorded: I agree to share this information with the referral centre.'}
               </p>
             </div>
 
-            <p className="text-sm text-[#5C4752] leading-relaxed">
+            <p className="text-[14px] text-[#6B5A52] leading-[1.5]">
               {isSw
                 ? 'Unaweza kuchapisha, kupakua faili, au kupiga picha ya skrini (screenshot) ya muhtasari huu ili uende nao kliniki.'
                 : 'You can print, download, or take a screenshot of this summary card to save or carry with you to the referral centre.'}
@@ -948,8 +895,7 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="flex-1 min-h-[46px] px-4 py-2 rounded-full text-[#FBF6F1] text-sm font-semibold flex items-center justify-center gap-2"
-                style={{ backgroundColor: 'var(--theme-primary)' }}
+                className="flex-1 min-h-[48px] px-4 py-2 rounded-full bg-[#9A4A32] hover:bg-[#7A3824] text-white text-[14px] font-bold flex items-center justify-center gap-2"
               >
                 <Printer className="w-4 h-4" />
                 <span>{isSw ? 'Chapisha' : 'Print summary'}</span>
@@ -957,8 +903,7 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
               <button
                 type="button"
                 onClick={() => handleDownloadReferral(summaryRequest)}
-                className="flex-1 min-h-[46px] px-4 py-2 rounded-full border bg-[#FBF6F1] text-sm font-semibold flex items-center justify-center gap-2"
-                style={{ borderColor: 'var(--theme-primary)', color: 'var(--theme-primary)' }}
+                className="flex-1 min-h-[48px] px-4 py-2 rounded-full border-[1.5px] border-[#9A4A32] bg-transparent hover:bg-[#F1DFD5] text-[#7A3824] text-[14px] font-bold flex items-center justify-center gap-2"
               >
                 <Download className="w-4 h-4" />
                 <span>{isSw ? 'Pakua muhtasari' : 'Download summary'}</span>

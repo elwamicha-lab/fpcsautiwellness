@@ -59,9 +59,9 @@ export const AppLockScreen: React.FC<AppLockScreenProps> = ({
             onClick={onQuickExit}
             className="min-h-[44px] px-4 py-2 rounded-full text-sm font-semibold border"
             style={{
-              backgroundColor: discreetMode ? '#EFEFEF' : '#FBF6F1',
-              borderColor: discreetMode ? '#CCCCCC' : 'var(--theme-border)',
-              color: discreetMode ? '#333333' : '#3A2A33',
+              backgroundColor: discreetMode ? '#EFEFEF' : '#FFFCF8',
+              borderColor: discreetMode ? '#CCCCCC' : '#E6D8CC',
+              color: discreetMode ? '#333333' : '#2B211D',
             }}
           >
             {isSw ? 'Toka haraka' : 'Quick exit'}
@@ -71,8 +71,8 @@ export const AppLockScreen: React.FC<AppLockScreenProps> = ({
         <div
           className="w-14 h-14 rounded-full mx-auto flex items-center justify-center"
           style={{
-            backgroundColor: discreetMode ? '#E2E2E2' : '#FBF6F1',
-            color: discreetMode ? '#333333' : 'var(--theme-primary)',
+            backgroundColor: discreetMode ? '#E2E2E2' : '#F1DFD5',
+            color: discreetMode ? '#333333' : '#9A4A32',
           }}
         >
           {discreetMode ? <StickyNote className="w-6 h-6" /> : <Lock className="w-6 h-6" />}
@@ -80,11 +80,11 @@ export const AppLockScreen: React.FC<AppLockScreenProps> = ({
 
         <div>
           <h1
-            className={`text-xl font-semibold ${discreetMode ? 'font-sans text-[#333333]' : 'font-display text-[#3A2A33]'}`}
+            className={`text-xl font-semibold ${discreetMode ? 'font-sans text-[#333333]' : 'font-display text-[#2B211D]'}`}
           >
             {discreetMode ? APP_CONFIG.discreetTitle : APP_CONFIG.workingTitle}
           </h1>
-          <p className="text-base mt-1" style={{ color: discreetMode ? '#5E5E5E' : '#5C4752' }}>
+          <p className="text-base mt-1" style={{ color: discreetMode ? '#5E5E5E' : '#6B5A52' }}>
             {isSw ? 'Weka PIN yako ya tarakimu 4' : 'Enter your 4-digit PIN to open'}
           </p>
         </div>
@@ -102,21 +102,21 @@ export const AppLockScreen: React.FC<AppLockScreenProps> = ({
                       : 'var(--theme-primary)'
                     : 'transparent',
                 borderColor: error
-                  ? '#B3261E'
+                  ? '#7A3824'
                   : pin.length > idx
                   ? discreetMode
                     ? '#333333'
                     : 'var(--theme-primary)'
                   : discreetMode
                   ? '#999999'
-                  : 'var(--theme-secondary)',
+                  : '#E6D8CC',
               }}
             />
           ))}
         </div>
 
         {error && (
-          <p className="text-sm font-semibold text-[#B3261E]">
+          <p className="text-sm font-bold text-[#7A3824]">
             {isSw ? 'PIN si sahihi. Jaribu tena.' : 'Incorrect PIN. Please try again.'}
           </p>
         )}
@@ -131,7 +131,7 @@ export const AppLockScreen: React.FC<AppLockScreenProps> = ({
                   type="button"
                   onClick={() => setPin((p) => p.slice(0, -1))}
                   className="min-h-[52px] rounded-full text-sm font-semibold"
-                  style={{ color: discreetMode ? '#5E5E5E' : '#5C4752' }}
+                  style={{ color: discreetMode ? '#5E5E5E' : '#6B5A52' }}
                 >
                   {isSw ? 'Futa' : 'Del'}
                 </button>
@@ -144,9 +144,9 @@ export const AppLockScreen: React.FC<AppLockScreenProps> = ({
                 onClick={() => handleDigit(key)}
                 className="min-h-[52px] rounded-full text-lg font-semibold tabular-nums border"
                 style={{
-                  backgroundColor: discreetMode ? '#EFEFEF' : '#FBF6F1',
-                  borderColor: discreetMode ? '#CCCCCC' : 'var(--theme-border)',
-                  color: discreetMode ? '#333333' : '#3A2A33',
+                  backgroundColor: discreetMode ? '#EFEFEF' : '#F7F1EA',
+                  borderColor: discreetMode ? '#CCCCCC' : '#E6D8CC',
+                  color: discreetMode ? '#333333' : '#2B211D',
                 }}
               >
                 {key}

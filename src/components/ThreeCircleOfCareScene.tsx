@@ -391,7 +391,7 @@ export const ThreeCircleOfCareScene: React.FC<ThreeCircleOfCareSceneProps> = ({
     petalGeo.translate(0, 0, -0.02);
 
     const outerPetalMat = new THREE.MeshPhysicalMaterial({
-      color: lossRecorded ? '#CFC8DA' : '#F6E3DE',
+      color: lossRecorded ? '#CFC8DA' : '#F1DFD5',
       roughness: 0.44,
       metalness: 0.05,
       clearcoat: 0.35,
@@ -889,7 +889,7 @@ export const ThreeCircleOfCareScene: React.FC<ThreeCircleOfCareSceneProps> = ({
           <h2 className="text-xl font-semibold" style={{ color: 'var(--theme-primary)' }}>
             {isSw ? `Karibu, ${displayName}` : `Your Circle of Care, ${displayName}`}
           </h2>
-          <p className="text-base text-[#5C4752]">
+          <p className="text-base text-[#6B5A52]">
             {isSw
               ? 'Chagua huduma unayohitaji leo kwa kubofya kadi zilizo hapa chini.'
               : 'Choose any care station below to move at your own pace.'}
@@ -924,18 +924,18 @@ export const ThreeCircleOfCareScene: React.FC<ThreeCircleOfCareSceneProps> = ({
         className="absolute top-3.5 left-3.5 right-3.5 pointer-events-none flex items-start justify-between gap-2 z-10"
       >
         <div
-          className="pointer-events-auto rounded-2xl border px-4 py-2.5 max-w-md"
+          className="pointer-events-auto rounded-[18px] border px-4 py-2.5 max-w-md"
           style={{
-            backgroundColor: 'rgba(253, 248, 244, 0.92)',
-            borderColor: 'var(--theme-border)',
+            backgroundColor: 'rgba(255, 252, 248, 0.94)',
+            borderColor: '#E6D8CC',
           }}
         >
-          <p className="text-xs font-semibold text-[#5C4752]">
+          <p className="text-xs font-bold text-[#6B5A52]">
             {isSw ? 'Buruta kuzungusha · Gusa taa kuchagua' : 'Drag to orbit 360° · Tap any orb to explore'}
           </p>
           <h2
-            className="text-base sm:text-lg font-semibold leading-snug"
-            style={{ color: lossRecorded ? LOSS_MOOD_PALETTE.primary : 'var(--theme-primary)' }}
+            className="text-base sm:text-lg font-semibold font-display leading-snug"
+            style={{ color: lossRecorded ? LOSS_MOOD_PALETTE.primary : '#2B211D' }}
           >
             {isSw ? 'Mduara wa Huduma (3D)' : 'Interactive 3D Circle of Care'}
           </h2>
@@ -953,10 +953,10 @@ export const ThreeCircleOfCareScene: React.FC<ThreeCircleOfCareSceneProps> = ({
               ? 'Panua mwonekano wa 3D'
               : 'Expand 3D view'
           }
-          className="pointer-events-auto min-w-[44px] min-h-[44px] rounded-full border flex items-center justify-center text-[#3A2A33]"
+          className="pointer-events-auto min-w-[44px] min-h-[44px] rounded-full border flex items-center justify-center text-[#2B211D]"
           style={{
-            backgroundColor: 'rgba(253, 248, 244, 0.94)',
-            borderColor: 'var(--theme-border)',
+            backgroundColor: 'rgba(255, 252, 248, 0.94)',
+            borderColor: '#E6D8CC',
           }}
         >
           {expandedView ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
@@ -974,10 +974,10 @@ export const ThreeCircleOfCareScene: React.FC<ThreeCircleOfCareSceneProps> = ({
         <button
           type="button"
           onClick={() => setDockCollapsed((c) => !c)}
-          className="min-h-[38px] px-4 py-1 rounded-t-2xl border border-b-0 text-xs font-semibold flex items-center gap-1.5 text-[#3A2A33]"
+          className="min-h-[38px] px-4 py-1 rounded-t-2xl border border-b-0 text-xs font-bold flex items-center gap-1.5 text-[#2B211D]"
           style={{
-            backgroundColor: 'rgba(253, 248, 244, 0.95)',
-            borderColor: 'var(--theme-border)',
+            backgroundColor: 'rgba(255, 252, 248, 0.95)',
+            borderColor: '#E6D8CC',
           }}
         >
           {dockCollapsed ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -993,30 +993,24 @@ export const ThreeCircleOfCareScene: React.FC<ThreeCircleOfCareSceneProps> = ({
         </button>
 
         <div
-          className="w-full rounded-3xl border p-3 sm:p-4 space-y-3"
+          className="w-full rounded-[22px] border p-3 sm:p-4 space-y-3"
           style={{
-            backgroundColor: 'rgba(253, 248, 244, 0.96)',
-            borderColor: 'var(--theme-border)',
-            boxShadow: '0 10px 28px rgba(58, 42, 51, 0.14)',
+            backgroundColor: 'rgba(255, 252, 248, 0.96)',
+            borderColor: '#E6D8CC',
+            boxShadow: '0 8px 24px rgba(43, 33, 29, 0.08)',
           }}
         >
           {/* Selected 3D Station Action Bar */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div className="flex items-start gap-2.5 min-w-0">
-              <span
-                className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 mt-0.5"
-                style={{
-                  backgroundColor: 'var(--theme-surface)',
-                  color: 'var(--theme-primary)',
-                }}
-              >
+              <span className="w-9 h-9 rounded-[12px] bg-[#F1DFD5] text-[#9A4A32] flex items-center justify-center shrink-0 mt-0.5">
                 <ActiveIcon className="w-4 h-4" />
               </span>
               <div className="min-w-0">
-                <p className="text-base font-semibold text-[#3A2A33] leading-tight">
+                <p className="text-base font-bold text-[#2B211D] leading-tight">
                   {isSw ? activeStation.titleSw : activeStation.titleEn}
                   {breathingOn && (
-                    <span className="ml-2 text-sm font-normal text-[#5C4752]">
+                    <span className="ml-2 text-sm font-normal text-[#6B5A52]">
                       ·{' '}
                       {breathPhase === 'in'
                         ? isSw
@@ -1032,7 +1026,7 @@ export const ThreeCircleOfCareScene: React.FC<ThreeCircleOfCareSceneProps> = ({
                     </span>
                   )}
                 </p>
-                <p className="text-sm text-[#5C4752] truncate">
+                <p className="text-sm text-[#6B5A52] truncate">
                   {isSw ? activeStation.descSw : activeStation.descEn}
                 </p>
               </div>
@@ -1042,14 +1036,14 @@ export const ThreeCircleOfCareScene: React.FC<ThreeCircleOfCareSceneProps> = ({
               <button
                 type="button"
                 onClick={() => setBreathingOn((b) => !b)}
-                className="min-h-[42px] px-3.5 py-1.5 rounded-full border text-sm font-semibold flex items-center gap-1.5 whitespace-nowrap"
+                className="min-h-[42px] px-3.5 py-1.5 rounded-full border text-sm font-bold flex items-center gap-1.5 whitespace-nowrap"
                 style={{
-                  backgroundColor: breathingOn ? 'var(--theme-secondary-tint)' : '#FBF6F1',
-                  borderColor: breathingOn ? 'var(--theme-secondary)' : 'var(--theme-border)',
-                  color: '#3A2A33',
+                  backgroundColor: breathingOn ? '#F1DFD5' : '#FFFCF8',
+                  borderColor: breathingOn ? '#9A4A32' : '#E6D8CC',
+                  color: '#2B211D',
                 }}
               >
-                <Wind className="w-4 h-4" />
+                <Wind className="w-4 h-4 text-[#9A4A32]" />
                 <span>
                   {breathingOn
                     ? isSw
@@ -1068,8 +1062,7 @@ export const ThreeCircleOfCareScene: React.FC<ThreeCircleOfCareSceneProps> = ({
                   focusStationRef.current = null;
                 }}
                 aria-label={isSw ? 'Weka kamera upya' : 'Reset camera view'}
-                className="min-w-[42px] min-h-[42px] rounded-full border bg-[#FBF6F1] flex items-center justify-center text-[#3A2A33]"
-                style={{ borderColor: 'var(--theme-border)' }}
+                className="min-w-[42px] min-h-[42px] rounded-full border border-[#E6D8CC] bg-[#FFFCF8] flex items-center justify-center text-[#2B211D] hover:bg-[#F1DFD5]"
               >
                 <RotateCcw className="w-4 h-4" />
               </button>
@@ -1077,8 +1070,7 @@ export const ThreeCircleOfCareScene: React.FC<ThreeCircleOfCareSceneProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate(activeStation.id)}
-                className="min-h-[42px] px-4 py-1.5 rounded-full text-[#FBF6F1] text-sm font-semibold flex items-center gap-1.5 whitespace-nowrap"
-                style={{ backgroundColor: 'var(--theme-primary)' }}
+                className="min-h-[42px] px-4 py-1.5 rounded-full bg-[#9A4A32] hover:bg-[#7A3824] text-white text-sm font-bold flex items-center gap-1.5 whitespace-nowrap"
               >
                 <span>{isSw ? activeStation.ctaSw : activeStation.ctaEn}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -1098,11 +1090,11 @@ export const ThreeCircleOfCareScene: React.FC<ThreeCircleOfCareSceneProps> = ({
                     setSelectedId(st.id);
                     focusStationRef.current = st.id;
                   }}
-                  className="min-h-[38px] px-3 py-1 rounded-full border text-xs font-semibold whitespace-nowrap shrink-0"
+                  className="min-h-[38px] px-3 py-1 rounded-full border text-xs font-bold whitespace-nowrap shrink-0"
                   style={{
-                    backgroundColor: selected ? 'var(--theme-primary)' : '#FBF6F1',
-                    borderColor: selected ? 'var(--theme-primary)' : 'var(--theme-border)',
-                    color: selected ? '#FBF6F1' : '#3A2A33',
+                    backgroundColor: selected ? '#9A4A32' : '#FFFCF8',
+                    borderColor: selected ? '#9A4A32' : '#E6D8CC',
+                    color: selected ? '#FFFFFF' : '#2B211D',
                   }}
                 >
                   {isSw ? st.titleSw : st.titleEn}

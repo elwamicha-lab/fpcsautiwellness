@@ -9,6 +9,7 @@ import {
   Home,
   Menu,
   MessageSquareHeart,
+  Phone,
   ShieldCheck,
   Stethoscope,
   StickyNote,
@@ -38,7 +39,7 @@ import {
   UserProfile,
 } from './types/app';
 import { APP_CONFIG } from './config/appConfig';
-import { DISCREET_NOTES_PALETTE, URGENT_PALETTE, getThemeCssVars } from './config/theme';
+import { DISCREET_NOTES_PALETTE, getThemeCssVars } from './config/theme';
 import { TRANSLATIONS } from './config/translations';
 import { INITIAL_CIRCLE_POSTS, INITIAL_PEER_DMS } from './data/circles';
 import {
@@ -60,6 +61,7 @@ import { RedFlagUrgentScreen } from './components/RedFlagUrgentScreen';
 import { AppLockScreen } from './components/AppLockScreen';
 import { DiscreetSplash } from './components/DiscreetSplash';
 import { KangaBorder } from './components/Illustrations';
+import { SautiLumeMark, SautiLumeWordmark } from './components/SautiLumeBrand';
 import { OnboardingScreen } from './screens/OnboardingScreen';
 import { HomeScreen } from './screens/HomeScreen';
 import { SymptomCheckScreen } from './screens/SymptomCheckScreen';
@@ -147,7 +149,7 @@ const VALID_SCREENS: ScreenId[] = [
 ];
 
 const WARM_FAVICON =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%236B2D5C'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23FBF6F1' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23F6E3DE'/%3E%3C/svg%3E";
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23F7F1EA'/%3E%3Ccircle cx='32' cy='34' r='9' fill='%23E2B04A'/%3E%3Cpath d='M14 44 A18 18 0 0 1 50 44' fill='none' stroke='%239A4A32' stroke-width='4.5' stroke-linecap='round'/%3E%3Cline x1='10' y1='44' x2='54' y2='44' stroke='%239A4A32' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E";
 
 const NOTES_FAVICON =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236B6B6B'/%3E%3Cpath d='M20 22h24M20 32h24M20 42h16' stroke='%23EFEFEF' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E";
@@ -509,57 +511,52 @@ export default function App() {
         color: 'var(--theme-text)',
       }}
     >
-      {/* Compact Sticky Top Bar + subtle Kanga accent */}
+      {/* Compact Sticky Top Bar + thin Kanga trim */}
       <header
-        className="sticky top-0 z-30 backdrop-blur-md border-b"
+        className="sticky top-0 z-30 border-b"
         style={{
-          backgroundColor: profile.discreetMode ? DISCREET_NOTES_PALETTE.bg : 'var(--theme-bg)',
-          borderColor: profile.discreetMode ? DISCREET_NOTES_PALETTE.border : 'var(--theme-border)',
+          backgroundColor: profile.discreetMode ? DISCREET_NOTES_PALETTE.bg : '#F7F1EA',
+          borderColor: profile.discreetMode ? DISCREET_NOTES_PALETTE.border : '#E6D8CC',
         }}
       >
-        <div className="max-w-7xl mx-auto h-14 px-3 sm:px-6 flex items-center justify-between gap-2">
+        <div className="max-w-7xl mx-auto h-[60px] px-4 sm:px-6 flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => navigate('home')}
-            className="flex items-center gap-2.5 min-h-[44px] min-w-0 text-left"
+            className="flex items-center gap-2 min-h-[44px] min-w-0 text-left"
+            aria-label={visibleAppTitle}
           >
             {profile.discreetMode ? (
-              <span
-                className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
-                style={{
-                  backgroundColor: DISCREET_NOTES_PALETTE.surface,
-                  color: DISCREET_NOTES_PALETTE.text,
-                }}
-              >
-                <StickyNote className="w-4 h-4" />
-              </span>
+              <>
+                <span
+                  className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
+                  style={{
+                    backgroundColor: DISCREET_NOTES_PALETTE.surface,
+                    color: DISCREET_NOTES_PALETTE.text,
+                  }}
+                >
+                  <StickyNote className="w-4 h-4" />
+                </span>
+                <span
+                  className="font-semibold text-base font-sans truncate"
+                  style={{ color: DISCREET_NOTES_PALETTE.text }}
+                >
+                  {visibleAppTitle}
+                </span>
+              </>
             ) : (
-              <AvatarIcon avatarId={profile.avatarId} size="sm" />
+              <>
+                <SautiLumeMark className="w-7 h-7 shrink-0" />
+                <SautiLumeWordmark sizeClass="text-xl" />
+              </>
             )}
-            <span
-              className={`font-semibold text-base truncate ${
-                profile.discreetMode ? 'font-sans' : 'font-display'
-              }`}
-              style={{
-                color: profile.discreetMode
-                  ? DISCREET_NOTES_PALETTE.text
-                  : 'var(--theme-primary)',
-              }}
-            >
-              {visibleAppTitle}
-            </span>
           </button>
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setLanguage(language === 'en' ? 'sw' : 'en')}
-              className="min-h-[40px] px-3 py-1.5 rounded-full border text-sm font-semibold whitespace-nowrap"
-              style={{
-                backgroundColor: 'var(--theme-surface-elevated)',
-                borderColor: 'var(--theme-border)',
-                color: '#3A2A33',
-              }}
+              className="min-h-[40px] px-3 py-1.5 rounded-full border border-[#E6D8CC] bg-[#FFFCF8] text-[#2B211D] text-sm font-bold whitespace-nowrap hover:border-[#9A4A32]"
               aria-label={t.common.languageLabel}
             >
               {language === 'en' ? 'SW' : 'EN'}
@@ -568,17 +565,16 @@ export default function App() {
             <button
               type="button"
               onClick={() => setHelpModalOpen(true)}
-              className="min-h-[40px] px-3.5 py-1.5 rounded-full text-[#FBF6F1] text-sm font-semibold whitespace-nowrap"
-              style={{ backgroundColor: URGENT_PALETTE.red }}
+              className="min-h-[40px] px-3.5 py-1.5 rounded-full bg-[#2B211D] hover:bg-[#1A1310] text-white text-sm font-bold whitespace-nowrap inline-flex items-center gap-1.5"
             >
-              {t.common.getHelpNow}
+              <Phone className="w-3.5 h-3.5 text-[#E2B04A] shrink-0" />
+              <span>{t.common.getHelpNow}</span>
             </button>
 
             <button
               type="button"
               onClick={() => setQuickExitActive(true)}
-              className="min-h-[40px] px-3.5 py-1.5 rounded-full border bg-[#FBF6F1] text-[#3A2A33] text-sm font-semibold whitespace-nowrap"
-              style={{ borderColor: 'var(--theme-border)' }}
+              className="min-h-[40px] px-3.5 py-1.5 rounded-full border-[1.5px] border-[#9A4A32] bg-transparent text-[#7A3824] hover:bg-[#F1DFD5] text-sm font-bold whitespace-nowrap"
             >
               {t.common.quickExit}
             </button>
@@ -592,13 +588,16 @@ export default function App() {
         <aside
           className="hidden lg:flex flex-col w-64 shrink-0 border-r p-4 gap-1.5"
           style={{
-            backgroundColor: 'var(--theme-surface-elevated)',
-            borderColor: 'var(--theme-border)',
+            backgroundColor: '#FFFCF8',
+            borderColor: '#E6D8CC',
           }}
         >
-          <div className="px-3.5 py-2 mb-2 text-sm font-semibold text-[#5C4752]">
-            {profile.displayName} · {profile.county}
-            {profile.town ? ` (${profile.town})` : ''}
+          <div className="px-3.5 py-2 mb-2 flex items-center gap-2.5 text-sm font-semibold text-[#6B5A52]">
+            {!profile.discreetMode && <AvatarIcon avatarId={profile.avatarId} size="sm" />}
+            <span className="truncate">
+              {profile.displayName} · {profile.county}
+              {profile.town ? ` (${profile.town})` : ''}
+            </span>
           </div>
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -608,32 +607,24 @@ export default function App() {
                 key={item.id}
                 type="button"
                 onClick={() => navigate(item.id)}
-                className="min-h-[46px] px-4 py-2.5 rounded-full text-base flex items-center gap-3 text-left transition-colors"
-                style={{
-                  backgroundColor: active ? 'var(--theme-surface)' : 'transparent',
-                  color: active ? 'var(--theme-primary)' : '#5C4752',
-                  fontWeight: active ? 600 : 400,
-                }}
+                className={`min-h-[46px] px-4 py-2.5 rounded-full text-[15px] flex items-center gap-3 text-left transition-colors ${
+                  active
+                    ? 'bg-[#F1DFD5] text-[#9A4A32] font-bold'
+                    : 'text-[#6B5A52] hover:bg-[#F7F1EA] hover:text-[#2B211D] font-normal'
+                }`}
               >
-                <Icon className="w-4 h-4 shrink-0" />
+                <Icon className="w-[18px] h-[18px] shrink-0 stroke-[1.75]" />
                 <span className="truncate">{item.label}</span>
               </button>
             );
           })}
         </aside>
 
-        <main className="flex-1 min-w-0 px-4 sm:px-6 lg:px-8 pt-5 pb-24 lg:pb-14 space-y-6">
+        <main className="flex-1 min-w-0 px-4 sm:px-6 lg:px-8 pt-4 pb-24 lg:pb-14 space-y-4">
           {/* Prototype disclaimer banner */}
-          <div
-            className="border text-sm rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2"
-            style={{
-              backgroundColor: 'var(--theme-surface-elevated)',
-              borderColor: 'var(--theme-border)',
-              color: '#3A2A33',
-            }}
-          >
+          <div className="bg-[#F1DFD5] border border-[#E6D8CC] text-[#2B211D] text-sm rounded-[18px] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
             <span>{APP_CONFIG.prototypeBanner[language]}</span>
-            <span className="text-[#5C4752]">
+            <span className="text-[#6B5A52] font-semibold">
               {language === 'en' ? 'Language: English' : 'Lugha: Kiswahili'}
             </span>
           </div>
@@ -929,11 +920,7 @@ export default function App() {
       {/* Mobile Fixed Bottom Navigation Bar (5 evenly distributed destinations) */}
       <nav
         aria-label="Primary mobile navigation"
-        className="lg:hidden fixed bottom-0 left-0 right-0 z-30 h-16 backdrop-blur-md border-t grid grid-cols-5 items-center"
-        style={{
-          backgroundColor: 'var(--theme-bg)',
-          borderColor: 'var(--theme-border)',
-        }}
+        className="lg:hidden fixed bottom-0 left-0 right-0 z-30 h-16 border-t border-[#E6D8CC] bg-[#FFFCF8] grid grid-cols-5 items-center"
       >
         {primaryBottomTabs.map((tabId) => {
           const item = navItems.find((n) => n.id === tabId)!;
@@ -944,13 +931,11 @@ export default function App() {
               key={tabId}
               type="button"
               onClick={() => navigate(tabId)}
-              className="h-full flex flex-col items-center justify-center gap-0.5 px-1"
-              style={{
-                color: active ? 'var(--theme-primary)' : '#5C4752',
-                fontWeight: active ? 600 : 400,
-              }}
+              className={`h-full flex flex-col items-center justify-center gap-0.5 px-1 ${
+                active ? 'text-[#9A4A32] font-bold' : 'text-[#6B5A52] font-normal'
+              }`}
             >
-              <Icon className="w-5 h-5" />
+              <Icon className="w-5 h-5 stroke-[1.75]" />
               <span className="text-xs truncate max-w-full">{item.label}</span>
             </button>
           );
@@ -959,13 +944,13 @@ export default function App() {
         <button
           type="button"
           onClick={() => setMoreDrawerOpen(true)}
-          className="h-full flex flex-col items-center justify-center gap-0.5 px-1"
-          style={{
-            color: !primaryBottomTabs.includes(activeScreen) ? 'var(--theme-primary)' : '#5C4752',
-            fontWeight: !primaryBottomTabs.includes(activeScreen) ? 600 : 400,
-          }}
+          className={`h-full flex flex-col items-center justify-center gap-0.5 px-1 ${
+            !primaryBottomTabs.includes(activeScreen)
+              ? 'text-[#9A4A32] font-bold'
+              : 'text-[#6B5A52] font-normal'
+          }`}
         >
-          <Menu className="w-5 h-5" />
+          <Menu className="w-5 h-5 stroke-[1.75]" />
           <span className="text-xs">{t.nav.more}</span>
         </button>
       </nav>
@@ -973,24 +958,20 @@ export default function App() {
       {/* Mobile "More" Bottom Sheet for remaining screens */}
       {moreDrawerOpen && (
         <div
-          className="lg:hidden fixed inset-0 z-40 bg-[#3A2A33]/45 backdrop-blur-sm flex items-end"
+          className="lg:hidden fixed inset-0 z-40 bg-[#2B211D]/45 flex items-end"
           onClick={() => setMoreDrawerOpen(false)}
         >
           <div
-            className="bg-[#FBF6F1] w-full rounded-t-3xl p-6 space-y-3 border-t max-h-[82vh] overflow-y-auto"
-            style={{ borderColor: 'var(--theme-border)' }}
+            className="bg-[#F7F1EA] w-full rounded-t-[24px] p-6 space-y-3 border-t border-[#E6D8CC] max-h-[82vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div
-              className="w-10 h-1.5 rounded-full mx-auto"
-              style={{ backgroundColor: 'var(--theme-border)' }}
-            />
+            <div className="w-10 h-1.5 rounded-full mx-auto bg-[#E6D8CC]" />
             <div className="flex items-center justify-between">
-              <p className="text-lg font-semibold text-[#3A2A33] font-display">{t.nav.more}</p>
+              <p className="text-[19px] font-semibold text-[#2B211D] font-display">{t.nav.more}</p>
               <button
                 type="button"
                 onClick={() => setMoreDrawerOpen(false)}
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-[#5C4752]"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-[#6B5A52] hover:bg-[#F1DFD5]"
                 aria-label={t.common.close}
               >
                 <X className="w-5 h-5" />
@@ -1007,15 +988,13 @@ export default function App() {
                       key={item.id}
                       type="button"
                       onClick={() => navigate(item.id)}
-                      className="w-full min-h-[52px] px-5 py-3 rounded-full flex items-center gap-3 text-left text-base border"
-                      style={{
-                        backgroundColor: active ? 'var(--theme-surface)' : 'var(--theme-surface-elevated)',
-                        borderColor: active ? 'var(--theme-primary)' : 'var(--theme-border)',
-                        color: active ? 'var(--theme-primary)' : '#3A2A33',
-                        fontWeight: active ? 600 : 400,
-                      }}
+                      className={`w-full min-h-[52px] px-5 py-3 rounded-[18px] flex items-center gap-3 text-left text-[15.5px] border ${
+                        active
+                          ? 'bg-[#F1DFD5] border-[#9A4A32] text-[#9A4A32] font-bold'
+                          : 'bg-[#FFFCF8] border-[#E6D8CC] text-[#2B211D] font-normal'
+                      }`}
                     >
-                      <Icon className="w-5 h-5 shrink-0" />
+                      <Icon className="w-5 h-5 shrink-0 stroke-[1.75]" />
                       <span>{item.label}</span>
                     </button>
                   );

@@ -79,16 +79,16 @@ export const ReadAloudButton: React.FC<ReadAloudButtonProps> = ({
           compact ? 'min-h-[40px] px-3.5 py-1.5 text-xs' : 'min-h-[44px] px-4 py-2 text-sm'
         }`}
         style={{
-          backgroundColor: speaking ? 'var(--theme-primary)' : '#FBF6F1',
-          borderColor: speaking ? 'var(--theme-primary)' : 'var(--theme-border)',
-          color: speaking ? '#FBF6F1' : '#3A2A33',
+          backgroundColor: speaking ? '#9A4A32' : '#FFFCF8',
+          borderColor: speaking ? '#9A4A32' : '#E6D8CC',
+          color: speaking ? '#FFFFFF' : '#2B211D',
         }}
         aria-label={speaking ? t.common.stopReading : t.common.readAloud}
       >
         {speaking ? <Square className="w-3.5 h-3.5" /> : <Volume2 className="w-4 h-4" />}
         <span>{speaking ? t.common.stopReading : t.common.readAloud}</span>
       </button>
-      {statusNote && <span className="text-xs text-[#5C4752]">{statusNote}</span>}
+      {statusNote && <span className="text-xs text-[#6B5A52]">{statusNote}</span>}
     </div>
   );
 };
@@ -215,17 +215,21 @@ export const VoiceInputButton: React.FC<VoiceInputButtonProps> = ({
           compact ? 'min-h-[44px] min-w-[44px] px-3 py-2 text-sm' : 'min-h-[44px] px-4 py-2 text-sm'
         }`}
         style={{
-          backgroundColor: listening ? '#B3261E' : '#FBF6F1',
-          borderColor: listening ? '#B3261E' : 'var(--theme-border)',
-          color: listening ? '#FBF6F1' : '#3A2A33',
+          backgroundColor: listening ? '#2B211D' : '#FFFCF8',
+          borderColor: listening ? '#2B211D' : '#E6D8CC',
+          color: listening ? '#FFFFFF' : '#2B211D',
         }}
       >
-        {listening ? <MicOff className="w-4 h-4 shrink-0" /> : <Mic className="w-4 h-4 shrink-0" />}
+        {listening ? (
+          <MicOff className="w-4 h-4 shrink-0 text-[#E2B04A]" />
+        ) : (
+          <Mic className="w-4 h-4 shrink-0 text-[#9A4A32]" />
+        )}
         {!compact && (
           <span>{listening ? t.common.stopVoiceInput : t.common.voiceInput}</span>
         )}
       </button>
-      {note && <span className="text-xs text-[#5C4752]">{note}</span>}
+      {note && <span className="text-xs text-[#6B5A52]">{note}</span>}
     </div>
   );
 };

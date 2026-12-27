@@ -1,17 +1,31 @@
 import React, { useState } from 'react';
-import { Check, ShieldCheck, Globe, Phone, ArrowLeft, HeartHandshake } from 'lucide-react';
+import {
+  Check,
+  ShieldCheck,
+  Globe,
+  Phone,
+  ArrowLeft,
+  HeartHandshake,
+  Lock,
+  Languages,
+  MapPin,
+} from 'lucide-react';
 import { AvatarId, Language, SupportPreference, UserProfile } from '../types/app';
 import { TRANSLATIONS } from '../config/translations';
 import { APP_CONFIG } from '../config/appConfig';
 import { KENYA_COUNTIES, KENYA_COUNTY_TOWNS } from '../data/counties';
 import { PHONE_NUMBERS } from '../config/phoneNumbers';
+import { SAUTILUME_PHOTOS } from '../config/photos';
 import { AVATAR_OPTIONS, AvatarIcon } from '../components/AvatarIcon';
 import {
   CircleProgressRing,
-  CurvedDivider,
   KangaBorder,
-  OnboardingWomenIllustration,
 } from '../components/Illustrations';
+import {
+  SafePhoto,
+  SautiLumeMark,
+  SautiLumeWordmark,
+} from '../components/SautiLumeBrand';
 
 interface OnboardingScreenProps {
   language: Language;
@@ -119,47 +133,24 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
   };
 
   return (
-    <div
-      className="min-h-screen flex flex-col"
-      style={{ backgroundColor: 'var(--theme-bg)', color: 'var(--theme-text)' }}
-    >
+    <div className="min-h-screen flex flex-col bg-[#F7F1EA] text-[#2B211D]">
       {/* Prototype notice */}
-      <div
-        className="text-sm text-center py-2 px-4 border-b"
-        style={{
-          backgroundColor: 'var(--theme-surface)',
-          borderColor: 'var(--theme-border)',
-          color: 'var(--theme-text)',
-        }}
-      >
+      <div className="text-sm text-center py-2 px-4 bg-[#F1DFD5] border-b border-[#E6D8CC] text-[#2B211D]">
         {APP_CONFIG.prototypeBanner[language]}
       </div>
 
       {/* Persistent Global Header */}
-      <header
-        className="sticky top-0 z-30 backdrop-blur-md border-b px-4 py-3"
-        style={{
-          backgroundColor: 'rgba(251, 246, 241, 0.94)',
-          borderColor: 'var(--theme-border)',
-        }}
-      >
+      <header className="sticky top-0 z-30 bg-[#F7F1EA] border-b border-[#E6D8CC] px-4 py-2.5">
         <div className="max-w-3xl mx-auto flex items-center justify-between gap-2">
-          <span
-            className="font-display font-semibold text-base truncate"
-            style={{ color: 'var(--theme-primary)' }}
-          >
-            {APP_CONFIG.workingTitle}
-          </span>
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-2 min-w-0">
+            <SautiLumeMark className="w-7 h-7 shrink-0" />
+            <SautiLumeWordmark sizeClass="text-xl" />
+          </div>
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={() => onChangeLanguage(isSw ? 'en' : 'sw')}
-              className="min-h-[42px] px-3 py-1.5 rounded-full border text-sm font-semibold whitespace-nowrap"
-              style={{
-                backgroundColor: 'var(--theme-surface-elevated)',
-                borderColor: 'var(--theme-border)',
-                color: '#3A2A33',
-              }}
+              className="min-h-[40px] px-3 py-1.5 rounded-full border border-[#E6D8CC] bg-[#FFFCF8] text-[#2B211D] text-sm font-bold whitespace-nowrap hover:border-[#9A4A32]"
               aria-label={t.common.languageLabel}
             >
               {isSw ? 'EN' : 'SW'}
@@ -167,19 +158,15 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
             <button
               type="button"
               onClick={onGetHelpNow}
-              className="min-h-[42px] px-4 py-1.5 rounded-full bg-[#B3261E] hover:bg-[#921D17] text-[#FBF6F1] text-sm font-semibold whitespace-nowrap"
+              className="min-h-[40px] px-3.5 py-1.5 rounded-full bg-[#2B211D] hover:bg-[#1A1310] text-white text-sm font-bold whitespace-nowrap inline-flex items-center gap-1.5"
             >
-              {t.common.getHelpNow}
+              <Phone className="w-3.5 h-3.5 text-[#E2B04A] shrink-0" />
+              <span>{t.common.getHelpNow}</span>
             </button>
             <button
               type="button"
               onClick={onQuickExit}
-              className="min-h-[42px] px-4 py-1.5 rounded-full border text-sm font-semibold whitespace-nowrap"
-              style={{
-                backgroundColor: 'var(--theme-surface-elevated)',
-                borderColor: 'var(--theme-border)',
-                color: 'var(--theme-text)',
-              }}
+              className="min-h-[40px] px-3.5 py-1.5 rounded-full border-[1.5px] border-[#9A4A32] bg-transparent text-[#7A3824] hover:bg-[#F1DFD5] text-sm font-bold whitespace-nowrap"
             >
               {t.common.quickExit}
             </button>
@@ -188,41 +175,28 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
       </header>
       <KangaBorder />
 
-      <main className="flex-1 max-w-xl w-full mx-auto px-4 py-6 sm:py-10">
+      <main className="flex-1 max-w-xl w-full mx-auto px-4 py-5 sm:py-8">
         {under18Blocked ? (
-          <div
-            className="rounded-3xl border p-6 sm:p-8 space-y-5"
-            style={{
-              backgroundColor: 'var(--theme-surface)',
-              borderColor: 'var(--theme-border)',
-              boxShadow: 'var(--theme-shadow)',
-            }}
-          >
-            <div
-              className="w-12 h-12 rounded-full flex items-center justify-center"
-              style={{ backgroundColor: '#FBF6F1', color: 'var(--theme-primary)' }}
-            >
-              <HeartHandshake className="w-6 h-6" />
+          <div className="rounded-[22px] bg-[#FFFCF8] border border-[#E6D8CC] p-6 sm:p-8 space-y-5">
+            <div className="w-11 h-11 rounded-[12px] bg-[#F1DFD5] text-[#9A4A32] flex items-center justify-center">
+              <HeartHandshake className="w-6 h-6 stroke-[1.75]" />
             </div>
-            <h1 className="text-2xl font-semibold text-[#3A2A33]">
+            <h1 className="font-display text-[28px] sm:text-[30px] leading-[1.15] font-normal text-[#2B211D]">
               {t.onboarding.under18Title}
             </h1>
-            <p className="text-base text-[#3A2A33] leading-relaxed">
+            <p className="text-[15.5px] text-[#2B211D] leading-[1.5]">
               {t.onboarding.under18Body}
             </p>
 
             {dialNote && (
-              <div className="p-4 rounded-2xl bg-[#E9F0EB] border border-[#8FA89A] text-sm font-semibold text-[#3A2A33]">
+              <div className="p-4 rounded-[18px] bg-[#F1DFD5] border border-[#E6D8CC] text-sm font-bold text-[#2B211D]">
                 {dialNote}
               </div>
             )}
 
-            <div className="space-y-3 pt-2">
-              <div
-                className="p-4 rounded-2xl border space-y-2.5"
-                style={{ backgroundColor: '#FBF6F1', borderColor: 'var(--theme-border)' }}
-              >
-                <p className="text-base font-semibold text-[#6B2D5C]">
+            <div className="space-y-3 pt-1">
+              <div className="p-4 rounded-[18px] bg-[#F7F1EA] border border-[#E6D8CC] space-y-2.5">
+                <p className="text-[15.5px] font-bold text-[#2B211D]">
                   {t.onboarding.under18ChildLine}
                 </p>
                 <button
@@ -232,23 +206,17 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
                       `${t.onboarding.under18ChildLine}: ${PHONE_NUMBERS.childHelpline}`
                     )
                   }
-                  className="w-full min-h-[46px] px-5 py-2.5 rounded-full bg-[#B3261E] text-[#FBF6F1] text-sm font-semibold flex items-center justify-center gap-2"
+                  className="w-full min-h-[48px] px-5 py-2.5 rounded-full bg-[#2B211D] hover:bg-[#1A1310] text-white text-sm font-bold flex items-center justify-center gap-2"
                 >
-                  <Phone className="w-4 h-4" />
+                  <Phone className="w-4 h-4 text-[#E2B04A]" />
                   <span className="tabular-nums">
                     {t.common.call} {PHONE_NUMBERS.childHelpline}
                   </span>
                 </button>
               </div>
 
-              <div
-                className="p-4 rounded-2xl border space-y-2.5"
-                style={{
-                  backgroundColor: 'var(--theme-secondary-tint)',
-                  borderColor: 'var(--theme-secondary)',
-                }}
-              >
-                <p className="text-base font-semibold text-[#3A2A33]">
+              <div className="p-4 rounded-[18px] bg-[#F1DFD5] border border-[#E6D8CC] space-y-2.5">
+                <p className="text-[15.5px] font-bold text-[#2B211D]">
                   {t.onboarding.under18Youth}
                 </p>
                 <button
@@ -258,9 +226,9 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
                       `${t.onboarding.under18Youth}: ${PHONE_NUMBERS.youthFriendlyService}`
                     )
                   }
-                  className="w-full min-h-[46px] px-5 py-2.5 rounded-full border border-[#6B2D5C] bg-[#FBF6F1] text-[#6B2D5C] text-sm font-semibold flex items-center justify-center gap-2"
+                  className="w-full min-h-[48px] px-5 py-2.5 rounded-full bg-[#2B211D] hover:bg-[#1A1310] text-white text-sm font-bold flex items-center justify-center gap-2"
                 >
-                  <Phone className="w-4 h-4" />
+                  <Phone className="w-4 h-4 text-[#E2B04A]" />
                   <span className="tabular-nums">
                     {t.common.call} {PHONE_NUMBERS.youthFriendlyService}
                   </span>
@@ -275,379 +243,467 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
                 if (onUnder18Blocked) onUnder18Blocked(false);
                 setStep(2);
               }}
-              className="min-h-[48px] w-full px-6 py-3 rounded-full border text-base font-semibold"
-              style={{
-                backgroundColor: '#FBF6F1',
-                borderColor: 'var(--theme-border)',
-                color: 'var(--theme-text)',
-              }}
+              className="min-h-[48px] w-full px-6 py-3 rounded-full border-[1.5px] border-[#9A4A32] bg-transparent text-[#7A3824] hover:bg-[#F1DFD5] text-[15.5px] font-bold"
             >
               {t.onboarding.under18ChangeDob}
             </button>
           </div>
         ) : (
-          <div
-            className="rounded-3xl border p-6 sm:p-8 space-y-6"
-            style={{
-              backgroundColor: 'var(--theme-surface)',
-              borderColor: 'var(--theme-border)',
-              boxShadow: 'var(--theme-shadow)',
-            }}
-          >
-            {/* Circular Progress Motif */}
-            <div className="flex items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <CircleProgressRing
-                  progress={step / totalSteps}
-                  size={48}
-                  label={`${step}/${totalSteps}`}
-                />
-                <div className="text-sm text-[#5C4752]">
-                  <p className="font-semibold text-[#3A2A33]">
-                    {t.onboarding.stepOf} {step} / {totalSteps}
-                  </p>
-                  <p className="text-sm">{APP_CONFIG.tagline[language].slice(0, 44)}…</p>
-                </div>
+          <div className="space-y-4">
+            {/* Step progress strip */}
+            <div className="rounded-[22px] bg-[#FFFCF8] border border-[#E6D8CC] px-4 py-3 flex items-center gap-3">
+              <CircleProgressRing
+                progress={step / totalSteps}
+                size={46}
+                label={`${step}/${totalSteps}`}
+              />
+              <div className="min-w-0">
+                <p className="font-bold text-[14px] text-[#2B211D]">
+                  {t.onboarding.stepOf} {step} / {totalSteps}
+                </p>
+                <p className="text-[13.5px] text-[#6B5A52] leading-snug truncate">
+                  {APP_CONFIG.tagline[language]}
+                </p>
               </div>
             </div>
 
-            {step === 1 && (
-              <div className="space-y-5">
-                <div className="flex justify-center py-1">
-                  <OnboardingWomenIllustration />
-                </div>
+            <div className="rounded-[22px] bg-[#FFFCF8] border border-[#E6D8CC] p-5 sm:p-7 space-y-5">
+              {step === 1 && (
+                <div className="space-y-5">
+                  <SafePhoto
+                    src={SAUTILUME_PHOTOS.thinking}
+                    alt={
+                      isSw
+                        ? 'Mwanamke wa Kenya akiwa katika utulivu karibu na dirisha lenye mwanga wa asubuhi'
+                        : 'A Kenyan woman pausing calmly by a sunlit window'
+                    }
+                    className="w-full h-64 sm:h-72"
+                    roundedClass="rounded-[24px]"
+                    imgClassName="object-cover object-top"
+                  />
 
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2" style={{ color: 'var(--theme-primary)' }}>
-                    <Globe className="w-5 h-5" />
-                    <span className="text-sm font-semibold">{t.common.languageLabel}</span>
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2 text-[#9A4A32]">
+                      <Globe className="w-4 h-4 stroke-[1.75]" />
+                      <span className="text-sm font-bold">{t.common.languageLabel}</span>
+                    </div>
+                    <h1 className="font-display text-[30px] leading-[1.15] font-normal text-[#2B211D]">
+                      {isSw ? (
+                        <>
+                          Chagua <em className="italic text-[#9A4A32]">lugha</em> yako
+                        </>
+                      ) : (
+                        <>
+                          A calm space to <em className="italic text-[#9A4A32]">begin</em>
+                        </>
+                      )}
+                    </h1>
+                    <p className="text-[15.5px] text-[#6B5A52] leading-[1.5]">
+                      {t.onboarding.welcomeTitle} {t.onboarding.chooseLanguageHint}
+                    </p>
                   </div>
-                  <h1 className="text-2xl sm:text-3xl font-semibold text-[#3A2A33]">
-                    {t.onboarding.chooseLanguage}
-                  </h1>
-                  <p className="text-base text-[#3A2A33] leading-relaxed">
-                    {t.onboarding.welcomeTitle} {t.onboarding.chooseLanguageHint}
-                  </p>
-                </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {(['en', 'sw'] as Language[]).map((langOpt) => {
-                    const active = language === langOpt;
-                    return (
-                      <button
-                        key={langOpt}
-                        type="button"
-                        onClick={() => onChangeLanguage(langOpt)}
-                        className="min-h-[64px] px-5 py-3.5 rounded-full border text-left flex items-center justify-between"
-                        style={{
-                          backgroundColor: active ? 'var(--theme-primary)' : '#FBF6F1',
-                          borderColor: active ? 'var(--theme-primary)' : 'var(--theme-border)',
-                          color: active ? '#FBF6F1' : '#3A2A33',
-                        }}
-                      >
-                        <div>
-                          <p className="font-semibold text-base">
-                            {langOpt === 'en' ? 'English' : 'Kiswahili'}
-                          </p>
-                          <p
-                            className="text-sm"
-                            style={{ color: active ? '#F6E3DE' : '#5C4752' }}
-                          >
-                            {langOpt === 'en' ? 'Kenya English' : 'Kiswahili sanifu'}
-                          </p>
-                        </div>
-                        {active && <Check className="w-5 h-5" />}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
+                  {/* Three calm reassurance rows */}
+                  <div className="space-y-2.5">
+                    <div className="flex items-center gap-3">
+                      <span className="w-10 h-10 rounded-[12px] bg-[#F1DFD5] text-[#9A4A32] flex items-center justify-center shrink-0">
+                        <Lock className="w-[18px] h-[18px] stroke-[1.75]" />
+                      </span>
+                      <p className="text-[15px] text-[#2B211D] leading-snug">
+                        {isSw
+                          ? 'Faragha kwanza — hakuna jina halisi linalohitajika'
+                          : 'Private by default — no real name needed'}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <span className="w-10 h-10 rounded-[12px] bg-[#F1DFD5] text-[#9A4A32] flex items-center justify-center shrink-0">
+                        <Languages className="w-[18px] h-[18px] stroke-[1.75]" />
+                      </span>
+                      <p className="text-[15px] text-[#2B211D] leading-snug">
+                        {isSw
+                          ? 'Inapatikana kwa Kiingereza na Kiswahili wakati wote'
+                          : 'English or Kiswahili on every screen'}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <span className="w-10 h-10 rounded-[12px] bg-[#F1DFD5] text-[#9A4A32] flex items-center justify-center shrink-0">
+                        <MapPin className="w-[18px] h-[18px] stroke-[1.75]" />
+                      </span>
+                      <p className="text-[15px] text-[#2B211D] leading-snug">
+                        {isSw
+                          ? 'Nambari za dharura na huduma za afya karibu nawe'
+                          : 'Emergency lines and care near you'}
+                      </p>
+                    </div>
+                  </div>
 
-            {step === 2 && (
-              <div className="space-y-5">
-                <div className="space-y-2">
-                  <h1 className="text-2xl font-semibold text-[#3A2A33]">{t.onboarding.dobTitle}</h1>
-                  <p className="text-base text-[#3A2A33] leading-relaxed">{t.onboarding.dobHint}</p>
-                </div>
-
-                <div className="space-y-2">
-                  <label htmlFor="onb-dob" className="block text-base font-semibold text-[#3A2A33]">
-                    {t.onboarding.dobLabel}
-                  </label>
-                  <input
-                    id="onb-dob"
-                    type="date"
-                    value={dob}
-                    max={new Date().toISOString().slice(0, 10)}
-                    onChange={(e) => setDob(e.target.value)}
-                    className="w-full min-h-[50px] px-4 py-3 rounded-2xl border bg-[#FBF6F1] text-base text-[#3A2A33] tabular-nums"
-                    style={{ borderColor: 'var(--theme-border)' }}
-                  />
-                </div>
-              </div>
-            )}
-
-            {step === 3 && (
-              <div className="space-y-5">
-                <div className="space-y-2">
-                  <h1 className="text-2xl font-semibold text-[#3A2A33]">{t.onboarding.termsTitle}</h1>
-                  <p className="text-base text-[#3A2A33] leading-relaxed">
-                    {t.onboarding.termsSummary}
-                  </p>
-                </div>
-
-                <label
-                  className="flex items-start gap-3 p-4 rounded-2xl border cursor-pointer min-h-[56px]"
-                  style={{ backgroundColor: '#FBF6F1', borderColor: 'var(--theme-border)' }}
-                >
-                  <input
-                    type="checkbox"
-                    checked={acceptedTerms}
-                    onChange={(e) => setAcceptedTerms(e.target.checked)}
-                    className="mt-1 w-5 h-5 accent-[#6B2D5C] shrink-0"
-                  />
-                  <span className="text-base font-semibold text-[#3A2A33]">
-                    {t.onboarding.acceptTermsLabel}
-                  </span>
-                </label>
-
-                <CurvedDivider />
-
-                <div
-                  className="p-5 rounded-3xl border space-y-3"
-                  style={{ backgroundColor: 'var(--theme-secondary-tint)', borderColor: 'var(--theme-secondary)' }}
-                >
-                  <h2 className="text-lg font-semibold text-[#3A2A33]">
-                    {t.onboarding.sensitiveConsentTitle}
-                  </h2>
-                  <p className="text-base text-[#3A2A33] leading-relaxed">
-                    {t.onboarding.sensitiveConsentBody}
-                  </p>
-                  <label className="flex items-start gap-3 pt-1 cursor-pointer min-h-[48px]">
-                    <input
-                      type="checkbox"
-                      checked={sensitiveConsent}
-                      onChange={(e) => setSensitiveConsent(e.target.checked)}
-                      className="mt-1 w-5 h-5 accent-[#6B2D5C] shrink-0"
-                    />
-                    <span className="text-base font-semibold text-[#3A2A33]">
-                      {t.onboarding.sensitiveConsentToggle}
-                    </span>
-                  </label>
-                </div>
-              </div>
-            )}
-
-            {step === 4 && (
-              <div className="space-y-5">
-                <h1 className="text-2xl font-semibold text-[#3A2A33]">
-                  {t.onboarding.profileTitle}
-                </h1>
-
-                <div className="space-y-2">
-                  <label htmlFor="onb-name" className="block text-base font-semibold text-[#3A2A33]">
-                    {t.onboarding.displayNameLabel}
-                  </label>
-                  <input
-                    id="onb-name"
-                    type="text"
-                    value={displayName}
-                    onChange={(e) => setDisplayName(e.target.value)}
-                    placeholder={t.onboarding.displayNamePlaceholder}
-                    className="w-full min-h-[50px] px-4 py-3 rounded-2xl border bg-[#FBF6F1] text-base text-[#3A2A33]"
-                    style={{ borderColor: 'var(--theme-border)' }}
-                  />
-                </div>
-
-                <div className="space-y-2.5">
-                  <p className="text-base font-semibold text-[#3A2A33]">{t.onboarding.avatarLabel}</p>
-                  <div className="grid grid-cols-3 gap-3">
-                    {AVATAR_OPTIONS.map((opt) => {
-                      const selected = avatarId === opt.id;
+                  {/* Language pill chips */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                    {(['en', 'sw'] as Language[]).map((langOpt) => {
+                      const active = language === langOpt;
                       return (
                         <button
-                          key={opt.id}
+                          key={langOpt}
                           type="button"
-                          onClick={() => setAvatarId(opt.id)}
-                          className="min-h-[84px] p-3 rounded-2xl border flex flex-col items-center justify-center gap-1.5"
-                          style={{
-                            backgroundColor: selected ? '#FBF6F1' : 'var(--theme-surface-elevated)',
-                            borderColor: selected ? 'var(--theme-primary)' : 'var(--theme-border)',
-                            borderWidth: selected ? '2px' : '1px',
-                          }}
+                          onClick={() => onChangeLanguage(langOpt)}
+                          className={`min-h-[56px] px-5 py-3 rounded-full border text-left flex items-center justify-between ${
+                            active
+                              ? 'bg-[#9A4A32] border-[#9A4A32] text-white'
+                              : 'bg-[#FFFCF8] border-[#E6D8CC] text-[#2B211D] hover:border-[#9A4A32]'
+                          }`}
                         >
-                          <AvatarIcon avatarId={opt.id} size="sm" />
-                          <span className="text-sm font-semibold text-[#3A2A33]">
-                            {isSw ? opt.labelSw : opt.labelEn}
-                          </span>
+                          <div>
+                            <p className="font-bold text-[15.5px]">
+                              {langOpt === 'en' ? 'English' : 'Kiswahili'}
+                            </p>
+                            <p
+                              className={`text-xs ${
+                                active ? 'text-white/85' : 'text-[#6B5A52]'
+                              }`}
+                            >
+                              {langOpt === 'en' ? 'Kenya English' : 'Kiswahili sanifu'}
+                            </p>
+                          </div>
+                          {active && <Check className="w-5 h-5 shrink-0" />}
                         </button>
                       );
                     })}
                   </div>
                 </div>
-              </div>
-            )}
+              )}
 
-            {step === 5 && (
-              <div className="space-y-5">
-                <div className="space-y-2">
-                  <h1 className="text-2xl font-semibold text-[#3A2A33]">
-                    {t.onboarding.locationTitle}
-                  </h1>
-                  <p className="text-base text-[#3A2A33] leading-relaxed">
-                    {t.onboarding.locationHint}
-                  </p>
-                </div>
+              {step === 2 && (
+                <div className="space-y-5">
+                  <div className="space-y-2">
+                    <h1 className="font-display text-[30px] leading-[1.15] font-normal text-[#2B211D]">
+                      {isSw ? (
+                        <>
+                          Tarehe yako ya <em className="italic text-[#9A4A32]">kuzaliwa</em>
+                        </>
+                      ) : (
+                        <>
+                          Your <em className="italic text-[#9A4A32]">date of birth</em>
+                        </>
+                      )}
+                    </h1>
+                    <p className="text-[15.5px] text-[#6B5A52] leading-[1.5]">
+                      {t.onboarding.dobHint}
+                    </p>
+                  </div>
 
-                <div className="space-y-4">
-                  <div className="space-y-1.5">
-                    <label htmlFor="onb-country" className="block text-base font-semibold text-[#3A2A33]">
-                      {t.onboarding.countryLabel}
+                  <div className="space-y-2">
+                    <label htmlFor="onb-dob" className="block text-[15px] font-bold text-[#2B211D]">
+                      {t.onboarding.dobLabel}
                     </label>
                     <input
-                      id="onb-country"
+                      id="onb-dob"
+                      type="date"
+                      value={dob}
+                      max={new Date().toISOString().slice(0, 10)}
+                      onChange={(e) => setDob(e.target.value)}
+                      className="w-full min-h-[50px] px-4 py-3 rounded-[14px] border border-[#E6D8CC] bg-[#FFFCF8] text-[15.5px] text-[#2B211D] tabular-nums focus:border-[#9A4A32]"
+                    />
+                  </div>
+                </div>
+              )}
+
+              {step === 3 && (
+                <div className="space-y-5">
+                  <div className="space-y-2">
+                    <h1 className="font-display text-[30px] leading-[1.15] font-normal text-[#2B211D]">
+                      {isSw ? (
+                        <>
+                          Faragha na <em className="italic text-[#9A4A32]">idhini</em> yako
+                        </>
+                      ) : (
+                        <>
+                          Terms and <em className="italic text-[#9A4A32]">privacy</em>
+                        </>
+                      )}
+                    </h1>
+                    <p className="text-[15.5px] text-[#6B5A52] leading-[1.5]">
+                      {t.onboarding.termsSummary}
+                    </p>
+                  </div>
+
+                  <label
+                    className={`flex items-start gap-3 p-4 rounded-[18px] border cursor-pointer min-h-[56px] ${
+                      acceptedTerms
+                        ? 'bg-[#F1DFD5] border-[#9A4A32]'
+                        : 'bg-[#FFFCF8] border-[#E6D8CC]'
+                    }`}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={acceptedTerms}
+                      onChange={(e) => setAcceptedTerms(e.target.checked)}
+                      className="sr-only"
+                    />
+                    <span
+                      className={`mt-0.5 w-6 h-6 rounded-[7px] border flex items-center justify-center shrink-0 ${
+                        acceptedTerms
+                          ? 'bg-[#9A4A32] border-[#9A4A32] text-white'
+                          : 'bg-[#FFFCF8] border-[#E6D8CC]'
+                      }`}
+                    >
+                      {acceptedTerms && <Check className="w-4 h-4 stroke-[2.5]" />}
+                    </span>
+                    <span className="text-[15px] font-bold text-[#2B211D]">
+                      {t.onboarding.acceptTermsLabel}
+                    </span>
+                  </label>
+
+                  <KangaBorder />
+
+                  <div className="p-5 rounded-[22px] bg-[#F1DFD5] border border-[#E6D8CC] space-y-3">
+                    <h2 className="font-display text-[19px] font-semibold text-[#2B211D]">
+                      {t.onboarding.sensitiveConsentTitle}
+                    </h2>
+                    <p className="text-[15px] text-[#2B211D] leading-[1.5]">
+                      {t.onboarding.sensitiveConsentBody}
+                    </p>
+                    <label className="flex items-start gap-3 pt-1 cursor-pointer min-h-[48px]">
+                      <input
+                        type="checkbox"
+                        checked={sensitiveConsent}
+                        onChange={(e) => setSensitiveConsent(e.target.checked)}
+                        className="sr-only"
+                      />
+                      <span
+                        className={`mt-0.5 w-6 h-6 rounded-[7px] border flex items-center justify-center shrink-0 ${
+                          sensitiveConsent
+                            ? 'bg-[#9A4A32] border-[#9A4A32] text-white'
+                            : 'bg-[#FFFCF8] border-[#E6D8CC]'
+                        }`}
+                      >
+                        {sensitiveConsent && <Check className="w-4 h-4 stroke-[2.5]" />}
+                      </span>
+                      <span className="text-[15px] font-bold text-[#2B211D]">
+                        {t.onboarding.sensitiveConsentToggle}
+                      </span>
+                    </label>
+                  </div>
+                </div>
+              )}
+
+              {step === 4 && (
+                <div className="space-y-5">
+                  <h1 className="font-display text-[30px] leading-[1.15] font-normal text-[#2B211D]">
+                    {isSw ? (
+                      <>
+                        Jina la siri na <em className="italic text-[#9A4A32]">picha</em>
+                      </>
+                    ) : (
+                      <>
+                        Your name and <em className="italic text-[#9A4A32]">avatar</em>
+                      </>
+                    )}
+                  </h1>
+
+                  <div className="space-y-2">
+                    <label htmlFor="onb-name" className="block text-[15px] font-bold text-[#2B211D]">
+                      {t.onboarding.displayNameLabel}
+                    </label>
+                    <input
+                      id="onb-name"
                       type="text"
-                      value={country}
-                      onChange={(e) => setCountry(e.target.value)}
-                      className="w-full min-h-[50px] px-4 py-3 rounded-2xl border bg-[#FBF6F1] text-base text-[#3A2A33]"
-                      style={{ borderColor: 'var(--theme-border)' }}
+                      value={displayName}
+                      onChange={(e) => setDisplayName(e.target.value)}
+                      placeholder={t.onboarding.displayNamePlaceholder}
+                      className="w-full min-h-[50px] px-4 py-3 rounded-[14px] border border-[#E6D8CC] bg-[#FFFCF8] text-[15.5px] text-[#2B211D] placeholder:text-[#6B5A52]/70 focus:border-[#9A4A32]"
                     />
                   </div>
 
-                  <div className="space-y-1.5">
-                    <label htmlFor="onb-county" className="block text-base font-semibold text-[#3A2A33]">
-                      {t.onboarding.countyLabel}
-                    </label>
-                    <select
-                      id="onb-county"
-                      value={county}
-                      onChange={(e) => {
-                        const nextCounty = e.target.value;
-                        setCounty(nextCounty);
-                        setTown((KENYA_COUNTY_TOWNS[nextCounty] || [])[0] || '');
-                      }}
-                      className="w-full min-h-[50px] px-4 py-3 rounded-2xl border bg-[#FBF6F1] text-base text-[#3A2A33]"
-                      style={{ borderColor: 'var(--theme-border)' }}
-                    >
-                      {KENYA_COUNTIES.map((c) => (
-                        <option key={c} value={c}>
-                          {c}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label htmlFor="onb-town" className="block text-base font-semibold text-[#3A2A33]">
-                      {t.onboarding.townLabel}
-                    </label>
-                    <select
-                      id="onb-town"
-                      value={town}
-                      onChange={(e) => setTown(e.target.value)}
-                      className="w-full min-h-[50px] px-4 py-3 rounded-2xl border bg-[#FBF6F1] text-base text-[#3A2A33]"
-                      style={{ borderColor: 'var(--theme-border)' }}
-                    >
-                      <option value="">{isSw ? 'Chagua mji (hiari)' : 'Select town (optional)'}</option>
-                      {townsForCounty.map((tn) => (
-                        <option key={tn} value={tn}>
-                          {tn}
-                        </option>
-                      ))}
-                    </select>
+                  <div className="space-y-2.5">
+                    <p className="text-[15px] font-bold text-[#2B211D]">{t.onboarding.avatarLabel}</p>
+                    <div className="grid grid-cols-3 gap-3">
+                      {AVATAR_OPTIONS.map((opt) => {
+                        const selected = avatarId === opt.id;
+                        return (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() => setAvatarId(opt.id)}
+                            className={`min-h-[88px] p-3 rounded-[18px] border flex flex-col items-center justify-center gap-1.5 ${
+                              selected
+                                ? 'bg-[#F1DFD5] border-[#9A4A32] border-[1.5px]'
+                                : 'bg-[#FFFCF8] border-[#E6D8CC] hover:border-[#9A4A32]'
+                            }`}
+                          >
+                            <AvatarIcon avatarId={opt.id} size="sm" />
+                            <span className="text-sm font-bold text-[#2B211D]">
+                              {isSw ? opt.labelSw : opt.labelEn}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
                 </div>
-              </div>
-            )}
-
-            {step === 6 && (
-              <div className="space-y-5">
-                <div className="space-y-2">
-                  <h1 className="text-2xl font-semibold text-[#3A2A33]">
-                    {t.onboarding.supportTitle}
-                  </h1>
-                  <p className="text-base text-[#5C4752]">{t.onboarding.supportHint}</p>
-                </div>
-
-                <div className="space-y-3">
-                  {(
-                    ['emotional', 'health_info', 'peer_support', 'practical_help'] as SupportPreference[]
-                  ).map((pref) => {
-                    const selected = supportPreferences.includes(pref);
-                    return (
-                      <button
-                        key={pref}
-                        type="button"
-                        onClick={() => toggleSupport(pref)}
-                        className="w-full min-h-[54px] px-5 py-3 rounded-full border text-left flex items-center justify-between gap-3"
-                        style={{
-                          backgroundColor: selected ? 'var(--theme-primary)' : '#FBF6F1',
-                          borderColor: selected ? 'var(--theme-primary)' : 'var(--theme-border)',
-                          color: selected ? '#FBF6F1' : '#3A2A33',
-                        }}
-                      >
-                        <span className="text-base font-semibold">
-                          {t.onboarding.supportOptions[pref]}
-                        </span>
-                        <span
-                          className="w-6 h-6 rounded-full border flex items-center justify-center shrink-0"
-                          style={{
-                            backgroundColor: selected ? '#FBF6F1' : 'transparent',
-                            borderColor: selected ? '#FBF6F1' : 'var(--theme-border)',
-                            color: 'var(--theme-primary)',
-                          }}
-                        >
-                          {selected && <Check className="w-4 h-4" />}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <div
-                  className="p-4 rounded-2xl border space-y-2"
-                  style={{ backgroundColor: 'var(--theme-secondary-tint)', borderColor: 'var(--theme-secondary)' }}
-                >
-                  <div className="flex items-center gap-2 text-[#3A2A33] font-semibold text-base">
-                    <ShieldCheck className="w-5 h-5" style={{ color: 'var(--theme-primary)' }} />
-                    <span>{t.onboarding.privacyDefaultsTitle}</span>
-                  </div>
-                  <p className="text-base text-[#3A2A33]">· {t.onboarding.privacyHiddenOn}</p>
-                  <p className="text-base text-[#3A2A33]">· {t.onboarding.privacyDiscreetOn}</p>
-                </div>
-              </div>
-            )}
-
-            {/* Navigation buttons */}
-            <div className="flex items-center justify-between gap-3 pt-2">
-              {step > 1 ? (
-                <button
-                  type="button"
-                  onClick={() => setStep((s) => s - 1)}
-                  className="min-h-[48px] px-5 py-2.5 rounded-full border text-base font-semibold flex items-center gap-1.5"
-                  style={{
-                    backgroundColor: '#FBF6F1',
-                    borderColor: 'var(--theme-border)',
-                    color: '#3A2A33',
-                  }}
-                >
-                  <ArrowLeft className="w-4 h-4" />
-                  <span>{t.common.back}</span>
-                </button>
-              ) : (
-                <div />
               )}
 
-              <button
-                type="button"
-                onClick={handleNext}
-                disabled={step === 3 && !acceptedTerms}
-                className="min-h-[48px] px-7 py-2.5 rounded-full disabled:opacity-45 text-[#FBF6F1] text-base font-semibold"
-                style={{ backgroundColor: 'var(--theme-primary)' }}
-              >
-                {step === totalSteps ? t.onboarding.finishButton : t.common.next}
-              </button>
+              {step === 5 && (
+                <div className="space-y-5">
+                  <div className="space-y-2">
+                    <h1 className="font-display text-[30px] leading-[1.15] font-normal text-[#2B211D]">
+                      {isSw ? (
+                        <>
+                          Kaunti na <em className="italic text-[#9A4A32]">mji</em> wako
+                        </>
+                      ) : (
+                        <>
+                          Where to find <em className="italic text-[#9A4A32]">care</em>
+                        </>
+                      )}
+                    </h1>
+                    <p className="text-[15.5px] text-[#6B5A52] leading-[1.5]">
+                      {t.onboarding.locationHint}
+                    </p>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="space-y-1.5">
+                      <label htmlFor="onb-country" className="block text-[15px] font-bold text-[#2B211D]">
+                        {t.onboarding.countryLabel}
+                      </label>
+                      <input
+                        id="onb-country"
+                        type="text"
+                        value={country}
+                        onChange={(e) => setCountry(e.target.value)}
+                        className="w-full min-h-[50px] px-4 py-3 rounded-[14px] border border-[#E6D8CC] bg-[#FFFCF8] text-[15.5px] text-[#2B211D] focus:border-[#9A4A32]"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label htmlFor="onb-county" className="block text-[15px] font-bold text-[#2B211D]">
+                        {t.onboarding.countyLabel}
+                      </label>
+                      <select
+                        id="onb-county"
+                        value={county}
+                        onChange={(e) => {
+                          const nextCounty = e.target.value;
+                          setCounty(nextCounty);
+                          setTown((KENYA_COUNTY_TOWNS[nextCounty] || [])[0] || '');
+                        }}
+                        className="w-full min-h-[50px] px-4 py-3 rounded-[14px] border border-[#E6D8CC] bg-[#FFFCF8] text-[15.5px] text-[#2B211D] focus:border-[#9A4A32]"
+                      >
+                        {KENYA_COUNTIES.map((c) => (
+                          <option key={c} value={c}>
+                            {c}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label htmlFor="onb-town" className="block text-[15px] font-bold text-[#2B211D]">
+                        {t.onboarding.townLabel}
+                      </label>
+                      <select
+                        id="onb-town"
+                        value={town}
+                        onChange={(e) => setTown(e.target.value)}
+                        className="w-full min-h-[50px] px-4 py-3 rounded-[14px] border border-[#E6D8CC] bg-[#FFFCF8] text-[15.5px] text-[#2B211D] focus:border-[#9A4A32]"
+                      >
+                        <option value="">{isSw ? 'Chagua mji (hiari)' : 'Select town (optional)'}</option>
+                        {townsForCounty.map((tn) => (
+                          <option key={tn} value={tn}>
+                            {tn}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {step === 6 && (
+                <div className="space-y-5">
+                  <div className="space-y-2">
+                    <h1 className="font-display text-[30px] leading-[1.15] font-normal text-[#2B211D]">
+                      {isSw ? (
+                        <>
+                          Msaada <em className="italic text-[#9A4A32]">unaohitaji</em>
+                        </>
+                      ) : (
+                        <>
+                          What <em className="italic text-[#9A4A32]">support</em> helps
+                        </>
+                      )}
+                    </h1>
+                    <p className="text-[15.5px] text-[#6B5A52]">{t.onboarding.supportHint}</p>
+                  </div>
+
+                  <div className="flex flex-col gap-2.5">
+                    {(
+                      ['emotional', 'health_info', 'peer_support', 'practical_help'] as SupportPreference[]
+                    ).map((pref) => {
+                      const selected = supportPreferences.includes(pref);
+                      return (
+                        <button
+                          key={pref}
+                          type="button"
+                          onClick={() => toggleSupport(pref)}
+                          className={`w-full min-h-[52px] px-5 py-3 rounded-full border text-left flex items-center justify-between gap-3 ${
+                            selected
+                              ? 'bg-[#9A4A32] border-[#9A4A32] text-white'
+                              : 'bg-[#FFFCF8] border-[#E6D8CC] text-[#2B211D] hover:border-[#9A4A32]'
+                          }`}
+                        >
+                          <span className="text-[15px] font-bold">
+                            {t.onboarding.supportOptions[pref]}
+                          </span>
+                          <span
+                            className={`w-6 h-6 rounded-full border flex items-center justify-center shrink-0 ${
+                              selected
+                                ? 'bg-white border-white text-[#9A4A32]'
+                                : 'border-[#E6D8CC] bg-transparent'
+                            }`}
+                          >
+                            {selected && <Check className="w-4 h-4 stroke-[2.5]" />}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="p-4 rounded-[18px] bg-[#F1DFD5] border border-[#E6D8CC] space-y-1.5">
+                    <div className="flex items-center gap-2 text-[#2B211D] font-bold text-[15px]">
+                      <ShieldCheck className="w-5 h-5 text-[#9A4A32] shrink-0" />
+                      <span>{t.onboarding.privacyDefaultsTitle}</span>
+                    </div>
+                    <p className="text-[14.5px] text-[#2B211D]">· {t.onboarding.privacyHiddenOn}</p>
+                    <p className="text-[14.5px] text-[#2B211D]">· {t.onboarding.privacyDiscreetOn}</p>
+                  </div>
+                </div>
+              )}
+
+              {/* Navigation buttons */}
+              <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3 pt-2">
+                {step > 1 ? (
+                  <button
+                    type="button"
+                    onClick={() => setStep((s) => s - 1)}
+                    className="min-h-[48px] px-5 py-2.5 rounded-full border-[1.5px] border-[#9A4A32] bg-transparent text-[#7A3824] hover:bg-[#F1DFD5] text-[15px] font-bold flex items-center justify-center gap-1.5"
+                  >
+                    <ArrowLeft className="w-4 h-4" />
+                    <span>{t.common.back}</span>
+                  </button>
+                ) : (
+                  <div className="hidden sm:block" />
+                )}
+
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  disabled={step === 3 && !acceptedTerms}
+                  className="w-full sm:w-auto min-h-[48px] px-7 py-2.5 rounded-full bg-[#9A4A32] hover:bg-[#7A3824] disabled:opacity-45 text-white text-[15.5px] font-bold"
+                >
+                  {step === totalSteps ? t.onboarding.finishButton : t.common.next}
+                </button>
+              </div>
             </div>
           </div>
         )}

@@ -1,62 +1,82 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Nunito Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-display: "Fraunces", Georgia, serif;
 }
 
 :root {
-  --theme-bg: #FBF6F1;
-  --theme-surface: #F6E3DE;
-  --theme-surface-elevated: #FDF8F4;
-  --theme-primary: #6B2D5C;
-  --theme-primary-hover: #56234A;
-  --theme-accent: #A4513F;
-  --theme-accent-hover: #8B4333;
-  --theme-secondary: #8FA89A;
-  --theme-secondary-tint: #E8EFEA;
-  --theme-text: #3A2A33;
-  --theme-text-muted: #5C4752;
-  --theme-border: #E5CFC9;
-  --theme-shadow: 0 8px 24px -6px rgba(58, 42, 51, 0.1), 0 2px 6px rgba(58, 42, 51, 0.05);
-  --theme-urgent: #B3261E;
+  --theme-bg: #F7F1EA;
+  --theme-surface: #FFFCF8;
+  --theme-surface-elevated: #F1DFD5;
+  --theme-primary: #9A4A32;
+  --theme-primary-hover: #7A3824;
+  --theme-accent: #7A3824;
+  --theme-accent-hover: #5E2A1B;
+  --theme-secondary: #E2B04A;
+  --theme-secondary-tint: #F1DFD5;
+  --theme-text: #2B211D;
+  --theme-text-muted: #6B5A52;
+  --theme-border: #E6D8CC;
+  --theme-shadow: 0 2px 10px rgba(43, 33, 29, 0.04);
+  --theme-urgent: #2B211D;
+
+  /* Named SautiLume tokens */
+  --sl-sand: #F7F1EA;
+  --sl-shea: #FFFCF8;
+  --sl-rose-clay: #F1DFD5;
+  --sl-clay: #9A4A32;
+  --sl-deep-clay: #7A3824;
+  --sl-lume-gold: #E2B04A;
+  --sl-ink: #2B211D;
+  --sl-muted: #6B5A52;
+  --sl-line: #E6D8CC;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     font-size: 16px;
-    line-height: 1.65;
+    line-height: 1.5;
     background-color: var(--theme-bg);
     color: var(--theme-text);
     -webkit-tap-highlight-color: transparent;
   }
 
   body {
-    font-size: 16px;
-    line-height: 1.65;
+    font-size: 15.5px;
+    line-height: 1.5;
     background-color: var(--theme-bg);
     color: var(--theme-text);
   }
 
   h1, h2, h3, .font-display {
     font-family: var(--font-display);
-    font-weight: 600;
     text-wrap: balance;
+  }
+
+  h1 {
+    font-weight: 400;
+    line-height: 1.15;
+  }
+
+  h2, h3 {
+    font-weight: 600;
+    line-height: 1.25;
   }
 
   button, a, input, select, textarea {
     transition:
-      transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
-      background-color 220ms ease,
-      border-color 220ms ease,
-      color 220ms ease,
-      opacity 220ms ease,
-      box-shadow 220ms ease;
+      transform 180ms ease,
+      background-color 200ms ease,
+      border-color 200ms ease,
+      color 200ms ease,
+      opacity 200ms ease,
+      box-shadow 200ms ease;
   }
 
   button:not(:disabled):active {
-    transform: translateY(1px) scale(0.985);
+    transform: translateY(1px) scale(0.99);
   }
 
   button:focus-visible,
@@ -64,7 +84,7 @@
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid var(--theme-primary);
+    outline: 2px solid #9A4A32;
     outline-offset: 2px;
   }
 }
@@ -73,26 +93,41 @@
   font-variant-numeric: tabular-nums;
 }
 
+.sl-card {
+  background-color: var(--sl-shea);
+  border: 1px solid var(--sl-line);
+  border-radius: 22px;
+}
+
+.sl-input {
+  min-height: 50px;
+  border-radius: 14px;
+  background-color: var(--sl-shea);
+  border: 1px solid var(--sl-line);
+  color: var(--sl-ink);
+}
+
+.sl-input:focus {
+  border-color: #9A4A32;
+}
+
 @keyframes spatialEnter {
   0% {
     opacity: 0;
-    transform: perspective(1000px) translateY(10px) translateZ(-18px) scale(0.99);
+    transform: translateY(6px);
   }
   100% {
     opacity: 1;
-    transform: perspective(1000px) translateY(0) translateZ(0) scale(1);
+    transform: translateY(0);
   }
 }
 
 .spatial-enter {
-  animation: spatialEnter 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: spatialEnter 200ms ease both;
 }
 
 .card-3d-surface {
-  box-shadow:
-    0 10px 24px -10px rgba(58, 42, 51, 0.14),
-    0 2px 5px rgba(58, 42, 51, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  box-shadow: 0 2px 12px rgba(43, 33, 29, 0.045);
 }
 
 @media (prefers-reduced-motion: reduce) {

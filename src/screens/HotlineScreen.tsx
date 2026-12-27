@@ -4,8 +4,9 @@ import { CallbackRequest, Language } from '../types/app';
 import { HOTLINE_CONFIG } from '../data/hotline';
 import { PHONE_NUMBERS } from '../config/phoneNumbers';
 import { TRANSLATIONS } from '../config/translations';
-import { URGENT_PALETTE } from '../config/theme';
+import { SAUTILUME_PHOTOS } from '../config/photos';
 import { CurvedDivider } from '../components/Illustrations';
+import { SafePhoto } from '../components/SautiLumeBrand';
 import { ReadAloudButton, VoiceInputButton } from '../components/AccessibilityControls';
 
 interface HotlineScreenProps {
@@ -95,16 +96,13 @@ export const HotlineScreen: React.FC<HotlineScreenProps> = ({
     : `Counsellors are available now. Estimated wait is about ${HOTLINE_CONFIG.estimatedWaitMinutes} minutes.`;
 
   return (
-    <div className="max-w-3xl mx-auto space-y-6">
+    <div className="max-w-3xl mx-auto space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1
-            className="text-2xl sm:text-3xl font-semibold"
-            style={{ color: 'var(--theme-primary)' }}
-          >
+          <h1 className="font-display text-[30px] leading-[1.15] font-normal text-[#2B211D]">
             {t.nav.hotline}
           </h1>
-          <p className="text-base text-[#5C4752] mt-1">
+          <p className="text-[15.5px] text-[#6B5A52] mt-1">
             {isSw ? HOTLINE_CONFIG.hoursSw : HOTLINE_CONFIG.hoursEn}
           </p>
         </div>
@@ -113,12 +111,7 @@ export const HotlineScreen: React.FC<HotlineScreenProps> = ({
           <button
             type="button"
             onClick={onToggleOutOfHoursDemo}
-            className="min-h-[44px] px-4 py-2 rounded-full border text-sm font-semibold"
-            style={{
-              backgroundColor: 'var(--theme-surface-elevated)',
-              borderColor: 'var(--theme-border)',
-              color: '#3A2A33',
-            }}
+            className="min-h-[44px] px-4 py-2 rounded-full border border-[#E6D8CC] bg-[#FFFCF8] text-[#2B211D] hover:border-[#9A4A32] text-sm font-bold"
           >
             {outOfHoursDemo
               ? isSw
@@ -131,19 +124,29 @@ export const HotlineScreen: React.FC<HotlineScreenProps> = ({
         </div>
       </div>
 
+      {/* Talk to a person card photo */}
+      <SafePhoto
+        src={SAUTILUME_PHOTOS.care}
+        alt={
+          isSw
+            ? 'Mshauri wa afya akisikiliza kwa utulivu'
+            : 'A compassionate Kenyan counsellor listening warmly in conversation'
+        }
+        className="w-full h-52 sm:h-60"
+        roundedClass="rounded-[22px]"
+        imgClassName="object-cover object-top"
+      />
+
       {/* Availability Status */}
       <section
-        className="rounded-3xl border p-5 sm:p-6 space-y-2"
-        style={{
-          backgroundColor: outOfHoursDemo ? URGENT_PALETTE.surface : 'var(--theme-secondary-tint)',
-          borderColor: outOfHoursDemo ? URGENT_PALETTE.border : 'var(--theme-secondary)',
-        }}
+        className={`rounded-[22px] border p-5 space-y-2 ${
+          outOfHoursDemo
+            ? 'bg-[#F1DFD5] border-[#2B211D]'
+            : 'bg-[#F1DFD5] border-[#E6D8CC]'
+        }`}
       >
-        <div
-          className="flex items-center gap-2 font-semibold text-base"
-          style={{ color: outOfHoursDemo ? URGENT_PALETTE.red : '#3A2A33' }}
-        >
-          <Clock className="w-5 h-5 shrink-0" />
+        <div className="flex items-center gap-2 font-bold text-[15.5px] text-[#2B211D]">
+          <Clock className="w-5 h-5 shrink-0 text-[#9A4A32]" />
           <span>
             {outOfHoursDemo
               ? isSw
@@ -155,7 +158,7 @@ export const HotlineScreen: React.FC<HotlineScreenProps> = ({
           </span>
         </div>
         {outOfHoursDemo && (
-          <div className="pt-2 space-y-1 text-base text-[#3A2A33]">
+          <div className="pt-2 space-y-1 text-[15.5px] text-[#2B211D]">
             <p>
               {t.helpModal.crisisLine}:{' '}
               <strong className="tabular-nums">{PHONE_NUMBERS.crisisLine24h}</strong>
@@ -169,18 +172,12 @@ export const HotlineScreen: React.FC<HotlineScreenProps> = ({
       </section>
 
       {actionBanner && (
-        <div
-          className="p-4 rounded-2xl border text-base font-semibold text-[#3A2A33]"
-          style={{
-            backgroundColor: 'var(--theme-secondary-tint)',
-            borderColor: 'var(--theme-secondary)',
-          }}
-        >
+        <div className="p-4 rounded-[18px] border border-[#9A4A32] bg-[#F1DFD5] text-[15px] font-bold text-[#2B211D]">
           {actionBanner}
         </div>
       )}
 
-      {/* Immediate contact options (numbers clearly shown on every call button) */}
+      {/* Immediate contact options (Ink call buttons with Phone icon + Call) */}
       <section className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <button
           type="button"
@@ -189,16 +186,15 @@ export const HotlineScreen: React.FC<HotlineScreenProps> = ({
               `${isSw ? 'Mfano wa kupiga simu:' : 'Prototype call:'} ${PHONE_NUMBERS.talkToPersonHotline}`
             )
           }
-          className="min-h-[80px] p-5 rounded-3xl text-[#FBF6F1] text-left space-y-1"
-          style={{ backgroundColor: 'var(--theme-primary)', boxShadow: 'var(--theme-shadow)' }}
+          className="min-h-[82px] p-5 rounded-[22px] bg-[#2B211D] hover:bg-[#1A1310] text-white text-left space-y-1"
         >
-          <p className="text-base font-semibold flex items-center gap-2">
-            <Phone className="w-4 h-4 shrink-0" />
+          <p className="text-[15.5px] font-bold flex items-center gap-2">
+            <Phone className="w-4 h-4 text-[#E2B04A] shrink-0" />
             <span>
               {t.common.call} — {PHONE_NUMBERS.talkToPersonHotline}
             </span>
           </p>
-          <p className="text-sm text-[#F6E3DE]">
+          <p className="text-sm text-white/80">
             {isSw ? 'Zungumza na mshauri wa afya' : 'Speak directly with a counsellor'}
           </p>
         </button>
@@ -210,23 +206,15 @@ export const HotlineScreen: React.FC<HotlineScreenProps> = ({
               `${isSw ? 'Mfano wa WhatsApp:' : 'Prototype WhatsApp:'} ${PHONE_NUMBERS.talkToPersonWhatsApp}`
             )
           }
-          className="min-h-[80px] p-5 rounded-3xl border text-[#3A2A33] text-left space-y-1"
-          style={{
-            backgroundColor: 'var(--theme-surface-elevated)',
-            borderColor: 'var(--theme-border)',
-            boxShadow: 'var(--theme-shadow)',
-          }}
+          className="min-h-[82px] p-5 rounded-[22px] border border-[#E6D8CC] bg-[#FFFCF8] hover:border-[#9A4A32] text-[#2B211D] text-left space-y-1"
         >
-          <p
-            className="text-base font-semibold flex items-center gap-2"
-            style={{ color: 'var(--theme-primary)' }}
-          >
+          <p className="text-[15.5px] font-bold flex items-center gap-2 text-[#9A4A32]">
             <MessageCircle className="w-4 h-4 shrink-0" />
             <span>
               {t.common.whatsapp} — {PHONE_NUMBERS.talkToPersonWhatsApp}
             </span>
           </p>
-          <p className="text-sm text-[#5C4752]">
+          <p className="text-sm text-[#6B5A52]">
             {isSw ? 'Ujumbe wa siri kupitia WhatsApp' : 'Private WhatsApp messaging'}
           </p>
         </button>
@@ -253,24 +241,15 @@ export const HotlineScreen: React.FC<HotlineScreenProps> = ({
                 : `Mental-wellness callback requested (${PHONE_NUMBERS.mentalWellnessCallback}).`
             );
           }}
-          className="min-h-[80px] p-5 rounded-3xl border text-left space-y-1"
-          style={{
-            backgroundColor: 'var(--theme-secondary-tint)',
-            borderColor: 'var(--theme-secondary)',
-            color: '#3A2A33',
-            boxShadow: 'var(--theme-shadow)',
-          }}
+          className="min-h-[82px] p-5 rounded-[22px] border border-[#E6D8CC] bg-[#F1DFD5] hover:border-[#9A4A32] text-left space-y-1"
         >
-          <p
-            className="text-base font-semibold flex items-center gap-2"
-            style={{ color: 'var(--theme-primary)' }}
-          >
-            <HeartHandshake className="w-4 h-4 shrink-0" />
+          <p className="text-[15.5px] font-bold flex items-center gap-2 text-[#2B211D]">
+            <HeartHandshake className="w-4 h-4 text-[#9A4A32] shrink-0" />
             <span>
               {t.helpModal.mentalWellnessCallback} — {PHONE_NUMBERS.mentalWellnessCallback}
             </span>
           </p>
-          <p className="text-sm text-[#5C4752]">
+          <p className="text-sm text-[#6B5A52]">
             {isSw
               ? 'Mshauri wa afya ya akili atakupigia kwa siri'
               : 'A mental-wellness counsellor will call you discreetly'}
@@ -280,22 +259,13 @@ export const HotlineScreen: React.FC<HotlineScreenProps> = ({
         <button
           type="button"
           onClick={() => setTextChatOpen((v) => !v)}
-          className="min-h-[80px] p-5 rounded-3xl border text-left space-y-1"
-          style={{
-            backgroundColor: 'var(--theme-surface)',
-            borderColor: 'var(--theme-border)',
-            color: '#3A2A33',
-            boxShadow: 'var(--theme-shadow)',
-          }}
+          className="min-h-[82px] p-5 rounded-[22px] border border-[#E6D8CC] bg-[#FFFCF8] hover:border-[#9A4A32] text-left space-y-1"
         >
-          <p
-            className="text-base font-semibold flex items-center gap-2"
-            style={{ color: 'var(--theme-primary)' }}
-          >
+          <p className="text-[15.5px] font-bold flex items-center gap-2 text-[#9A4A32]">
             <MessageCircle className="w-4 h-4 shrink-0" />
             <span>{isSw ? 'Gumzo la maandishi ndani ya programu' : 'In-app text chat'}</span>
           </p>
-          <p className="text-sm text-[#5C4752]">
+          <p className="text-sm text-[#6B5A52]">
             {isSw ? 'Anza na mshauri hapa kimya kimya' : 'Chat quietly in-app'}
           </p>
         </button>
@@ -303,29 +273,19 @@ export const HotlineScreen: React.FC<HotlineScreenProps> = ({
 
       {/* In-app live text chat (mock) */}
       {textChatOpen && (
-        <section
-          className="rounded-3xl border p-6 space-y-4"
-          style={{
-            backgroundColor: 'var(--theme-surface-elevated)',
-            borderColor: 'var(--theme-border)',
-            boxShadow: 'var(--theme-shadow)',
-          }}
-        >
-          <h2 className="text-lg font-semibold text-[#3A2A33]">
+        <section className="rounded-[22px] bg-[#FFFCF8] border border-[#E6D8CC] p-5 space-y-4">
+          <h2 className="font-display text-[19px] font-semibold text-[#2B211D]">
             {isSw ? 'Gumzo la siri na mshauri' : 'Private text chat with a counsellor'}
           </h2>
           <div className="space-y-3 max-h-64 overflow-y-auto">
             {chatMsgs.map((m, i) => (
               <div
                 key={i}
-                className={`p-3.5 rounded-2xl text-base max-w-[85%] leading-relaxed ${
-                  m.sender === 'me' ? 'ml-auto' : 'border bg-[#FBF6F1]'
+                className={`p-3.5 rounded-[20px] text-[15px] max-w-[85%] leading-[1.5] ${
+                  m.sender === 'me'
+                    ? 'ml-auto bg-[#9A4A32] text-white rounded-br-[6px]'
+                    : 'border border-[#E6D8CC] bg-[#F7F1EA] text-[#2B211D] rounded-bl-[6px]'
                 }`}
-                style={{
-                  backgroundColor: m.sender === 'me' ? 'var(--theme-primary)' : '#FBF6F1',
-                  color: m.sender === 'me' ? '#FBF6F1' : '#3A2A33',
-                  borderColor: 'var(--theme-border)',
-                }}
               >
                 {m.text}
               </div>
@@ -337,8 +297,7 @@ export const HotlineScreen: React.FC<HotlineScreenProps> = ({
               value={chatInput}
               onChange={(e) => setChatInput(e.target.value)}
               placeholder={isSw ? 'Andika ujumbe...' : 'Write to the counsellor...'}
-              className="flex-1 min-w-[180px] min-h-[48px] px-4 py-2.5 rounded-full border bg-[#FBF6F1] text-base text-[#3A2A33]"
-              style={{ borderColor: 'var(--theme-border)' }}
+              className="flex-1 min-w-[180px] min-h-[50px] px-4 py-2.5 rounded-full border border-[#E6D8CC] bg-[#F7F1EA] text-[15.5px] text-[#2B211D]"
             />
             <VoiceInputButton
               language={language}
@@ -348,8 +307,7 @@ export const HotlineScreen: React.FC<HotlineScreenProps> = ({
             />
             <button
               type="submit"
-              className="min-h-[48px] px-6 py-2.5 rounded-full text-[#FBF6F1] text-base font-semibold flex items-center gap-2"
-              style={{ backgroundColor: 'var(--theme-primary)' }}
+              className="min-h-[48px] px-6 py-2.5 rounded-full bg-[#9A4A32] hover:bg-[#7A3824] text-white text-[15px] font-bold flex items-center gap-2"
             >
               <Send className="w-4 h-4" />
               <span>{isSw ? 'Tuma' : 'Send'}</span>
@@ -363,16 +321,13 @@ export const HotlineScreen: React.FC<HotlineScreenProps> = ({
       {/* Request callback with SAFE TIME and discreet caller-ID note */}
       <form
         onSubmit={handleQueueCallback}
-        className="rounded-3xl border p-6 sm:p-7 space-y-5"
-        style={{
-          backgroundColor: 'var(--theme-surface)',
-          borderColor: 'var(--theme-border)',
-          boxShadow: 'var(--theme-shadow)',
-        }}
+        className="rounded-[22px] bg-[#FFFCF8] border border-[#E6D8CC] p-5 sm:p-6 space-y-5"
       >
-        <div className="flex items-center gap-2.5" style={{ color: 'var(--theme-primary)' }}>
-          <PhoneCall className="w-5 h-5" />
-          <h2 className="text-xl font-semibold text-[#3A2A33]">
+        <div className="flex items-center gap-2.5">
+          <span className="w-10 h-10 rounded-[12px] bg-[#F1DFD5] text-[#9A4A32] flex items-center justify-center shrink-0">
+            <PhoneCall className="w-[18px] h-[18px] stroke-[1.75]" />
+          </span>
+          <h2 className="font-display text-[19px] font-semibold text-[#2B211D]">
             {isSw ? 'Omba kupigiwa simu wakati salama' : 'Request a callback at a safe time'}
           </h2>
         </div>
@@ -381,30 +336,22 @@ export const HotlineScreen: React.FC<HotlineScreenProps> = ({
           <button
             type="button"
             onClick={() => setCallbackKind('general')}
-            className="min-h-[42px] px-4 py-1.5 rounded-full border text-sm font-semibold"
-            style={{
-              backgroundColor:
-                callbackKind === 'general' ? 'var(--theme-primary)' : '#FBF6F1',
-              borderColor:
-                callbackKind === 'general' ? 'var(--theme-primary)' : 'var(--theme-border)',
-              color: callbackKind === 'general' ? '#FBF6F1' : '#3A2A33',
-            }}
+            className={`min-h-[44px] px-4 py-2 rounded-full border text-sm font-bold ${
+              callbackKind === 'general'
+                ? 'bg-[#9A4A32] border-[#9A4A32] text-white'
+                : 'bg-[#FFFCF8] border-[#E6D8CC] text-[#2B211D]'
+            }`}
           >
             {isSw ? 'Msaada wa kawaida' : 'General counsellor callback'} ({PHONE_NUMBERS.talkToPersonHotline})
           </button>
           <button
             type="button"
             onClick={() => setCallbackKind('mental_wellness')}
-            className="min-h-[42px] px-4 py-1.5 rounded-full border text-sm font-semibold"
-            style={{
-              backgroundColor:
-                callbackKind === 'mental_wellness' ? 'var(--theme-primary)' : '#FBF6F1',
-              borderColor:
-                callbackKind === 'mental_wellness'
-                  ? 'var(--theme-primary)'
-                  : 'var(--theme-border)',
-              color: callbackKind === 'mental_wellness' ? '#FBF6F1' : '#3A2A33',
-            }}
+            className={`min-h-[44px] px-4 py-2 rounded-full border text-sm font-bold ${
+              callbackKind === 'mental_wellness'
+                ? 'bg-[#9A4A32] border-[#9A4A32] text-white'
+                : 'bg-[#FFFCF8] border-[#E6D8CC] text-[#2B211D]'
+            }`}
           >
             {t.helpModal.mentalWellnessCallback} ({PHONE_NUMBERS.mentalWellnessCallback})
           </button>
@@ -412,15 +359,14 @@ export const HotlineScreen: React.FC<HotlineScreenProps> = ({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-2">
-            <label htmlFor="cb-time" className="block text-sm font-semibold text-[#3A2A33]">
+            <label htmlFor="cb-time" className="block text-sm font-bold text-[#2B211D]">
               {isSw ? 'Wakati salama kwako' : 'Safe time window'}
             </label>
             <select
               id="cb-time"
               value={safeTime}
               onChange={(e) => setSafeTime(e.target.value)}
-              className="w-full min-h-[48px] px-4 py-2.5 rounded-2xl border bg-[#FBF6F1] text-base text-[#3A2A33]"
-              style={{ borderColor: 'var(--theme-border)' }}
+              className="w-full min-h-[50px] px-4 py-2.5 rounded-[14px] border border-[#E6D8CC] bg-[#FFFCF8] text-[15.5px] text-[#2B211D]"
             >
               <option>Today 4:00 PM – 5:00 PM</option>
               <option>Tomorrow 8:00 AM – 10:00 AM</option>
@@ -430,15 +376,14 @@ export const HotlineScreen: React.FC<HotlineScreenProps> = ({
           </div>
 
           <div className="space-y-2">
-            <label htmlFor="cb-channel" className="block text-sm font-semibold text-[#3A2A33]">
+            <label htmlFor="cb-channel" className="block text-sm font-bold text-[#2B211D]">
               {isSw ? 'Njia unayopendelea' : 'Preferred channel'}
             </label>
             <select
               id="cb-channel"
               value={channel}
               onChange={(e) => setChannel(e.target.value as 'call' | 'whatsapp' | 'text')}
-              className="w-full min-h-[48px] px-4 py-2.5 rounded-2xl border bg-[#FBF6F1] text-base text-[#3A2A33]"
-              style={{ borderColor: 'var(--theme-border)' }}
+              className="w-full min-h-[50px] px-4 py-2.5 rounded-[14px] border border-[#E6D8CC] bg-[#FFFCF8] text-[15.5px] text-[#2B211D]"
             >
               <option value="call">{isSw ? 'Simu ya kawaida' : 'Voice call'}</option>
               <option value="whatsapp">WhatsApp</option>
@@ -448,7 +393,7 @@ export const HotlineScreen: React.FC<HotlineScreenProps> = ({
         </div>
 
         <div className="space-y-2">
-          <label htmlFor="cb-note" className="block text-sm font-semibold text-[#3A2A33]">
+          <label htmlFor="cb-note" className="block text-sm font-bold text-[#2B211D]">
             {isSw ? 'Maelezo ya utambulisho wa siri wa mpigaji' : 'Discreet caller-ID note'}
           </label>
           <input
@@ -456,15 +401,13 @@ export const HotlineScreen: React.FC<HotlineScreenProps> = ({
             type="text"
             value={discreetNote}
             onChange={(e) => setDiscreetNote(e.target.value)}
-            className="w-full min-h-[48px] px-4 py-2.5 rounded-2xl border bg-[#FBF6F1] text-base text-[#3A2A33]"
-            style={{ borderColor: 'var(--theme-border)' }}
+            className="w-full min-h-[50px] px-4 py-2.5 rounded-[14px] border border-[#E6D8CC] bg-[#FFFCF8] text-[15.5px] text-[#2B211D]"
           />
         </div>
 
         <button
           type="submit"
-          className="min-h-[48px] px-7 py-3 rounded-full text-[#FBF6F1] text-base font-semibold"
-          style={{ backgroundColor: 'var(--theme-primary)' }}
+          className="w-full sm:w-auto min-h-[48px] px-7 py-3 rounded-full bg-[#9A4A32] hover:bg-[#7A3824] text-white text-[15.5px] font-bold"
         >
           {outOfHoursDemo
             ? isSw
@@ -476,15 +419,14 @@ export const HotlineScreen: React.FC<HotlineScreenProps> = ({
         </button>
 
         {callbackQueue.length > 0 && (
-          <div className="pt-4 border-t space-y-2.5" style={{ borderColor: 'var(--theme-border)' }}>
-            <p className="text-sm font-semibold text-[#5C4752]">
+          <div className="pt-4 border-t border-[#E6D8CC] space-y-2.5">
+            <p className="text-sm font-bold text-[#6B5A52]">
               {isSw ? 'Maombi yako yaliyohifadhiwa:' : 'Your queued requests:'}
             </p>
             {callbackQueue.map((item) => (
               <div
                 key={item.id}
-                className="text-base text-[#3A2A33] bg-[#FBF6F1] p-3.5 rounded-2xl border"
-                style={{ borderColor: 'var(--theme-border)' }}
+                className="text-[15px] text-[#2B211D] bg-[#F7F1EA] p-3.5 rounded-[14px] border border-[#E6D8CC]"
               >
                 <strong>{item.safeTime}</strong> · {item.channel}
                 {item.kind === 'mental_wellness'

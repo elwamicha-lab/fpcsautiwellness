@@ -3,7 +3,9 @@ import { ArrowLeft, Bookmark, Check, DownloadCloud, Stethoscope } from 'lucide-r
 import { Language, LibraryArticle, ScreenId } from '../types/app';
 import { LIBRARY_ARTICLES } from '../data/articles';
 import { TRANSLATIONS } from '../config/translations';
+import { SAUTILUME_PHOTOS } from '../config/photos';
 import { BotanicalAccent, CalmEmptyIllustration, CurvedDivider } from '../components/Illustrations';
+import { SafePhoto } from '../components/SautiLumeBrand';
 import { ReadAloudButton } from '../components/AccessibilityControls';
 import { Tilt3DCard } from '../components/Tilt3DCard';
 
@@ -16,6 +18,12 @@ interface LibraryScreenProps {
   onToggleOffline: (id: string) => void;
   onNavigate: (screen: ScreenId) => void;
 }
+
+const ARTICLE_THUMB_SLOTS = [
+  SAUTILUME_PHOTOS.reading,
+  SAUTILUME_PHOTOS.hero,
+  SAUTILUME_PHOTOS.note,
+];
 
 export const LibraryScreen: React.FC<LibraryScreenProps> = ({
   language,
@@ -84,54 +92,41 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
     ).join(' ')}`;
 
     return (
-      <div className="max-w-3xl mx-auto space-y-5">
+      <div className="max-w-3xl mx-auto space-y-4">
         <button
           type="button"
           onClick={() => setActiveArticleId(null)}
-          className="min-h-[44px] px-5 py-2 rounded-full border text-base font-semibold inline-flex items-center gap-2"
-          style={{
-            backgroundColor: 'var(--theme-surface-elevated)',
-            borderColor: 'var(--theme-border)',
-            color: '#3A2A33',
-          }}
+          className="min-h-[44px] px-5 py-2 rounded-full border-[1.5px] border-[#9A4A32] bg-transparent text-[#7A3824] hover:bg-[#F1DFD5] text-[15px] font-bold inline-flex items-center gap-2"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>{t.common.back}</span>
         </button>
 
-        <article
-          className="rounded-3xl border p-6 sm:p-8 space-y-5"
-          style={{
-            backgroundColor: 'var(--theme-surface)',
-            borderColor: 'var(--theme-border)',
-            boxShadow: 'var(--theme-shadow)',
-          }}
-        >
+        <article className="rounded-[22px] bg-[#FFFCF8] border border-[#E6D8CC] p-5 sm:p-8 space-y-5">
           <div className="space-y-2.5">
-            <p className="text-sm text-[#5C4752]">
+            <p className="text-sm text-[#6B5A52]">
               {activeArticle.readMinutes} min · {isSw ? 'Imepitiwa' : 'Last reviewed'}:{' '}
               <span className="tabular-nums">{activeArticle.lastReviewed}</span>
             </p>
-            <h1 className="text-2xl sm:text-3xl font-semibold" style={{ color: 'var(--theme-primary)' }}>
+            <h1 className="font-display text-[28px] sm:text-[30px] leading-[1.15] font-normal text-[#2B211D]">
               {isSw ? activeArticle.titleSw : activeArticle.titleEn}
             </h1>
-            <p className="text-base text-[#3A2A33] leading-relaxed">
+            <p className="text-[15.5px] text-[#6B5A52] leading-[1.5]">
               {isSw ? activeArticle.summarySw : activeArticle.summaryEn}
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-3 pt-1">
+          <div className="flex flex-wrap gap-2.5 pt-1">
             <ReadAloudButton language={language} text={fullReadText} />
 
             <button
               type="button"
               onClick={() => onToggleBookmark(activeArticle.id)}
-              className="min-h-[44px] px-5 py-2 rounded-full border text-sm font-semibold flex items-center gap-2"
-              style={{
-                backgroundColor: isBookmarked ? 'var(--theme-primary)' : '#FBF6F1',
-                borderColor: isBookmarked ? 'var(--theme-primary)' : 'var(--theme-border)',
-                color: isBookmarked ? '#FBF6F1' : '#3A2A33',
-              }}
+              className={`min-h-[44px] px-5 py-2 rounded-full border text-sm font-bold flex items-center gap-2 ${
+                isBookmarked
+                  ? 'bg-[#9A4A32] border-[#9A4A32] text-white'
+                  : 'bg-[#FFFCF8] border-[#E6D8CC] text-[#2B211D]'
+              }`}
             >
               <Bookmark className="w-4 h-4" />
               <span>
@@ -148,14 +143,13 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
             <button
               type="button"
               onClick={() => onToggleOffline(activeArticle.id)}
-              className="min-h-[44px] px-5 py-2 rounded-full border text-sm font-semibold flex items-center gap-2"
-              style={{
-                backgroundColor: isOffline ? 'var(--theme-secondary-tint)' : '#FBF6F1',
-                borderColor: isOffline ? 'var(--theme-secondary)' : 'var(--theme-border)',
-                color: '#3A2A33',
-              }}
+              className={`min-h-[44px] px-5 py-2 rounded-full border text-sm font-bold flex items-center gap-2 ${
+                isOffline
+                  ? 'bg-[#F1DFD5] border-[#9A4A32] text-[#2B211D]'
+                  : 'bg-[#FFFCF8] border-[#E6D8CC] text-[#2B211D]'
+              }`}
             >
-              {isOffline ? <Check className="w-4 h-4" /> : <DownloadCloud className="w-4 h-4" />}
+              {isOffline ? <Check className="w-4 h-4 text-[#9A4A32]" /> : <DownloadCloud className="w-4 h-4" />}
               <span>
                 {isOffline
                   ? isSw
@@ -170,32 +164,29 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
 
           <CurvedDivider />
 
-          <div className="space-y-4 text-base text-[#3A2A33] leading-relaxed">
+          <div className="space-y-4 text-[15.5px] text-[#2B211D] leading-[1.6]">
             {(isSw ? activeArticle.bodySw : activeArticle.bodyEn).map((para, idx) => (
               <p key={idx}>{para}</p>
             ))}
           </div>
 
-          <div
-            className="p-5 rounded-2xl border space-y-1.5 text-sm text-[#3A2A33]"
-            style={{ backgroundColor: '#FBF6F1', borderColor: 'var(--theme-border)' }}
-          >
+          <div className="p-5 rounded-[18px] bg-[#F1DFD5] border border-[#E6D8CC] space-y-1.5 text-sm text-[#2B211D]">
             <p>
-              <span className="font-semibold">{isSw ? 'Mwandishi' : 'Author'}:</span>{' '}
+              <span className="font-bold">{isSw ? 'Mwandishi' : 'Author'}:</span>{' '}
               {activeArticle.author}
             </p>
             <p>
-              <span className="font-semibold">
+              <span className="font-bold">
                 {isSw ? 'Mkaguzi wa kimatibabu' : 'Clinical reviewer'}:
               </span>{' '}
               {activeArticle.clinicalReviewer}
             </p>
             <p>
-              <span className="font-semibold">{isSw ? 'Vyanzo' : 'Sources'}:</span>{' '}
+              <span className="font-bold">{isSw ? 'Vyanzo' : 'Sources'}:</span>{' '}
               {activeArticle.sources.join(' · ')}
             </p>
             <p className="tabular-nums">
-              <span className="font-semibold">
+              <span className="font-bold">
                 {isSw ? 'Tarehe ya ukaguzi wa mwisho' : 'Last review date'}:
               </span>{' '}
               {activeArticle.lastReviewed}
@@ -206,8 +197,7 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('care')}
-              className="min-h-[48px] px-6 py-2.5 rounded-full text-[#FBF6F1] text-base font-semibold flex items-center gap-2"
-              style={{ backgroundColor: 'var(--theme-primary)' }}
+              className="min-h-[48px] px-6 py-2.5 rounded-full bg-[#9A4A32] hover:bg-[#7A3824] text-white text-[15px] font-bold flex items-center gap-2"
             >
               <Stethoscope className="w-4 h-4" />
               <span>{t.nav.findCare}</span>
@@ -215,8 +205,7 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('hotline')}
-              className="min-h-[48px] px-6 py-2.5 rounded-full text-[#FBF6F1] text-base font-semibold"
-              style={{ backgroundColor: 'var(--theme-accent)' }}
+              className="min-h-[48px] px-6 py-2.5 rounded-full border-[1.5px] border-[#9A4A32] bg-transparent text-[#7A3824] hover:bg-[#F1DFD5] text-[15px] font-bold"
             >
               {t.common.talkToPerson}
             </button>
@@ -227,13 +216,21 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div className="flex items-start justify-between gap-4">
         <div className="space-y-1.5">
-          <h1 className="text-2xl sm:text-3xl font-semibold" style={{ color: 'var(--theme-primary)' }}>
-            {t.nav.library}
+          <h1 className="font-display text-[30px] leading-[1.15] font-normal text-[#2B211D]">
+            {isSw ? (
+              <>
+                Maktaba ya <em className="italic text-[#9A4A32]">afya</em>
+              </>
+            ) : (
+              <>
+                Health <em className="italic text-[#9A4A32]">knowledge</em> library
+              </>
+            )}
           </h1>
-          <p className="text-base text-[#3A2A33]">
+          <p className="text-[15.5px] text-[#6B5A52]">
             {isSw
               ? `Miongozo ${LIBRARY_ARTICLES.length} iliyoandikwa kwa lugha rahisi kwa wanawake nchini Kenya.`
               : `${LIBRARY_ARTICLES.length} guides written in plain language for adult women in Kenya.`}
@@ -243,14 +240,7 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
       </div>
 
       {/* Filters */}
-      <div
-        className="rounded-3xl border p-5 space-y-4"
-        style={{
-          backgroundColor: 'var(--theme-surface)',
-          borderColor: 'var(--theme-border)',
-          boxShadow: 'var(--theme-shadow)',
-        }}
-      >
+      <div className="rounded-[22px] bg-[#FFFCF8] border border-[#E6D8CC] p-5 space-y-4">
         <div className="flex flex-wrap gap-2">
           {topics.map((tp) => {
             const active = topicFilter === tp.id;
@@ -259,12 +249,11 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
                 key={tp.id}
                 type="button"
                 onClick={() => setTopicFilter(tp.id)}
-                className="min-h-[42px] px-4 py-1.5 rounded-full text-sm font-semibold border"
-                style={{
-                  backgroundColor: active ? 'var(--theme-primary)' : '#FBF6F1',
-                  borderColor: active ? 'var(--theme-primary)' : 'var(--theme-border)',
-                  color: active ? '#FBF6F1' : '#3A2A33',
-                }}
+                className={`min-h-[44px] px-4 py-1.5 rounded-full text-sm font-bold border ${
+                  active
+                    ? 'bg-[#9A4A32] border-[#9A4A32] text-white'
+                    : 'bg-[#FFFCF8] border-[#E6D8CC] text-[#2B211D] hover:border-[#9A4A32]'
+                }`}
               >
                 {isSw ? tp.sw : tp.en}
               </button>
@@ -272,16 +261,15 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
           })}
         </div>
 
-        <div className="flex items-center gap-3 pt-1">
-          <label htmlFor="lib-stage" className="text-base font-semibold text-[#3A2A33] shrink-0">
+        <div className="flex flex-wrap items-center gap-3 pt-1">
+          <label htmlFor="lib-stage" className="text-[15px] font-bold text-[#2B211D] shrink-0">
             {isSw ? 'Hatua ya maisha:' : 'Life stage:'}
           </label>
           <select
             id="lib-stage"
             value={stageFilter}
             onChange={(e) => setStageFilter(e.target.value)}
-            className="min-h-[44px] px-4 py-2 rounded-2xl border bg-[#FBF6F1] text-base text-[#3A2A33]"
-            style={{ borderColor: 'var(--theme-border)' }}
+            className="min-h-[50px] px-4 py-2 rounded-[14px] border border-[#E6D8CC] bg-[#FFFCF8] text-[15.5px] text-[#2B211D]"
           >
             {stages.map((st) => (
               <option key={st.id} value={st.id}>
@@ -293,96 +281,91 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
       </div>
 
       {filtered.length === 0 ? (
-        <div
-          className="rounded-3xl border p-8 text-center space-y-3"
-          style={{
-            backgroundColor: 'var(--theme-surface-elevated)',
-            borderColor: 'var(--theme-border)',
-          }}
-        >
+        <div className="rounded-[22px] bg-[#FFFCF8] border border-[#E6D8CC] p-8 text-center space-y-3">
           <CalmEmptyIllustration />
-          <p className="text-base text-[#3A2A33]">
+          <p className="text-[15.5px] text-[#6B5A52]">
             {isSw
               ? 'Hakuna makala zinazolingana na vichujio vyako.'
               : 'No articles match these filters right now.'}
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {filtered.map((art) => {
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {filtered.map((art, index) => {
             const isBookmarked = bookmarkedIds.includes(art.id);
             const isOffline = offlineSavedIds.includes(art.id);
+            const showThumb = index < 3;
             return (
               <Tilt3DCard
                 key={art.id}
-                className="rounded-3xl border p-6"
-                style={{
-                  backgroundColor: 'var(--theme-surface)',
-                  borderColor: 'var(--theme-border)',
-                  boxShadow: 'var(--theme-shadow)',
-                }}
+                className="rounded-[22px] bg-[#FFFCF8] border border-[#E6D8CC] p-5"
+                maxTiltDeg={2}
               >
                 <article className="h-full flex flex-col justify-between gap-4">
-                <div className="space-y-2.5">
-                  <p className="text-sm text-[#5C4752] tabular-nums">
-                    {art.readMinutes} min · {isSw ? 'Imepitiwa' : 'Reviewed'} {art.lastReviewed}
-                  </p>
-                  <h2 className="text-lg font-semibold text-[#3A2A33] leading-snug">
-                    {isSw ? art.titleSw : art.titleEn}
-                  </h2>
-                  <p className="text-base text-[#3A2A33] leading-relaxed">
-                    {isSw ? art.summarySw : art.summaryEn}
-                  </p>
-                  <p className="text-sm text-[#5C4752] pt-1">
-                    {art.author} · {art.clinicalReviewer}
-                  </p>
-                </div>
-
-                <div
-                  className="flex items-center justify-between gap-2 pt-3 border-t"
-                  style={{ borderColor: 'var(--theme-border)' }}
-                >
-                  <button
-                    type="button"
-                    onClick={() => setActiveArticleId(art.id)}
-                    className="min-h-[44px] px-5 py-2 rounded-full text-sm font-semibold text-[#FBF6F1]"
-                    style={{ backgroundColor: 'var(--theme-primary)' }}
-                  >
-                    {isSw ? 'Soma makala' : 'Read guide'}
-                  </button>
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => onToggleBookmark(art.id)}
-                      aria-label="Bookmark"
-                      className="min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center border"
-                      style={{
-                        backgroundColor: isBookmarked ? 'var(--theme-primary)' : '#FBF6F1',
-                        borderColor: isBookmarked ? 'var(--theme-primary)' : 'var(--theme-border)',
-                        color: isBookmarked ? '#FBF6F1' : '#3A2A33',
-                      }}
-                    >
-                      <Bookmark className="w-4 h-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onToggleOffline(art.id)}
-                      aria-label="Save offline"
-                      className="min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center border"
-                      style={{
-                        backgroundColor: isOffline ? 'var(--theme-secondary-tint)' : '#FBF6F1',
-                        borderColor: isOffline ? 'var(--theme-secondary)' : 'var(--theme-border)',
-                        color: '#3A2A33',
-                      }}
-                    >
-                      {isOffline ? (
-                        <Check className="w-4 h-4" />
-                      ) : (
-                        <DownloadCloud className="w-4 h-4" />
-                      )}
-                    </button>
+                  <div className="flex items-start gap-3.5">
+                    {showThumb && (
+                      <SafePhoto
+                        src={ARTICLE_THUMB_SLOTS[index]}
+                        alt={isSw ? art.titleSw : art.titleEn}
+                        className="w-20 h-20"
+                        roundedClass="rounded-[18px]"
+                      />
+                    )}
+                    <div className="space-y-2 min-w-0">
+                      <p className="text-xs text-[#6B5A52] tabular-nums">
+                        {art.readMinutes} min · {isSw ? 'Imepitiwa' : 'Reviewed'} {art.lastReviewed}
+                      </p>
+                      <h2 className="font-display text-[19px] font-semibold text-[#2B211D] leading-snug">
+                        {isSw ? art.titleSw : art.titleEn}
+                      </h2>
+                      <p className="text-[15px] text-[#6B5A52] leading-[1.5]">
+                        {isSw ? art.summarySw : art.summaryEn}
+                      </p>
+                      <p className="text-xs text-[#6B5A52] pt-0.5">
+                        {art.author} · {art.clinicalReviewer}
+                      </p>
+                    </div>
                   </div>
-                </div>
+
+                  <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#E6D8CC]">
+                    <button
+                      type="button"
+                      onClick={() => setActiveArticleId(art.id)}
+                      className="min-h-[44px] px-5 py-2 rounded-full bg-[#9A4A32] hover:bg-[#7A3824] text-sm font-bold text-white"
+                    >
+                      {isSw ? 'Soma makala' : 'Read guide'}
+                    </button>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => onToggleBookmark(art.id)}
+                        aria-label="Bookmark"
+                        className={`min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center border ${
+                          isBookmarked
+                            ? 'bg-[#9A4A32] border-[#9A4A32] text-white'
+                            : 'bg-[#FFFCF8] border-[#E6D8CC] text-[#2B211D]'
+                        }`}
+                      >
+                        <Bookmark className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onToggleOffline(art.id)}
+                        aria-label="Save offline"
+                        className={`min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center border ${
+                          isOffline
+                            ? 'bg-[#F1DFD5] border-[#9A4A32] text-[#9A4A32]'
+                            : 'bg-[#FFFCF8] border-[#E6D8CC] text-[#2B211D]'
+                        }`}
+                      >
+                        {isOffline ? (
+                          <Check className="w-4 h-4" />
+                        ) : (
+                          <DownloadCloud className="w-4 h-4" />
+                        )}
+                      </button>
+                    </div>
+                  </div>
                 </article>
               </Tilt3DCard>
             );

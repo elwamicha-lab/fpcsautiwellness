@@ -26,12 +26,13 @@ import {
 } from '../types/app';
 import { TRANSLATIONS } from '../config/translations';
 import { LIBRARY_ARTICLES } from '../data/articles';
+import { SAUTILUME_PHOTOS } from '../config/photos';
 import {
   BotanicalAccent,
   BreathingCircle,
   CurvedDivider,
-  HomeCircleIllustration,
 } from '../components/Illustrations';
+import { SafePhoto } from '../components/SautiLumeBrand';
 import { ThreeCircleOfCareScene } from '../components/ThreeCircleOfCareScene';
 import { ThreeBreathingOrb } from '../components/ThreeBreathingOrb';
 import { Tilt3DCard } from '../components/Tilt3DCard';
@@ -73,72 +74,56 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
   const isVisible = (id: HomeCardId) => !hiddenCards.includes(id);
 
-  const cardStyle: React.CSSProperties = {
-    backgroundColor: 'var(--theme-surface)',
-    borderColor: 'var(--theme-border)',
-    boxShadow: 'var(--theme-shadow)',
-  };
+  const cardClass = 'rounded-[22px] bg-[#FFFCF8] border border-[#E6D8CC] p-4 sm:p-5';
 
   return (
-    <div className="space-y-6">
-      {/* Warm Greeting Banner with African Women Circle of Care Illustration */}
-      <section
-        className="rounded-3xl border p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-6"
-        style={cardStyle}
-      >
-        <div className="space-y-3 min-w-0">
-          <p className="text-sm font-semibold text-[#5C4752]">
-            {profile.county}, {profile.country}
-          </p>
-          <h1
-            className="text-2xl sm:text-3xl font-semibold"
-            style={{ color: 'var(--theme-primary)' }}
+    <div className="space-y-4">
+      {/* Greeting Banner */}
+      <section className="rounded-[22px] bg-[#FFFCF8] border border-[#E6D8CC] p-5 sm:p-6 space-y-3">
+        <p className="text-sm font-semibold text-[#6B5A52]">
+          {profile.county}, {profile.country}
+        </p>
+        <h1 className="font-display text-[30px] leading-[1.15] font-normal text-[#2B211D]">
+          {t.home.greeting},{' '}
+          <em className="italic text-[#9A4A32]">{profile.displayName}</em>
+        </h1>
+        <p className="text-[15.5px] text-[#6B5A52] max-w-xl leading-[1.5]">
+          {t.home.subtitle}
+        </p>
+
+        <div className="flex flex-wrap items-center gap-2.5 pt-2">
+          <button
+            type="button"
+            onClick={() => onNavigate('symptoms')}
+            className="w-full sm:w-auto min-h-[48px] px-6 py-2.5 rounded-full bg-[#9A4A32] hover:bg-[#7A3824] text-white text-[15px] font-bold flex items-center justify-center gap-2"
           >
-            {t.home.greeting}, {profile.displayName}
-          </h1>
-          <p className="text-base text-[#3A2A33] max-w-xl leading-relaxed">{t.home.subtitle}</p>
-
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            <button
-              type="button"
-              onClick={() => onNavigate('symptoms')}
-              className="min-h-[48px] px-6 py-2.5 rounded-full text-[#FBF6F1] text-base font-semibold flex items-center gap-2"
-              style={{ backgroundColor: 'var(--theme-primary)' }}
-            >
-              <Activity className="w-4 h-4" />
-              <span>{t.nav.symptoms}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('companion')}
-              className="min-h-[48px] px-6 py-2.5 rounded-full text-[#FBF6F1] text-base font-semibold flex items-center gap-2"
-              style={{ backgroundColor: 'var(--theme-accent)' }}
-            >
-              <MessageSquareHeart className="w-4 h-4" />
-              <span>{t.nav.companion}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setView3D((v) => !v)}
-              className="min-h-[48px] px-5 py-2.5 rounded-full border bg-[#FBF6F1] text-sm font-semibold flex items-center gap-2"
-              style={{ borderColor: 'var(--theme-border)', color: 'var(--theme-primary)' }}
-            >
-              <Box className="w-4 h-4" />
-              <span>
-                {view3D
-                  ? isSw
-                    ? 'Mandhari ya 3D'
-                    : '3D Interactive'
-                  : isSw
-                  ? 'Mwonekano rahisi'
-                  : 'Simple 2D'}
-              </span>
-            </button>
-          </div>
-        </div>
-
-        <div className="flex items-center justify-center shrink-0">
-          <HomeCircleIllustration className="w-48 h-28" />
+            <Activity className="w-4 h-4 stroke-[2]" />
+            <span>{t.nav.symptoms}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('companion')}
+            className="w-full sm:w-auto min-h-[48px] px-6 py-2.5 rounded-full border-[1.5px] border-[#9A4A32] bg-transparent text-[#7A3824] hover:bg-[#F1DFD5] text-[15px] font-bold flex items-center justify-center gap-2"
+          >
+            <MessageSquareHeart className="w-4 h-4 stroke-[1.75]" />
+            <span>{t.nav.companion}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setView3D((v) => !v)}
+            className="min-h-[44px] px-4 py-2 rounded-full border border-[#E6D8CC] bg-[#F7F1EA] text-[#2B211D] hover:border-[#9A4A32] text-sm font-bold flex items-center gap-2"
+          >
+            <Box className="w-4 h-4 text-[#9A4A32] stroke-[1.75]" />
+            <span>
+              {view3D
+                ? isSw
+                  ? 'Mandhari ya 3D'
+                  : '3D Interactive'
+                : isSw
+                ? 'Mwonekano rahisi'
+                : 'Simple 2D'}
+            </span>
+          </button>
         </div>
       </section>
 
@@ -164,7 +149,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
       {/* Card Customizer Controls */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3 text-base text-[#5C4752]">
+        <div className="flex items-center gap-3 text-[15px] text-[#6B5A52]">
           {hiddenCards.length > 0 && (
             <span>
               {hiddenCards.length} {t.home.hiddenCardsCount}
@@ -174,14 +159,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             <button
               type="button"
               onClick={onRestoreAllCards}
-              className="min-h-[44px] px-4 py-1.5 rounded-full text-sm font-semibold flex items-center gap-1.5 border"
-              style={{
-                backgroundColor: 'var(--theme-secondary-tint)',
-                borderColor: 'var(--theme-secondary)',
-                color: '#3A2A33',
-              }}
+              className="min-h-[44px] px-4 py-1.5 rounded-full text-sm font-bold flex items-center gap-1.5 border border-[#E6D8CC] bg-[#F1DFD5] text-[#2B211D]"
             >
-              <Eye className="w-4 h-4" />
+              <Eye className="w-4 h-4 text-[#9A4A32]" />
               <span>{t.home.showAllCards}</span>
             </button>
           )}
@@ -189,32 +169,25 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         <button
           type="button"
           onClick={() => setCustomizeOpen((v) => !v)}
-          className="min-h-[44px] px-5 py-2 rounded-full border text-sm font-semibold flex items-center gap-1.5"
-          style={{
-            backgroundColor: 'var(--theme-surface-elevated)',
-            borderColor: 'var(--theme-border)',
-            color: '#3A2A33',
-          }}
+          className="min-h-[44px] px-5 py-2 rounded-full border border-[#E6D8CC] bg-[#FFFCF8] text-[#2B211D] hover:border-[#9A4A32] text-sm font-bold flex items-center gap-1.5"
         >
-          {customizeOpen ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
+          {customizeOpen ? (
+            <Eye className="w-4 h-4 text-[#9A4A32]" />
+          ) : (
+            <EyeOff className="w-4 h-4 text-[#9A4A32]" />
+          )}
           <span>{t.home.customizeCards}</span>
         </button>
       </div>
 
       {customizeOpen && (
-        <div
-          className="rounded-3xl border p-5 space-y-3"
-          style={{
-            backgroundColor: 'var(--theme-surface-elevated)',
-            borderColor: 'var(--theme-border)',
-          }}
-        >
-          <p className="text-base font-semibold text-[#3A2A33]">
+        <div className="rounded-[22px] border border-[#E6D8CC] bg-[#F1DFD5] p-5 space-y-3">
+          <p className="text-[15.5px] font-bold text-[#2B211D]">
             {isSw
               ? 'Chagua kadi unazotaka kuona kwenye ukurasa wako wa nyumbani'
               : 'Choose which cards stay visible on your dashboard'}
           </p>
-          <div className="flex flex-wrap gap-2.5">
+          <div className="flex flex-wrap gap-2">
             {(Object.keys(t.home.cards) as HomeCardId[]).map((cid) => {
               const visible = isVisible(cid);
               return (
@@ -222,12 +195,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   key={cid}
                   type="button"
                   onClick={() => onToggleHideCard(cid)}
-                  className="min-h-[44px] px-4 py-2 rounded-full text-sm font-semibold border"
-                  style={{
-                    backgroundColor: visible ? 'var(--theme-primary)' : '#FBF6F1',
-                    borderColor: visible ? 'var(--theme-primary)' : 'var(--theme-border)',
-                    color: visible ? '#FBF6F1' : '#3A2A33',
-                  }}
+                  className={`min-h-[44px] px-4 py-2 rounded-full text-sm font-bold border ${
+                    visible
+                      ? 'bg-[#9A4A32] border-[#9A4A32] text-white'
+                      : 'bg-[#FFFCF8] border-[#E6D8CC] text-[#2B211D]'
+                  }`}
                 >
                   {visible ? '✓ ' : '+ '}
                   {t.home.cards[cid]}
@@ -239,409 +211,397 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       )}
 
       {/* 7 Dashboard Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {isVisible('my_journey') && (
-          <Tilt3DCard className="rounded-3xl border p-6" style={cardStyle}>
-            <article className="h-full flex flex-col justify-between">
-            <div className="space-y-2.5">
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex items-center gap-2.5">
-                  <span
-                    className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
-                    style={{ backgroundColor: '#FBF6F1', color: 'var(--theme-primary)' }}
+          <Tilt3DCard className={cardClass} maxTiltDeg={2}>
+            <article className="h-full flex flex-col justify-between gap-4">
+              <div className="space-y-3">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-center gap-3">
+                    <span className="w-10 h-10 rounded-[12px] bg-[#F1DFD5] text-[#9A4A32] flex items-center justify-center shrink-0">
+                      <Compass className="w-[18px] h-[18px] stroke-[1.75]" />
+                    </span>
+                    <h2 className="font-display text-[19px] font-semibold text-[#2B211D]">
+                      {t.home.cards.my_journey}
+                    </h2>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onToggleHideCard('my_journey')}
+                    className="text-sm font-semibold text-[#6B5A52] hover:text-[#2B211D] min-h-[44px] px-2"
                   >
-                    <Compass className="w-4 h-4" />
-                  </span>
-                  <h2 className="text-lg font-semibold text-[#3A2A33]">
-                    {t.home.cards.my_journey}
-                  </h2>
+                    {t.common.hide}
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => onToggleHideCard('my_journey')}
-                  className="text-sm text-[#5C4752] hover:text-[#3A2A33] min-h-[40px] px-2"
-                >
-                  {t.common.hide}
-                </button>
+
+                {lossState.recorded ? (
+                  <div className="space-y-1.5">
+                    <p className="text-[15.5px] text-[#2B211D] font-bold">
+                      {isSw
+                        ? 'Katika nafasi tulivu ya kupona baada ya kupoteza'
+                        : 'Quiet recovery and remembrance space active'}
+                    </p>
+                    <p className="text-[15px] text-[#6B5A52] leading-[1.5]">
+                      {isSw
+                        ? 'Maudhui yote ya ufuatiliaji wa ujauzito yameondolewa. Hatua yako inaheshimiwa.'
+                        : 'All pregnancy-progress content and reminders have been removed across the app.'}
+                    </p>
+                  </div>
+                ) : (
+                  <div className="space-y-1.5">
+                    <p className="text-[15.5px] text-[#2B211D] font-bold">
+                      {isSw
+                        ? 'Kufuatilia mzunguko, dalili, na ustawi wako'
+                        : 'Tracking cycles, symptoms, and daily wellbeing'}
+                    </p>
+                    <p className="text-[15px] text-[#6B5A52] leading-[1.5]">
+                      {isSw
+                        ? 'Nafasi yako inabaki kwa faragha kwenye kifaa hiki.'
+                        : 'Your space stays private on this device. Visit the loss support pathway anytime if needed.'}
+                    </p>
+                  </div>
+                )}
               </div>
 
-              {lossState.recorded ? (
-                <div className="space-y-1.5">
-                  <p className="text-base text-[#3A2A33] font-semibold">
-                    {isSw
-                      ? 'Katika nafasi tulivu ya kupona baada ya kupoteza'
-                      : 'Quiet recovery and remembrance space active'}
-                  </p>
-                  <p className="text-base text-[#5C4752] leading-relaxed">
-                    {isSw
-                      ? 'Maudhui yote ya ufuatiliaji wa ujauzito yameondolewa. Hatua yako inaheshimiwa.'
-                      : 'All pregnancy-progress content and reminders have been removed across the app.'}
-                  </p>
-                </div>
-              ) : (
-                <div className="space-y-1.5">
-                  <p className="text-base text-[#3A2A33] font-semibold">
-                    {isSw
-                      ? 'Kufuatilia mzunguko, dalili, na ustawi wako'
-                      : 'Tracking cycles, symptoms, and daily wellbeing'}
-                  </p>
-                  <p className="text-base text-[#5C4752] leading-relaxed">
-                    {isSw
-                      ? 'Nafasi yako inabaki kwa faragha kwenye kifaa hiki.'
-                      : 'Your space stays private on this device. Visit the loss support pathway anytime if needed.'}
-                  </p>
-                </div>
-              )}
-            </div>
-
-            <div className="flex flex-wrap gap-2.5 pt-4">
-              <button
-                type="button"
-                onClick={() => onNavigate(lossState.recorded ? 'loss' : 'tracker')}
-                className="min-h-[44px] px-5 py-2 rounded-full text-sm font-semibold text-[#FBF6F1]"
-                style={{ backgroundColor: 'var(--theme-primary)' }}
-              >
-                {lossState.recorded
-                  ? isSw
-                    ? 'Fungua nafasi ya kupona'
-                    : 'Open loss support'
-                  : t.nav.tracker}
-              </button>
-              {!lossState.recorded && (
+              <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
-                  onClick={() => onNavigate('loss')}
-                  className="min-h-[44px] px-4 py-2 rounded-full border text-sm font-semibold bg-[#FBF6F1]"
-                  style={{ borderColor: 'var(--theme-border)', color: 'var(--theme-primary)' }}
+                  onClick={() => onNavigate(lossState.recorded ? 'loss' : 'tracker')}
+                  className="min-h-[44px] px-5 py-2 rounded-full bg-[#9A4A32] hover:bg-[#7A3824] text-sm font-bold text-white"
                 >
-                  {t.nav.lossPathway}
+                  {lossState.recorded
+                    ? isSw
+                      ? 'Fungua nafasi ya kupona'
+                      : 'Open loss support'
+                    : t.nav.tracker}
                 </button>
-              )}
-            </div>
+                {!lossState.recorded && (
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('loss')}
+                    className="min-h-[44px] px-4 py-2 rounded-full border-[1.5px] border-[#9A4A32] bg-transparent text-[#7A3824] hover:bg-[#F1DFD5] text-sm font-bold"
+                  >
+                    {t.nav.lossPathway}
+                  </button>
+                )}
+              </div>
             </article>
           </Tilt3DCard>
         )}
 
         {isVisible('upcoming_appointment') && (
-          <Tilt3DCard className="rounded-3xl border p-6" style={cardStyle}>
-            <article className="h-full flex flex-col justify-between">
-            <div className="space-y-2.5">
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex items-center gap-2.5">
-                  <span
-                    className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
-                    style={{ backgroundColor: '#FBF6F1', color: 'var(--theme-primary)' }}
+          <Tilt3DCard className={cardClass} maxTiltDeg={2}>
+            <article className="h-full flex flex-col justify-between gap-4">
+              <div className="space-y-3">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-center gap-3">
+                    <span className="w-10 h-10 rounded-[12px] bg-[#F1DFD5] text-[#9A4A32] flex items-center justify-center shrink-0">
+                      <Calendar className="w-[18px] h-[18px] stroke-[1.75]" />
+                    </span>
+                    <h2 className="font-display text-[19px] font-semibold text-[#2B211D]">
+                      {t.home.cards.upcoming_appointment}
+                    </h2>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onToggleHideCard('upcoming_appointment')}
+                    className="text-sm font-semibold text-[#6B5A52] hover:text-[#2B211D] min-h-[44px] px-2"
                   >
-                    <Calendar className="w-4 h-4" />
-                  </span>
-                  <h2 className="text-lg font-semibold text-[#3A2A33]">
-                    {t.home.cards.upcoming_appointment}
-                  </h2>
+                    {t.common.hide}
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => onToggleHideCard('upcoming_appointment')}
-                  className="text-sm text-[#5C4752] hover:text-[#3A2A33] min-h-[40px] px-2"
-                >
-                  {t.common.hide}
-                </button>
+                {activeAppointment ? (
+                  <div className="space-y-1">
+                    <p className="text-[15.5px] font-bold text-[#2B211D]">
+                      {activeAppointment.providerName}
+                    </p>
+                    <p className="text-[15px] text-[#6B5A52]">
+                      {activeAppointment.preferredTime} ·{' '}
+                      {activeAppointment.status === 'accepted'
+                        ? isSw
+                          ? 'Imekubaliwa'
+                          : 'Accepted'
+                        : isSw
+                        ? 'Imetumwa'
+                        : 'Request sent'}
+                    </p>
+                  </div>
+                ) : (
+                  <p className="text-[15px] text-[#6B5A52] leading-[1.5]">
+                    {isSw
+                      ? 'Huna miadi iliyopangwa bado. Tafuta kliniki au mshauri katika kaunti yako.'
+                      : 'No appointments booked yet. Browse verified clinics, midwives, and counsellors.'}
+                  </p>
+                )}
               </div>
-              {activeAppointment ? (
-                <div className="space-y-1">
-                  <p className="text-base font-semibold text-[#3A2A33]">
-                    {activeAppointment.providerName}
-                  </p>
-                  <p className="text-base text-[#5C4752]">
-                    {activeAppointment.preferredTime} ·{' '}
-                    {activeAppointment.status === 'accepted'
-                      ? isSw
-                        ? 'Imekubaliwa'
-                        : 'Accepted'
-                      : isSw
-                      ? 'Imetumwa'
-                      : 'Request sent'}
-                  </p>
-                </div>
-              ) : (
-                <p className="text-base text-[#5C4752] leading-relaxed">
-                  {isSw
-                    ? 'Huna miadi iliyopangwa bado. Tafuta kliniki au mshauri katika kaunti yako.'
-                    : 'No appointments booked yet. Browse verified clinics, midwives, and counsellors.'}
-                </p>
-              )}
-            </div>
-            <div className="pt-4">
               <button
                 type="button"
                 onClick={() => onNavigate('care')}
-                className="min-h-[44px] px-5 py-2 rounded-full border bg-[#FBF6F1] text-sm font-semibold inline-flex items-center gap-2"
-                style={{ borderColor: 'var(--theme-primary)', color: 'var(--theme-primary)' }}
+                className="w-fit min-h-[44px] px-5 py-2 rounded-full border-[1.5px] border-[#9A4A32] bg-transparent text-[#7A3824] hover:bg-[#F1DFD5] text-sm font-bold inline-flex items-center gap-2"
               >
-                <Stethoscope className="w-4 h-4" />
+                <Stethoscope className="w-4 h-4 stroke-[1.75]" />
                 <span>{t.nav.findCare}</span>
               </button>
-            </div>
             </article>
           </Tilt3DCard>
         )}
 
         {isVisible('recommended_reading') && (
-          <Tilt3DCard className="rounded-3xl border p-6" style={cardStyle}>
-            <article className="h-full flex flex-col justify-between">
-            <div className="space-y-2.5">
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex items-center gap-2.5">
-                  <span
-                    className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
-                    style={{ backgroundColor: '#FBF6F1', color: 'var(--theme-accent)' }}
+          <Tilt3DCard className={cardClass} maxTiltDeg={2}>
+            <article className="h-full flex flex-col justify-between gap-4">
+              <div className="space-y-3">
+                <SafePhoto
+                  src={SAUTILUME_PHOTOS.relax}
+                  alt={isSw ? 'Sehemu ya kusoma makala za afya' : 'Health reading corner panel'}
+                  className="w-full h-24"
+                  roundedClass="rounded-[16px]"
+                />
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-center gap-3">
+                    <span className="w-10 h-10 rounded-[12px] bg-[#F1DFD5] text-[#9A4A32] flex items-center justify-center shrink-0">
+                      <BookOpen className="w-[18px] h-[18px] stroke-[1.75]" />
+                    </span>
+                    <h2 className="font-display text-[19px] font-semibold text-[#2B211D]">
+                      {t.home.cards.recommended_reading}
+                    </h2>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onToggleHideCard('recommended_reading')}
+                    className="text-sm font-semibold text-[#6B5A52] hover:text-[#2B211D] min-h-[44px] px-2"
                   >
-                    <BookOpen className="w-4 h-4" />
-                  </span>
-                  <h2 className="text-lg font-semibold text-[#3A2A33]">
-                    {t.home.cards.recommended_reading}
-                  </h2>
+                    {t.common.hide}
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => onToggleHideCard('recommended_reading')}
-                  className="text-sm text-[#5C4752] hover:text-[#3A2A33] min-h-[40px] px-2"
-                >
-                  {t.common.hide}
-                </button>
+                <p className="text-[15.5px] font-bold text-[#2B211D]">
+                  {isSw ? recommendedArticle.titleSw : recommendedArticle.titleEn}
+                </p>
+                <p className="text-sm text-[#6B5A52]">
+                  {recommendedArticle.clinicalReviewer} · {recommendedArticle.readMinutes} min
+                </p>
               </div>
-              <p className="text-base font-semibold text-[#3A2A33]">
-                {isSw ? recommendedArticle.titleSw : recommendedArticle.titleEn}
-              </p>
-              <p className="text-sm text-[#5C4752]">
-                {recommendedArticle.clinicalReviewer} · {recommendedArticle.readMinutes} min
-              </p>
-            </div>
-            <div className="pt-4">
               <button
                 type="button"
                 onClick={() => onNavigate('library', recommendedArticle.id)}
-                className="min-h-[44px] px-5 py-2 rounded-full border bg-[#FBF6F1] text-sm font-semibold"
-                style={{ borderColor: 'var(--theme-primary)', color: 'var(--theme-primary)' }}
+                className="w-fit min-h-[44px] px-5 py-2 rounded-full border-[1.5px] border-[#9A4A32] bg-transparent text-[#7A3824] hover:bg-[#F1DFD5] text-sm font-bold"
               >
                 {isSw ? 'Soma makala' : 'Read article'}
               </button>
-            </div>
             </article>
           </Tilt3DCard>
         )}
 
         {isVisible('my_circles') && (
-          <Tilt3DCard className="rounded-3xl border p-6" style={cardStyle}>
-            <article className="h-full flex flex-col justify-between">
-            <div className="space-y-2.5">
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex items-center gap-2.5">
-                  <span
-                    className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
-                    style={{ backgroundColor: '#FBF6F1', color: 'var(--theme-primary)' }}
+          <Tilt3DCard className={cardClass} maxTiltDeg={2}>
+            <article className="h-full flex flex-col justify-between gap-4">
+              <div className="space-y-3">
+                <SafePhoto
+                  src={SAUTILUME_PHOTOS.friends}
+                  alt={
+                    isSw
+                      ? 'Wanawake wa Kenya wakizungumza kwa utulivu katika duara la msaada'
+                      : 'Kenyan women speaking warmly together in a support circle'
+                  }
+                  className="w-full h-32"
+                  roundedClass="rounded-[16px]"
+                  imgClassName="object-cover object-top"
+                />
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-center gap-3">
+                    <span className="w-10 h-10 rounded-[12px] bg-[#F1DFD5] text-[#9A4A32] flex items-center justify-center shrink-0">
+                      <Users className="w-[18px] h-[18px] stroke-[1.75]" />
+                    </span>
+                    <h2 className="font-display text-[19px] font-semibold text-[#2B211D]">
+                      {t.home.cards.my_circles}
+                    </h2>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onToggleHideCard('my_circles')}
+                    className="text-sm font-semibold text-[#6B5A52] hover:text-[#2B211D] min-h-[44px] px-2"
                   >
-                    <Users className="w-4 h-4" />
-                  </span>
-                  <h2 className="text-lg font-semibold text-[#3A2A33]">
-                    {t.home.cards.my_circles}
-                  </h2>
+                    {t.common.hide}
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => onToggleHideCard('my_circles')}
-                  className="text-sm text-[#5C4752] hover:text-[#3A2A33] min-h-[40px] px-2"
-                >
-                  {t.common.hide}
-                </button>
+                <p className="text-[15px] text-[#6B5A52] leading-[1.5]">
+                  {joinedCircles.length > 0
+                    ? isSw
+                      ? `Umejiunga na miduara ${joinedCircles.length}. Nafasi salama zilizosimamiwa.`
+                      : `Joined ${joinedCircles.length} moderated peer circle(s). No screenshots or forwarding.`
+                    : isSw
+                    ? 'Miduara minne ya rika yenye wawezeshaji: kupoteza mimba, PCOS, menopause, na baada ya kujifungua.'
+                    : 'Four facilitated peer circles: Miscarriage and loss, PCOS, Menopause, and Postpartum.'}
+                </p>
               </div>
-              <p className="text-base text-[#5C4752] leading-relaxed">
-                {joinedCircles.length > 0
-                  ? isSw
-                    ? `Umejiunga na miduara ${joinedCircles.length}. Nafasi salama zilizosimamiwa.`
-                    : `Joined ${joinedCircles.length} moderated peer circle(s). No screenshots or forwarding.`
-                  : isSw
-                  ? 'Miduara minne ya rika yenye wawezeshaji: kupoteza mimba, PCOS, menopause, na baada ya kujifungua.'
-                  : 'Four facilitated peer circles: Miscarriage and loss, PCOS, Menopause, and Postpartum.'}
-              </p>
-            </div>
-            <div className="pt-4">
               <button
                 type="button"
                 onClick={() => onNavigate('circles')}
-                className="min-h-[44px] px-5 py-2 rounded-full border bg-[#FBF6F1] text-sm font-semibold"
-                style={{ borderColor: 'var(--theme-primary)', color: 'var(--theme-primary)' }}
+                className="w-fit min-h-[44px] px-5 py-2 rounded-full border-[1.5px] border-[#9A4A32] bg-transparent text-[#7A3824] hover:bg-[#F1DFD5] text-sm font-bold"
               >
                 {t.nav.circles}
               </button>
-            </div>
             </article>
           </Tilt3DCard>
         )}
 
         {isVisible('new_messages') && (
-          <Tilt3DCard className="rounded-3xl border p-6" style={cardStyle}>
-            <article className="h-full flex flex-col justify-between">
-            <div className="space-y-2.5">
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex items-center gap-2.5">
-                  <span
-                    className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
-                    style={{ backgroundColor: '#FBF6F1', color: 'var(--theme-accent)' }}
+          <Tilt3DCard className={cardClass} maxTiltDeg={2}>
+            <article className="h-full flex flex-col justify-between gap-4">
+              <div className="space-y-3">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-center gap-3">
+                    <span className="w-10 h-10 rounded-[12px] bg-[#F1DFD5] text-[#9A4A32] flex items-center justify-center shrink-0">
+                      <MessageCircle className="w-[18px] h-[18px] stroke-[1.75]" />
+                    </span>
+                    <h2 className="font-display text-[19px] font-semibold text-[#2B211D]">
+                      {t.home.cards.new_messages}
+                    </h2>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onToggleHideCard('new_messages')}
+                    className="text-sm font-semibold text-[#6B5A52] hover:text-[#2B211D] min-h-[44px] px-2"
                   >
-                    <MessageCircle className="w-4 h-4" />
-                  </span>
-                  <h2 className="text-lg font-semibold text-[#3A2A33]">
-                    {t.home.cards.new_messages}
-                  </h2>
+                    {t.common.hide}
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => onToggleHideCard('new_messages')}
-                  className="text-sm text-[#5C4752] hover:text-[#3A2A33] min-h-[40px] px-2"
-                >
-                  {t.common.hide}
-                </button>
+                <p className="text-[15px] text-[#2B211D] leading-[1.5]">
+                  {profile.discreetMode
+                    ? isSw
+                      ? 'Kikumbusho kipya cha maandishi'
+                      : 'One new note reminder'
+                    : isSw
+                    ? 'Ujumbe wa heshima kutoka kwa rika (unahitaji idhini ya pande zote)'
+                    : 'One peer invite waiting (direct messages require both people to opt in)'}
+                </p>
               </div>
-              <p className="text-base text-[#3A2A33] leading-relaxed">
-                {profile.discreetMode
-                  ? isSw
-                    ? 'Kikumbusho kipya cha maandishi'
-                    : 'One new note reminder'
-                  : isSw
-                  ? 'Ujumbe wa heshima kutoka kwa rika (unahitaji idhini ya pande zote)'
-                  : 'One peer invite waiting (direct messages require both people to opt in)'}
-              </p>
-            </div>
-            <div className="pt-4">
               <button
                 type="button"
                 onClick={() => onNavigate('circles')}
-                className="min-h-[44px] px-5 py-2 rounded-full border bg-[#FBF6F1] text-sm font-semibold"
-                style={{ borderColor: 'var(--theme-primary)', color: 'var(--theme-primary)' }}
+                className="w-fit min-h-[44px] px-5 py-2 rounded-full border-[1.5px] border-[#9A4A32] bg-transparent text-[#7A3824] hover:bg-[#F1DFD5] text-sm font-bold"
               >
                 {isSw ? 'Fungua miduara' : 'Open circles'}
               </button>
-            </div>
             </article>
           </Tilt3DCard>
         )}
 
         {isVisible('available_support') && (
-          <Tilt3DCard className="rounded-3xl border p-6" style={cardStyle}>
-            <article className="h-full flex flex-col justify-between">
-            <div className="space-y-2.5">
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex items-center gap-2.5">
-                  <span
-                    className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
-                    style={{ backgroundColor: '#FBF6F1', color: 'var(--theme-primary)' }}
+          <Tilt3DCard className={cardClass} maxTiltDeg={2}>
+            <article className="h-full flex flex-col justify-between gap-4">
+              <div className="space-y-3">
+                <SafePhoto
+                  src={SAUTILUME_PHOTOS.phone}
+                  alt={isSw ? 'Sehemu ya kuomba simu ya msaada' : 'Talk to a person support panel'}
+                  className="w-full h-24"
+                  roundedClass="rounded-[16px]"
+                />
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-center gap-3">
+                    <span className="w-10 h-10 rounded-[12px] bg-[#F1DFD5] text-[#9A4A32] flex items-center justify-center shrink-0">
+                      <HeartHandshake className="w-[18px] h-[18px] stroke-[1.75]" />
+                    </span>
+                    <h2 className="font-display text-[19px] font-semibold text-[#2B211D]">
+                      {t.home.cards.available_support}
+                    </h2>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onToggleHideCard('available_support')}
+                    className="text-sm font-semibold text-[#6B5A52] hover:text-[#2B211D] min-h-[44px] px-2"
                   >
-                    <HeartHandshake className="w-4 h-4" />
-                  </span>
-                  <h2 className="text-lg font-semibold text-[#3A2A33]">
-                    {t.home.cards.available_support}
-                  </h2>
+                    {t.common.hide}
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => onToggleHideCard('available_support')}
-                  className="text-sm text-[#5C4752] hover:text-[#3A2A33] min-h-[40px] px-2"
-                >
-                  {t.common.hide}
-                </button>
+                <p className="text-[15px] text-[#6B5A52] leading-[1.5]">
+                  {isSw
+                    ? 'Washauri wanapatikana sasa · Muda wa kusubiri ~dakika 6. Omba kupigiwa simu wakati salama.'
+                    : 'Counsellors available now · ~6 min wait. Request a callback at a safe time with discreet caller ID.'}
+                </p>
               </div>
-              <p className="text-base text-[#5C4752] leading-relaxed">
-                {isSw
-                  ? 'Washauri wanapatikana sasa · Muda wa kusubiri ~dakika 6. Omba kupigiwa simu wakati salama.'
-                  : 'Counsellors available now · ~6 min wait. Request a callback at a safe time with discreet caller ID.'}
-              </p>
-            </div>
-            <div className="pt-4">
               <button
                 type="button"
                 onClick={() => onNavigate('hotline')}
-                className="min-h-[44px] px-5 py-2 rounded-full border bg-[#FBF6F1] text-sm font-semibold"
-                style={{ borderColor: 'var(--theme-primary)', color: 'var(--theme-primary)' }}
+                className="w-fit min-h-[44px] px-5 py-2 rounded-full border-[1.5px] border-[#9A4A32] bg-transparent text-[#7A3824] hover:bg-[#F1DFD5] text-sm font-bold"
               >
                 {t.nav.hotline}
               </button>
-            </div>
             </article>
           </Tilt3DCard>
         )}
 
         {isVisible('next_steps') && (
           <Tilt3DCard
-            className="rounded-3xl border p-6 md:col-span-2 lg:col-span-3"
-            maxTiltDeg={2.5}
-            style={{
-              backgroundColor: 'var(--theme-secondary-tint)',
-              borderColor: 'var(--theme-secondary)',
-              boxShadow: 'var(--theme-shadow)',
-            }}
+            className="rounded-[22px] border border-[#E6D8CC] bg-[#F1DFD5] p-5 md:col-span-2 lg:col-span-3"
+            maxTiltDeg={1.5}
           >
-            <article className="h-full flex flex-col justify-between">
-            <div className="flex items-start justify-between gap-2 mb-4">
-              <div className="flex items-center gap-3">
-                <BotanicalAccent className="w-10 h-10 shrink-0" />
-                <div>
-                  <h2 className="text-lg font-semibold text-[#3A2A33] flex items-center gap-2">
-                    <Sparkles className="w-4 h-4" style={{ color: 'var(--theme-primary)' }} />
-                    <span>{t.home.cards.next_steps}</span>
-                  </h2>
-                  <p className="text-sm text-[#5C4752]">
-                    {isSw ? 'Chagua hatua inayokufaa leo' : 'Choose what feels helpful today'}
-                  </p>
+            <article className="h-full flex flex-col justify-between gap-4">
+              <div className="flex items-start justify-between gap-2">
+                <div className="flex items-center gap-3">
+                  <BotanicalAccent className="w-10 h-10 shrink-0" />
+                  <div>
+                    <h2 className="font-display text-[19px] font-semibold text-[#2B211D] flex items-center gap-2">
+                      <Sparkles className="w-4 h-4 text-[#9A4A32]" />
+                      <span>{t.home.cards.next_steps}</span>
+                    </h2>
+                    <p className="text-sm text-[#6B5A52]">
+                      {isSw ? 'Chagua hatua inayokufaa leo' : 'Choose what feels helpful today'}
+                    </p>
+                  </div>
                 </div>
+                <button
+                  type="button"
+                  onClick={() => onToggleHideCard('next_steps')}
+                  className="text-sm font-semibold text-[#6B5A52] hover:text-[#2B211D] min-h-[44px] px-2"
+                >
+                  {t.common.hide}
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => onToggleHideCard('next_steps')}
-                className="text-sm text-[#5C4752] hover:text-[#3A2A33] min-h-[40px] px-2"
-              >
-                {t.common.hide}
-              </button>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <button
-                type="button"
-                onClick={() => onNavigate('tracker')}
-                className="min-h-[56px] p-4 rounded-2xl border bg-[#FBF6F1] text-left"
-                style={{ borderColor: 'var(--theme-border)' }}
-              >
-                <p className="text-base font-semibold text-[#3A2A33]">
-                  {isSw ? 'Andika hali ya leo' : 'Log today in tracker'}
-                </p>
-                <p className="text-sm text-[#5C4752] mt-0.5">
-                  {isSw ? 'Hisia, maumivu, usingizi' : 'Mood, pain, bleeding, sleep'}
-                </p>
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('loss')}
-                className="min-h-[56px] p-4 rounded-2xl border bg-[#FBF6F1] text-left"
-                style={{ borderColor: 'var(--theme-border)' }}
-              >
-                <p className="text-base font-semibold text-[#3A2A33] flex items-center gap-1.5">
-                  <Heart className="w-4 h-4" style={{ color: 'var(--theme-primary)' }} />
-                  <span>{t.nav.lossPathway}</span>
-                </p>
-                <p className="text-sm text-[#5C4752] mt-0.5">
-                  {isSw ? 'Msaada wa siri baada ya kupoteza' : 'Skippable care and private notes'}
-                </p>
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('privacy')}
-                className="min-h-[56px] p-4 rounded-2xl border bg-[#FBF6F1] text-left"
-                style={{ borderColor: 'var(--theme-border)' }}
-              >
-                <p className="text-base font-semibold text-[#3A2A33]">{t.nav.privacy}</p>
-                <p className="text-sm text-[#5C4752] mt-0.5">
-                  {isSw ? 'PIN, hali ya siri, mandhari' : '4-digit PIN, discreet mode, themes'}
-                </p>
-              </button>
-            </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('tracker')}
+                  className="min-h-[60px] p-4 rounded-[18px] border border-[#E6D8CC] bg-[#FFFCF8] hover:border-[#9A4A32] text-left"
+                >
+                  <p className="text-[15.5px] font-bold text-[#2B211D]">
+                    {isSw ? 'Andika hali ya leo' : 'Log today in tracker'}
+                  </p>
+                  <p className="text-sm text-[#6B5A52] mt-0.5">
+                    {isSw ? 'Hisia, maumivu, usingizi' : 'Mood, pain, bleeding, sleep'}
+                  </p>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('loss')}
+                  className="min-h-[60px] p-4 rounded-[18px] border border-[#E6D8CC] bg-[#FFFCF8] hover:border-[#9A4A32] text-left space-y-2"
+                >
+                  <SafePhoto
+                    src={SAUTILUME_PHOTOS.nature}
+                    alt={isSw ? 'Nafasi ya utulivu baada ya kupoteza' : 'Calm loss support panel'}
+                    className="w-full h-14"
+                    roundedClass="rounded-[12px]"
+                  />
+                  <div>
+                    <p className="text-[15.5px] font-bold text-[#2B211D] flex items-center gap-1.5">
+                      <Heart className="w-4 h-4 text-[#9A4A32] stroke-[1.75]" />
+                      <span>{t.nav.lossPathway}</span>
+                    </p>
+                    <p className="text-sm text-[#6B5A52] mt-0.5">
+                      {isSw ? 'Msaada wa siri baada ya kupoteza' : 'Skippable care and private notes'}
+                    </p>
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('privacy')}
+                  className="min-h-[60px] p-4 rounded-[18px] border border-[#E6D8CC] bg-[#FFFCF8] hover:border-[#9A4A32] text-left"
+                >
+                  <p className="text-[15.5px] font-bold text-[#2B211D]">{t.nav.privacy}</p>
+                  <p className="text-sm text-[#6B5A52] mt-0.5">
+                    {isSw ? 'PIN, hali ya siri, mandhari' : '4-digit PIN, discreet mode, themes'}
+                  </p>
+                </button>
+              </div>
             </article>
           </Tilt3DCard>
         )}

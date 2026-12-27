@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import {
   AlertTriangle,
   Ban,
+  Check,
   Eye,
   EyeOff,
   Flag,
@@ -15,7 +16,9 @@ import {
 import { CircleId, CirclePeerDM, CirclePost, Language } from '../types/app';
 import { CIRCLES_DATA } from '../data/circles';
 import { LOSS_MOOD_PALETTE } from '../config/theme';
+import { SAUTILUME_PHOTOS } from '../config/photos';
 import { BotanicalAccent, CalmEmptyIllustration, CurvedDivider } from '../components/Illustrations';
+import { SafePhoto } from '../components/SautiLumeBrand';
 
 interface CirclesScreenProps {
   language: Language;
@@ -68,11 +71,8 @@ export const CirclesScreen: React.FC<CirclesScreenProps> = ({
   const hiddenTopics = hiddenTopicsByCircle[circle.id] ?? [];
   const isLossCircle = circle.id === 'loss';
 
-  // Use muted lavender-grey/sage mood tokens in the loss support circle
-  const surfaceBg = isLossCircle ? LOSS_MOOD_PALETTE.surface : 'var(--theme-surface)';
-  const elevatedBg = isLossCircle ? '#F5F2F8' : 'var(--theme-surface-elevated)';
-  const borderColor = isLossCircle ? LOSS_MOOD_PALETTE.border : 'var(--theme-border)';
-  const primaryColor = isLossCircle ? LOSS_MOOD_PALETTE.primary : 'var(--theme-primary)';
+  const primaryColor = isLossCircle ? LOSS_MOOD_PALETTE.primary : '#9A4A32';
+  const borderColor = isLossCircle ? LOSS_MOOD_PALETTE.border : '#E6D8CC';
 
   const visiblePosts = posts.filter((p) => {
     if (p.circleId !== circle.id) return false;
@@ -92,24 +92,44 @@ export const CirclesScreen: React.FC<CirclesScreenProps> = ({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div className="space-y-2">
-        <h1 className="text-2xl sm:text-3xl font-semibold" style={{ color: primaryColor }}>
-          {isSw ? 'Miduara ya msaada wa rika' : 'Peer support circles'}
+        <h1 className="font-display text-[30px] leading-[1.15] font-normal text-[#2B211D]">
+          {isSw ? (
+            <>
+              Miduara ya <em className="italic text-[#9A4A32]">msaada wa rika</em>
+            </>
+          ) : (
+            <>
+              Peer support <em className="italic text-[#9A4A32]">circles</em>
+            </>
+          )}
         </h1>
-        <p className="text-base text-[#5C4752] leading-relaxed">
+        <p className="text-[15.5px] text-[#6B5A52] leading-[1.5]">
           {isSw
             ? 'Vikundi vinavyosimamiwa na wawezeshaji. Hakuna kusambaza au kutoa machapisho nje.'
             : 'Facilitator-led communities. Forwarding and exporting posts are disabled for everyone’s safety.'}
         </p>
       </div>
 
-      {/* Circle Selector Tabs */}
-      <div className="flex flex-wrap gap-2.5">
+      {/* Editorial photo above circles */}
+      <SafePhoto
+        src={SAUTILUME_PHOTOS.journaling}
+        alt={
+          isSw
+            ? 'Mwanamke wa Kenya akiandika kwa utulivu kwenye daftari'
+            : 'A Kenyan woman writing quietly in her notebook in warm light'
+        }
+        className="w-full h-48 sm:h-56"
+        roundedClass="rounded-[22px]"
+        imgClassName="object-cover object-center"
+      />
+
+      {/* Circle Selector Chips */}
+      <div className="flex flex-wrap gap-2">
         {CIRCLES_DATA.map((c) => {
           const active = c.id === selectedCircleId;
-          const activeBtnColor =
-            c.id === 'loss' ? LOSS_MOOD_PALETTE.primary : 'var(--theme-primary)';
+          const activeBg = c.id === 'loss' ? LOSS_MOOD_PALETTE.primary : '#9A4A32';
           return (
             <button
               key={c.id}
@@ -119,12 +139,10 @@ export const CirclesScreen: React.FC<CirclesScreenProps> = ({
                 setGuidelinesChecked(false);
                 setFeedbackBanner(null);
               }}
-              className="min-h-[44px] px-5 py-2 rounded-full text-sm font-semibold border"
-              style={{
-                backgroundColor: active ? activeBtnColor : 'var(--theme-surface-elevated)',
-                borderColor: active ? activeBtnColor : 'var(--theme-border)',
-                color: active ? '#FBF6F1' : '#3A2A33',
-              }}
+              className={`min-h-[44px] px-4 py-2 rounded-full text-sm font-bold border ${
+                active ? 'text-white' : 'bg-[#FFFCF8] border-[#E6D8CC] text-[#2B211D]'
+              }`}
+              style={active ? { backgroundColor: activeBg, borderColor: activeBg } : undefined}
             >
               {isSw ? c.nameSw : c.nameEn}
             </button>
@@ -134,22 +152,18 @@ export const CirclesScreen: React.FC<CirclesScreenProps> = ({
 
       {/* Circle Header & Special Rules */}
       <section
-        className="rounded-3xl border p-6 sm:p-7 space-y-4"
-        style={{
-          backgroundColor: surfaceBg,
-          borderColor,
-          boxShadow: 'var(--theme-shadow)',
-        }}
+        className="rounded-[22px] bg-[#FFFCF8] border p-5 sm:p-6 space-y-4"
+        style={{ borderColor }}
       >
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-1.5">
-            <p className="text-sm font-semibold" style={{ color: primaryColor }}>
+            <p className="text-sm font-bold" style={{ color: primaryColor }}>
               {circle.facilitatorName} · {isSw ? circle.facilitatorRoleSw : circle.facilitatorRoleEn}
             </p>
-            <h2 className="text-xl sm:text-2xl font-semibold text-[#3A2A33]">
+            <h2 className="font-display text-[22px] font-semibold text-[#2B211D]">
               {isSw ? circle.nameSw : circle.nameEn}
             </h2>
-            <p className="text-base text-[#5C4752] leading-relaxed">
+            <p className="text-[15.5px] text-[#6B5A52] leading-[1.5]">
               {isSw ? circle.descriptionSw : circle.descriptionEn}
             </p>
           </div>
@@ -158,10 +172,10 @@ export const CirclesScreen: React.FC<CirclesScreenProps> = ({
 
         {circle.specialRuleEn && (
           <div
-            className="p-4 rounded-2xl border text-base text-[#3A2A33] flex items-start gap-2.5 leading-relaxed"
+            className="p-4 rounded-[18px] border text-[15px] text-[#2B211D] flex items-start gap-2.5 leading-[1.5]"
             style={{
-              backgroundColor: isLossCircle ? LOSS_MOOD_PALETTE.sageTint : '#FBF6F1',
-              borderColor: isLossCircle ? LOSS_MOOD_PALETTE.sage : borderColor,
+              backgroundColor: isLossCircle ? LOSS_MOOD_PALETTE.sageTint : '#F1DFD5',
+              borderColor: isLossCircle ? LOSS_MOOD_PALETTE.sage : '#E6D8CC',
             }}
           >
             <Shield className="w-5 h-5 shrink-0 mt-0.5" style={{ color: primaryColor }} />
@@ -169,7 +183,7 @@ export const CirclesScreen: React.FC<CirclesScreenProps> = ({
           </div>
         )}
 
-        <div className="flex items-center gap-2 text-sm text-[#5C4752]">
+        <div className="flex items-center gap-2 text-sm text-[#6B5A52]">
           <Lock className="w-4 h-4 shrink-0" />
           <span>
             {isSw
@@ -182,24 +196,19 @@ export const CirclesScreen: React.FC<CirclesScreenProps> = ({
       <CurvedDivider muted={isLossCircle} />
 
       {!isJoined ? (
-        /* Mandatory Guidelines Acceptance Gate */
         <section
-          className="rounded-3xl border p-6 sm:p-7 space-y-5"
-          style={{
-            backgroundColor: elevatedBg,
-            borderColor,
-            boxShadow: 'var(--theme-shadow)',
-          }}
+          className="rounded-[22px] bg-[#FFFCF8] border p-5 sm:p-6 space-y-4"
+          style={{ borderColor }}
         >
-          <h3 className="text-lg font-semibold text-[#3A2A33]">
+          <h3 className="font-display text-[19px] font-semibold text-[#2B211D]">
             {isSw
               ? 'Kubali mwongozo wa mduara kabla ya kujiunga'
               : 'Accept circle guidelines before joining'}
           </h3>
-          <ul className="space-y-2.5 text-base text-[#5C4752] leading-relaxed">
+          <ul className="space-y-2.5 text-[15px] text-[#6B5A52] leading-[1.5]">
             {(isSw ? circle.guidelinesSw : circle.guidelinesEn).map((g, i) => (
               <li key={i} className="flex items-start gap-2.5">
-                <span className="font-semibold" style={{ color: primaryColor }}>
+                <span className="font-bold" style={{ color: primaryColor }}>
                   ·
                 </span>
                 <span>{g}</span>
@@ -208,16 +217,28 @@ export const CirclesScreen: React.FC<CirclesScreenProps> = ({
           </ul>
 
           <label
-            className="flex items-start gap-3 p-4 rounded-2xl border bg-[#FBF6F1] cursor-pointer min-h-[52px]"
-            style={{ borderColor }}
+            className={`flex items-start gap-3 p-4 rounded-[18px] border cursor-pointer min-h-[54px] ${
+              guidelinesChecked ? 'bg-[#F1DFD5]' : 'bg-[#F7F1EA]'
+            }`}
+            style={{ borderColor: guidelinesChecked ? primaryColor : borderColor }}
           >
             <input
               type="checkbox"
               checked={guidelinesChecked}
               onChange={(e) => setGuidelinesChecked(e.target.checked)}
-              className="mt-1 w-5 h-5 accent-[#6B2D5C] shrink-0"
+              className="sr-only"
             />
-            <span className="text-base font-semibold text-[#3A2A33]">
+            <span
+              className="mt-0.5 w-6 h-6 rounded-[7px] border flex items-center justify-center shrink-0"
+              style={{
+                backgroundColor: guidelinesChecked ? primaryColor : '#FFFCF8',
+                borderColor: guidelinesChecked ? primaryColor : '#E6D8CC',
+                color: '#FFFFFF',
+              }}
+            >
+              {guidelinesChecked && <Check className="w-4 h-4 stroke-[2.5]" />}
+            </span>
+            <span className="text-[15px] font-bold text-[#2B211D]">
               {isSw
                 ? 'Nimesoma na nitafuata mwongozo huu wa heshima na usiri.'
                 : 'I have read and agree to follow these safety and privacy guidelines.'}
@@ -228,24 +249,24 @@ export const CirclesScreen: React.FC<CirclesScreenProps> = ({
             type="button"
             disabled={!guidelinesChecked}
             onClick={() => onAcceptGuidelinesAndJoin(circle.id)}
-            className="min-h-[48px] px-7 py-3 rounded-full disabled:opacity-45 text-[#FBF6F1] text-base font-semibold"
+            className="w-full sm:w-auto min-h-[48px] px-7 py-3 rounded-full disabled:opacity-45 text-white text-[15.5px] font-bold"
             style={{ backgroundColor: primaryColor }}
           >
             {isSw ? 'Jiunge na mduara' : 'Join circle'}
           </button>
         </section>
       ) : (
-        <div className="space-y-6">
+        <div className="space-y-5">
           {/* Hideable Topics */}
           {circle.hideableTopics.length > 0 && (
             <section
-              className="rounded-3xl border p-5 space-y-3"
-              style={{ backgroundColor: elevatedBg, borderColor }}
+              className="rounded-[22px] bg-[#FFFCF8] border p-5 space-y-3"
+              style={{ borderColor }}
             >
-              <p className="text-sm font-semibold text-[#5C4752]">
+              <p className="text-sm font-bold text-[#6B5A52]">
                 {isSw ? 'Chagua mada za kuficha:' : 'Topics you can choose to hide:'}
               </p>
-              <div className="flex flex-wrap gap-2.5">
+              <div className="flex flex-wrap gap-2">
                 {circle.hideableTopics.map((tp) => {
                   const isHidden = hiddenTopics.includes(tp.id);
                   return (
@@ -253,11 +274,12 @@ export const CirclesScreen: React.FC<CirclesScreenProps> = ({
                       key={tp.id}
                       type="button"
                       onClick={() => onToggleHideTopic(circle.id, tp.id)}
-                      className="min-h-[42px] px-4 py-1.5 rounded-full border text-sm font-semibold flex items-center gap-2"
+                      className={`min-h-[44px] px-4 py-1.5 rounded-full border text-sm font-bold flex items-center gap-2 ${
+                        isHidden ? 'text-white' : 'bg-[#F7F1EA] text-[#2B211D]'
+                      }`}
                       style={{
-                        backgroundColor: isHidden ? primaryColor : '#FBF6F1',
+                        backgroundColor: isHidden ? primaryColor : undefined,
                         borderColor: isHidden ? primaryColor : borderColor,
-                        color: isHidden ? '#FBF6F1' : '#3A2A33',
                       }}
                     >
                       {isHidden ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -273,13 +295,7 @@ export const CirclesScreen: React.FC<CirclesScreenProps> = ({
           )}
 
           {feedbackBanner && (
-            <div
-              className="p-4 rounded-2xl border text-base font-semibold text-[#3A2A33]"
-              style={{
-                backgroundColor: isLossCircle ? LOSS_MOOD_PALETTE.sageTint : 'var(--theme-secondary-tint)',
-                borderColor: isLossCircle ? LOSS_MOOD_PALETTE.sage : 'var(--theme-secondary)',
-              }}
-            >
+            <div className="p-4 rounded-[18px] border border-[#E6D8CC] bg-[#F1DFD5] text-[15px] font-bold text-[#2B211D]">
               {feedbackBanner}
             </div>
           )}
@@ -287,8 +303,8 @@ export const CirclesScreen: React.FC<CirclesScreenProps> = ({
           {/* Write a post */}
           <form
             onSubmit={handlePostSubmit}
-            className="rounded-3xl border p-5 space-y-3"
-            style={{ backgroundColor: surfaceBg, borderColor }}
+            className="rounded-[22px] bg-[#FFFCF8] border p-5 space-y-3"
+            style={{ borderColor }}
           >
             <textarea
               rows={2}
@@ -299,23 +315,32 @@ export const CirclesScreen: React.FC<CirclesScreenProps> = ({
                   ? `Shiriki kwa jina la ${displayName}...`
                   : `Share as ${displayName}...`
               }
-              className="w-full p-4 rounded-2xl border bg-[#FBF6F1] text-base text-[#3A2A33]"
-              style={{ borderColor }}
+              className="w-full p-4 rounded-[14px] border border-[#E6D8CC] bg-[#F7F1EA] text-[15.5px] text-[#2B211D]"
             />
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <label className="flex items-center gap-2.5 text-sm text-[#3A2A33] cursor-pointer min-h-[44px]">
+              <label className="flex items-center gap-2.5 text-sm font-semibold text-[#2B211D] cursor-pointer min-h-[44px]">
                 <input
                   type="checkbox"
                   checked={addWarning}
                   onChange={(e) => setAddWarning(e.target.checked)}
-                  className="w-4 h-4 accent-[#6B2D5C]"
+                  className="sr-only"
                 />
+                <span
+                  className="w-5 h-5 rounded-[6px] border flex items-center justify-center shrink-0"
+                  style={{
+                    backgroundColor: addWarning ? primaryColor : '#FFFCF8',
+                    borderColor: addWarning ? primaryColor : '#E6D8CC',
+                    color: '#FFFFFF',
+                  }}
+                >
+                  {addWarning && <Check className="w-3.5 h-3.5 stroke-[2.5]" />}
+                </span>
                 <span>{isSw ? 'Ongeza onyo la maudhui' : 'Add content warning'}</span>
               </label>
               <button
                 type="submit"
                 disabled={!newPostText.trim()}
-                className="min-h-[44px] px-6 py-2 rounded-full disabled:opacity-45 text-[#FBF6F1] text-base font-semibold flex items-center gap-2"
+                className="min-h-[44px] px-6 py-2 rounded-full disabled:opacity-45 text-white text-[15px] font-bold flex items-center gap-2"
                 style={{ backgroundColor: primaryColor }}
               >
                 <Send className="w-4 h-4" />
@@ -327,11 +352,11 @@ export const CirclesScreen: React.FC<CirclesScreenProps> = ({
           {/* Posts */}
           {visiblePosts.length === 0 ? (
             <div
-              className="rounded-3xl border p-8 text-center space-y-3"
-              style={{ backgroundColor: elevatedBg, borderColor }}
+              className="rounded-[22px] bg-[#FFFCF8] border p-8 text-center space-y-3"
+              style={{ borderColor }}
             >
               <CalmEmptyIllustration muted={isLossCircle} />
-              <p className="text-base text-[#5C4752]">
+              <p className="text-[15.5px] text-[#6B5A52]">
                 {isSw
                   ? 'Hakuna machapisho yanayoonyeshwa kwa sasa.'
                   : 'No posts are currently shown with your selected topic filters.'}
@@ -346,17 +371,13 @@ export const CirclesScreen: React.FC<CirclesScreenProps> = ({
                 return (
                   <article
                     key={post.id}
-                    className="rounded-3xl border p-6 space-y-3.5 select-none"
-                    style={{
-                      backgroundColor: surfaceBg,
-                      borderColor,
-                      boxShadow: 'var(--theme-shadow)',
-                    }}
+                    className="rounded-[22px] bg-[#FFFCF8] border p-5 space-y-3.5 select-none"
+                    style={{ borderColor }}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-base font-semibold text-[#3A2A33]">
+                      <p className="text-[15.5px] font-bold text-[#2B211D]">
                         {post.authorAlias} ·{' '}
-                        <span className="font-normal text-sm text-[#5C4752]">{post.createdAt}</span>
+                        <span className="font-normal text-sm text-[#6B5A52]">{post.createdAt}</span>
                       </p>
                       <div className="flex items-center gap-1">
                         <button
@@ -370,7 +391,8 @@ export const CirclesScreen: React.FC<CirclesScreenProps> = ({
                             );
                           }}
                           title={isSw ? 'Ripoti' : 'Report'}
-                          className="min-w-[40px] min-h-[40px] rounded-full flex items-center justify-center text-[#5C4752] hover:bg-[#FBF6F1]"
+                          aria-label={isSw ? 'Ripoti' : 'Report'}
+                          className="min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center text-[#6B5A52] hover:bg-[#F1DFD5]"
                         >
                           <Flag className="w-4 h-4" />
                         </button>
@@ -385,7 +407,8 @@ export const CirclesScreen: React.FC<CirclesScreenProps> = ({
                             );
                           }}
                           title={isSw ? 'Nyamazisha' : 'Mute'}
-                          className="min-w-[40px] min-h-[40px] rounded-full flex items-center justify-center text-[#5C4752] hover:bg-[#FBF6F1]"
+                          aria-label={isSw ? 'Nyamazisha' : 'Mute'}
+                          className="min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center text-[#6B5A52] hover:bg-[#F1DFD5]"
                         >
                           <VolumeX className="w-4 h-4" />
                         </button>
@@ -400,7 +423,8 @@ export const CirclesScreen: React.FC<CirclesScreenProps> = ({
                             );
                           }}
                           title={isSw ? 'Zuia' : 'Block'}
-                          className="min-w-[40px] min-h-[40px] rounded-full flex items-center justify-center text-[#B3261E] hover:bg-[#FBF6F1]"
+                          aria-label={isSw ? 'Zuia' : 'Block'}
+                          className="min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center text-[#2B211D] hover:bg-[#F1DFD5]"
                         >
                           <Ban className="w-4 h-4" />
                         </button>
@@ -408,12 +432,9 @@ export const CirclesScreen: React.FC<CirclesScreenProps> = ({
                     </div>
 
                     {hasWarning && !warningRevealed ? (
-                      <div
-                        className="p-4 rounded-2xl border bg-[#FBF6F1] space-y-3"
-                        style={{ borderColor }}
-                      >
-                        <p className="text-base font-semibold flex items-center gap-2" style={{ color: primaryColor }}>
-                          <AlertTriangle className="w-4 h-4 shrink-0" />
+                      <div className="p-4 rounded-[18px] border border-[#E6D8CC] bg-[#F1DFD5] space-y-3">
+                        <p className="text-[15px] font-bold flex items-center gap-2 text-[#2B211D]">
+                          <AlertTriangle className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
                           <span>
                             {isSw ? 'Onyo la maudhui: ' : 'Content warning: '}
                             {isSw ? post.contentWarning!.sw : post.contentWarning!.en}
@@ -422,14 +443,14 @@ export const CirclesScreen: React.FC<CirclesScreenProps> = ({
                         <button
                           type="button"
                           onClick={() => setRevealedWarnings((prev) => [...prev, post.id])}
-                          className="min-h-[44px] px-5 py-2 rounded-full border text-sm font-semibold"
+                          className="min-h-[44px] px-5 py-2 rounded-full border-[1.5px] bg-[#FFFCF8] text-sm font-bold"
                           style={{ borderColor: primaryColor, color: primaryColor }}
                         >
                           {isSw ? 'Onyesha hata hivyo' : 'Show anyway'}
                         </button>
                       </div>
                     ) : (
-                      <p className="text-base text-[#3A2A33] leading-relaxed">
+                      <p className="text-[15.5px] text-[#2B211D] leading-[1.5]">
                         {isSw ? post.contentSw : post.contentEn}
                       </p>
                     )}
@@ -440,15 +461,15 @@ export const CirclesScreen: React.FC<CirclesScreenProps> = ({
                         style={{ borderColor }}
                       >
                         {post.replies.map((rep) => (
-                          <div key={rep.id} className="text-sm text-[#5C4752] leading-relaxed">
-                            <span className="font-semibold text-[#3A2A33]">{rep.authorAlias}:</span>{' '}
+                          <div key={rep.id} className="text-sm text-[#6B5A52] leading-[1.5]">
+                            <span className="font-bold text-[#2B211D]">{rep.authorAlias}:</span>{' '}
                             {isSw ? rep.textSw : rep.textEn}
                           </div>
                         ))}
                       </div>
                     )}
 
-                    <div className="flex items-center justify-between pt-1 text-sm text-[#5C4752]">
+                    <div className="flex items-center justify-between pt-1 text-sm text-[#6B5A52]">
                       <span className="inline-flex items-center gap-1.5 tabular-nums">
                         <Heart className="w-4 h-4" style={{ color: primaryColor }} />
                         {post.supportCount} {isSw ? 'wanakupa moyo' : 'sending support'}
@@ -464,21 +485,17 @@ export const CirclesScreen: React.FC<CirclesScreenProps> = ({
           {/* Direct Messages — mutual opt-in only */}
           {circleDms.length > 0 && (
             <section
-              className="rounded-3xl border p-6 space-y-4"
-              style={{
-                backgroundColor: elevatedBg,
-                borderColor,
-                boxShadow: 'var(--theme-shadow)',
-              }}
+              className="rounded-[22px] bg-[#FFFCF8] border p-5 space-y-4"
+              style={{ borderColor }}
             >
               <div>
-                <h3 className="text-lg font-semibold text-[#3A2A33] flex items-center gap-2">
+                <h3 className="font-display text-[19px] font-semibold text-[#2B211D] flex items-center gap-2">
                   <MessageCircle className="w-5 h-5" style={{ color: primaryColor }} />
                   <span>
                     {isSw ? 'Ujumbe wa ana kwa ana (kwa idhini ya wote)' : 'Direct messages (both must opt in)'}
                   </span>
                 </h3>
-                <p className="text-base text-[#5C4752] mt-1 leading-relaxed">
+                <p className="text-[15px] text-[#6B5A52] mt-1 leading-[1.5]">
                   {isSw
                     ? 'Mazungumzo ya faragha hufunguka tu pale ambapo nyote wawili mmechagua kukubali.'
                     : 'Private one-to-one messages only open when both members have explicitly opted in.'}
@@ -490,13 +507,12 @@ export const CirclesScreen: React.FC<CirclesScreenProps> = ({
                 return (
                   <div
                     key={dm.id}
-                    className="p-4 rounded-2xl border bg-[#FBF6F1] space-y-3"
-                    style={{ borderColor }}
+                    className="p-4 rounded-[18px] border border-[#E6D8CC] bg-[#F7F1EA] space-y-3"
                   >
                     <div className="flex items-center justify-between gap-3">
                       <div>
-                        <p className="text-base font-semibold text-[#3A2A33]">{dm.peerAlias}</p>
-                        <p className="text-sm text-[#5C4752]">
+                        <p className="text-[15.5px] font-bold text-[#2B211D]">{dm.peerAlias}</p>
+                        <p className="text-sm text-[#6B5A52]">
                           {dm.peerOptedIn
                             ? isSw
                               ? 'Amekubali kupokea ujumbe'
@@ -509,11 +525,12 @@ export const CirclesScreen: React.FC<CirclesScreenProps> = ({
                       <button
                         type="button"
                         onClick={() => onToggleDmOptIn(dm.id)}
-                        className="min-h-[44px] px-4 py-2 rounded-full text-sm font-semibold border"
+                        className={`min-h-[44px] px-4 py-2 rounded-full text-sm font-bold border ${
+                          dm.userOptedIn ? 'text-white' : 'bg-[#FFFCF8] text-[#2B211D]'
+                        }`}
                         style={{
-                          backgroundColor: dm.userOptedIn ? primaryColor : 'transparent',
+                          backgroundColor: dm.userOptedIn ? primaryColor : undefined,
                           borderColor: dm.userOptedIn ? primaryColor : borderColor,
-                          color: dm.userOptedIn ? '#FBF6F1' : '#3A2A33',
                         }}
                       >
                         {dm.userOptedIn
@@ -527,18 +544,16 @@ export const CirclesScreen: React.FC<CirclesScreenProps> = ({
                     </div>
 
                     {mutual ? (
-                      <div className="space-y-3 pt-3 border-t" style={{ borderColor }}>
+                      <div className="space-y-3 pt-3 border-t border-[#E6D8CC]">
                         {dm.messages.map((m) => (
                           <div
                             key={m.id}
-                            className={`text-base p-3 rounded-2xl max-w-[85%] leading-relaxed ${
-                              m.sender === 'me' ? 'ml-auto' : 'border'
+                            className={`text-[15px] p-3 rounded-[18px] max-w-[85%] leading-[1.5] ${
+                              m.sender === 'me'
+                                ? 'ml-auto rounded-br-[6px] text-white'
+                                : 'border border-[#E6D8CC] bg-[#FFFCF8] text-[#2B211D] rounded-bl-[6px]'
                             }`}
-                            style={{
-                              backgroundColor: m.sender === 'me' ? primaryColor : surfaceBg,
-                              color: m.sender === 'me' ? '#FBF6F1' : '#3A2A33',
-                              borderColor,
-                            }}
+                            style={m.sender === 'me' ? { backgroundColor: primaryColor } : undefined}
                           >
                             {m.text}
                           </div>
@@ -551,8 +566,7 @@ export const CirclesScreen: React.FC<CirclesScreenProps> = ({
                               setDmInputs((prev) => ({ ...prev, [dm.id]: e.target.value }))
                             }
                             placeholder={isSw ? 'Andika ujumbe...' : 'Write a private message...'}
-                            className="flex-1 min-h-[44px] px-4 py-2 rounded-full border bg-[#FBF6F1] text-base text-[#3A2A33]"
-                            style={{ borderColor }}
+                            className="flex-1 min-h-[46px] px-4 py-2 rounded-full border border-[#E6D8CC] bg-[#FFFCF8] text-[15px] text-[#2B211D]"
                           />
                           <button
                             type="button"
@@ -562,7 +576,7 @@ export const CirclesScreen: React.FC<CirclesScreenProps> = ({
                               onSendDm(dm.id, txt);
                               setDmInputs((prev) => ({ ...prev, [dm.id]: '' }));
                             }}
-                            className="min-h-[44px] px-5 py-2 rounded-full text-[#FBF6F1] text-sm font-semibold"
+                            className="min-h-[46px] px-5 py-2 rounded-full text-white text-sm font-bold"
                             style={{ backgroundColor: primaryColor }}
                           >
                             {isSw ? 'Tuma' : 'Send'}
@@ -570,7 +584,7 @@ export const CirclesScreen: React.FC<CirclesScreenProps> = ({
                         </div>
                       </div>
                     ) : (
-                      <p className="text-sm text-[#5C4752]">
+                      <p className="text-sm text-[#6B5A52]">
                         {!dm.peerOptedIn
                           ? isSw
                             ? 'Huwezi kutuma ujumbe hadi mwanachama huyu awashe idhini yake pia.'
