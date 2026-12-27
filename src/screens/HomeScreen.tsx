@@ -366,9 +366,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                       ? 'Wanawake wa Kenya wakizungumza kwa utulivu katika duara la msaada'
                       : 'Kenyan women speaking warmly together in a support circle'
                   }
-                  className="w-full h-32"
+                  className="w-full aspect-[4/3]"
                   roundedClass="rounded-[16px]"
-                  imgClassName="object-cover object-top"
+                  imgClassName="object-cover object-[50%_35%]"
                 />
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-3">

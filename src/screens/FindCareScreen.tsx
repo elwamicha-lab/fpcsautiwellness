@@ -215,36 +215,38 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
 
   return (
     <div className="space-y-6">
-      <div className="space-y-2">
-        <h1 className="font-display text-[30px] leading-[1.15] font-normal text-[#2B211D]">
-          {isSw ? (
-            <>
-              Tafuta <em className="italic text-[#9A4A32]">huduma</em> za afya
-            </>
-          ) : (
-            <>
-              Find <em className="italic text-[#9A4A32]">care</em> near you
-            </>
-          )}
-        </h1>
-        <p className="text-[15.5px] text-[#6B5A52] leading-[1.5]">
-          {isSw
-            ? 'Chagua kaunti (kati ya kaunti zote 47), mji, na bima (ikiwemo SHA) kupata watoa huduma wanaolingana.'
-            : 'Choose your county (all 47 Kenyan counties), town, and accepted insurance (including SHA) to view matching clinics and support centres.'}
-        </p>
-      </div>
+      <div className="grid grid-cols-1 md:grid-cols-[1fr_320px] gap-5 items-center">
+        <div className="space-y-2">
+          <h1 className="font-display text-[30px] leading-[1.15] font-normal text-[#2B211D]">
+            {isSw ? (
+              <>
+                Tafuta <em className="italic text-[#9A4A32]">huduma</em> za afya
+              </>
+            ) : (
+              <>
+                Find <em className="italic text-[#9A4A32]">care</em> near you
+              </>
+            )}
+          </h1>
+          <p className="text-[15.5px] text-[#6B5A52] leading-[1.5]">
+            {isSw
+              ? 'Chagua kaunti (kati ya kaunti zote 47), mji, na bima (ikiwemo SHA) kupata watoa huduma wanaolingana.'
+              : 'Choose your county (all 47 Kenyan counties), town, and accepted insurance (including SHA) to view matching clinics and support centres.'}
+          </p>
+        </div>
 
-      <SafePhoto
-        src={SAUTILUME_PHOTOS.clinician}
-        alt={
-          isSw
-            ? 'Daktari mwanamke wa Kenya akiwa kliniki katika mwanga wa utulivu'
-            : 'A reassuring Kenyan doctor in a calm clinic setting'
-        }
-        className="w-full h-52 sm:h-60"
-        roundedClass="rounded-[22px]"
-        imgClassName="object-cover object-top"
-      />
+        <SafePhoto
+          src={SAUTILUME_PHOTOS.clinician}
+          alt={
+            isSw
+              ? 'Daktari mwanamke wa Kenya akiwa kliniki katika mwanga wa utulivu'
+              : 'A reassuring Kenyan doctor in a calm clinic setting'
+          }
+          className="w-full max-w-[380px] md:max-w-none aspect-[4/3] mx-auto md:mx-0"
+          roundedClass="rounded-[22px]"
+          imgClassName="object-cover object-[65%_20%]"
+        />
+      </div>
 
       {dialNote && (
         <div className="p-4 rounded-[18px] bg-[#F1DFD5] border border-[#9A4A32] text-[15px] font-bold text-[#2B211D]">

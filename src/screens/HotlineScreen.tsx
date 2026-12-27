@@ -97,45 +97,47 @@ export const HotlineScreen: React.FC<HotlineScreenProps> = ({
 
   return (
     <div className="max-w-3xl mx-auto space-y-5">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h1 className="font-display text-[30px] leading-[1.15] font-normal text-[#2B211D]">
-            {t.nav.hotline}
-          </h1>
-          <p className="text-[15.5px] text-[#6B5A52] mt-1">
-            {isSw ? HOTLINE_CONFIG.hoursSw : HOTLINE_CONFIG.hoursEn}
-          </p>
+      <div className="grid grid-cols-1 md:grid-cols-[1fr_300px] gap-5 items-center">
+        <div className="space-y-3">
+          <div>
+            <h1 className="font-display text-[30px] leading-[1.15] font-normal text-[#2B211D]">
+              {t.nav.hotline}
+            </h1>
+            <p className="text-[15.5px] text-[#6B5A52] mt-1">
+              {isSw ? HOTLINE_CONFIG.hoursSw : HOTLINE_CONFIG.hoursEn}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 self-start">
+            <ReadAloudButton language={language} text={availabilityReadText} />
+            <button
+              type="button"
+              onClick={onToggleOutOfHoursDemo}
+              className="min-h-[44px] px-4 py-2 rounded-full border border-[#E6D8CC] bg-[#FFFCF8] text-[#2B211D] hover:border-[#9A4A32] text-sm font-bold"
+            >
+              {outOfHoursDemo
+                ? isSw
+                  ? 'Demo: Hali ya nje ya saa (Bofya kurudi)'
+                  : 'Demo: Out of hours ON (Switch to Open)'
+                : isSw
+                ? 'Demo: Jaribu hali ya nje ya saa'
+                : 'Demo: Simulate out-of-hours'}
+            </button>
+          </div>
         </div>
-        <div className="flex flex-wrap items-center gap-2 self-start">
-          <ReadAloudButton language={language} text={availabilityReadText} />
-          <button
-            type="button"
-            onClick={onToggleOutOfHoursDemo}
-            className="min-h-[44px] px-4 py-2 rounded-full border border-[#E6D8CC] bg-[#FFFCF8] text-[#2B211D] hover:border-[#9A4A32] text-sm font-bold"
-          >
-            {outOfHoursDemo
-              ? isSw
-                ? 'Demo: Hali ya nje ya saa (Bofya kurudi)'
-                : 'Demo: Out of hours ON (Switch to Open)'
-              : isSw
-              ? 'Demo: Jaribu hali ya nje ya saa'
-              : 'Demo: Simulate out-of-hours'}
-          </button>
-        </div>
-      </div>
 
-      {/* Talk to a person card photo */}
-      <SafePhoto
-        src={SAUTILUME_PHOTOS.care}
-        alt={
-          isSw
-            ? 'Mshauri wa afya akisikiliza kwa utulivu'
-            : 'A compassionate Kenyan counsellor listening warmly in conversation'
-        }
-        className="w-full h-52 sm:h-60"
-        roundedClass="rounded-[22px]"
-        imgClassName="object-cover object-top"
-      />
+        {/* Talk to a person card photo */}
+        <SafePhoto
+          src={SAUTILUME_PHOTOS.care}
+          alt={
+            isSw
+              ? 'Mshauri wa afya akisikiliza kwa utulivu'
+              : 'A compassionate Kenyan counsellor listening warmly in conversation'
+          }
+          className="w-full max-w-[360px] md:max-w-none aspect-[4/3] mx-auto md:mx-0"
+          roundedClass="rounded-[22px]"
+          imgClassName="object-cover object-[50%_20%]"
+        />
+      </div>
 
       {/* Availability Status */}
       <section

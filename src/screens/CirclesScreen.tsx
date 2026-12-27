@@ -93,37 +93,39 @@ export const CirclesScreen: React.FC<CirclesScreenProps> = ({
 
   return (
     <div className="space-y-5">
-      <div className="space-y-2">
-        <h1 className="font-display text-[30px] leading-[1.15] font-normal text-[#2B211D]">
-          {isSw ? (
-            <>
-              Miduara ya <em className="italic text-[#9A4A32]">msaada wa rika</em>
-            </>
-          ) : (
-            <>
-              Peer support <em className="italic text-[#9A4A32]">circles</em>
-            </>
-          )}
-        </h1>
-        <p className="text-[15.5px] text-[#6B5A52] leading-[1.5]">
-          {isSw
-            ? 'Vikundi vinavyosimamiwa na wawezeshaji. Hakuna kusambaza au kutoa machapisho nje.'
-            : 'Facilitator-led communities. Forwarding and exporting posts are disabled for everyone’s safety.'}
-        </p>
-      </div>
+      <div className="grid grid-cols-1 md:grid-cols-[1fr_320px] gap-5 items-center">
+        <div className="space-y-2">
+          <h1 className="font-display text-[30px] leading-[1.15] font-normal text-[#2B211D]">
+            {isSw ? (
+              <>
+                Miduara ya <em className="italic text-[#9A4A32]">msaada wa rika</em>
+              </>
+            ) : (
+              <>
+                Peer support <em className="italic text-[#9A4A32]">circles</em>
+              </>
+            )}
+          </h1>
+          <p className="text-[15.5px] text-[#6B5A52] leading-[1.5]">
+            {isSw
+              ? 'Vikundi vinavyosimamiwa na wawezeshaji. Hakuna kusambaza au kutoa machapisho nje.'
+              : 'Facilitator-led communities. Forwarding and exporting posts are disabled for everyone’s safety.'}
+          </p>
+        </div>
 
-      {/* Editorial photo above circles */}
-      <SafePhoto
-        src={SAUTILUME_PHOTOS.journaling}
-        alt={
-          isSw
-            ? 'Mwanamke wa Kenya akiandika kwa utulivu kwenye daftari'
-            : 'A Kenyan woman writing quietly in her notebook in warm light'
-        }
-        className="w-full h-48 sm:h-56"
-        roundedClass="rounded-[22px]"
-        imgClassName="object-cover object-center"
-      />
+        {/* Editorial photo beside header */}
+        <SafePhoto
+          src={SAUTILUME_PHOTOS.journaling}
+          alt={
+            isSw
+              ? 'Mwanamke wa Kenya akiandika kwa utulivu kwenye daftari'
+              : 'A Kenyan woman writing quietly in her notebook in warm light'
+          }
+          className="w-full max-w-[380px] md:max-w-none aspect-[4/3] mx-auto md:mx-0"
+          roundedClass="rounded-[22px]"
+          imgClassName="object-cover object-[50%_30%]"
+        />
+      </div>
 
       {/* Circle Selector Chips */}
       <div className="flex flex-wrap gap-2">

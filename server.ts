@@ -21,7 +21,7 @@ const app = express();
 app.use(express.json({ limit: '1mb' }));
 
 function getAiClient(): GoogleGenAI | null {
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
     return null;
   }
@@ -120,7 +120,10 @@ app.post('/api/companion', async (req, res) => {
     const fullSystemInstruction = `${BASE_COMPANION_SYSTEM_INSTRUCTION}\n\n${langHint}\n\nApp Knowledge Library articles you can cite by exact English or Kiswahili title:\n${LIBRARY_REFERENCE_BLOCK}`;
 
     const recentMessages = messages.slice(-10).filter((m) => m.text && m.text.trim().length > 0);
-    const conversationSteps = recentMessages.map((m) => ({
+    const firstUserIdx = recentMessages.findIndex((m) => m.role === 'user');
+    const orderedMessages =
+      firstUserIdx > 0 ? recentMessages.slice(firstUserIdx) : recentMessages;
+    const conversationSteps = orderedMessages.map((m) => ({
       type: m.role === 'user' ? ('user_input' as const) : ('model_output' as const),
       content: [{ type: 'text' as const, text: String(m.text).slice(0, 2000) }],
     }));
@@ -128,25 +131,34 @@ app.post('/api/companion', async (req, res) => {
     let replyText = '';
     let lastError: unknown = null;
 
-    // Primary: gemini-3.5-flash-lite via Interactions API (sub-second to ~2s response, avoids proxy timeouts)
-    try {
-      const interaction = await withTimeout(
-        ai.interactions.create({
-          model: 'gemini-3.5-flash-lite',
-          input: conversationSteps,
-          system_instruction: fullSystemInstruction,
-          store: false,
-        }),
-        14000,
-        'gemini-3.5-flash-lite'
-      );
-      replyText = extractInteractionText(interaction);
-    } catch (primaryErr) {
-      lastError = primaryErr;
-      console.warn('Primary gemini-3.5-flash-lite call failed:', primaryErr);
+    // Primary: gemini-3.5-flash-lite via Interactions API (fast default, retry once on transient error)
+    for (let attempt = 0; attempt < 2 && !replyText; attempt++) {
+      try {
+        const interaction = await withTimeout(
+          ai.interactions.create({
+            model: 'gemini-3.5-flash-lite',
+            input: conversationSteps,
+            system_instruction: fullSystemInstruction,
+            store: false,
+          }),
+          18000,
+          'gemini-3.5-flash-lite'
+        );
+        replyText = extractInteractionText(interaction);
+      } catch (primaryErr) {
+        lastError = primaryErr;
+        const msg = primaryErr instanceof Error ? primaryErr.message : String(primaryErr);
+        console.warn(`Primary gemini-3.5-flash-lite attempt ${attempt + 1} failed:`, msg);
+        if (/400|401|403|404|API_KEY_INVALID|PERMISSION_DENIED|NOT_FOUND/i.test(msg)) {
+          break;
+        }
+        if (attempt === 0) {
+          await new Promise((r) => setTimeout(r, 350));
+        }
+      }
     }
 
-    // Secondary fallback: gemini-helium via Interactions API with low thinking and timeout
+    // Secondary fallback: gemini-helium via Interactions API with minimal thinking for low latency
     if (!replyText) {
       try {
         const fallbackInteraction = await withTimeout(
@@ -154,10 +166,10 @@ app.post('/api/companion', async (req, res) => {
             model: 'gemini-helium',
             input: conversationSteps,
             system_instruction: fullSystemInstruction,
-            generation_config: { thinking_level: 'low' },
+            generation_config: { thinking_level: 'minimal' },
             store: false,
           }),
-          15000,
+          18000,
           'gemini-helium'
         );
         replyText = extractInteractionText(fallbackInteraction);
@@ -172,6 +184,7 @@ app.post('/api/companion', async (req, res) => {
       const isAuth = /401|403|API_KEY_INVALID|PERMISSION_DENIED/i.test(errMsg);
       const isQuota = /429|RESOURCE_EXHAUSTED/i.test(errMsg);
       const status = isAuth ? 403 : isQuota ? 429 : 502;
+      console.error('Companion failed after primary and fallback:', { status, errMsg });
       const errorText = isAuth
         ? 'API key permission error. Please verify GEMINI_API_KEY in Settings > Secrets.'
         : isQuota

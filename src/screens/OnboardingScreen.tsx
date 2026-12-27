@@ -277,9 +277,9 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
                         ? 'Mwanamke wa Kenya akiwa katika utulivu karibu na dirisha lenye mwanga wa asubuhi'
                         : 'A Kenyan woman pausing calmly by a sunlit window'
                     }
-                    className="w-full h-64 sm:h-72"
+                    className="w-full max-w-[260px] sm:max-w-[280px] aspect-[3/4] mx-auto"
                     roundedClass="rounded-[24px]"
-                    imgClassName="object-cover object-top"
+                    imgClassName="object-cover object-[center_28%]"
                   />
 
                   <div className="space-y-2">

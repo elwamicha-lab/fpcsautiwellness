@@ -79,7 +79,7 @@ export const CompanionScreen: React.FC<CompanionScreenProps> = ({
     setIsSending(true);
 
     const controller = new AbortController();
-    const timeoutId = window.setTimeout(() => controller.abort(), 32000);
+    const timeoutId = window.setTimeout(() => controller.abort(), 45000);
 
     try {
       const response = await fetch('/api/companion', {

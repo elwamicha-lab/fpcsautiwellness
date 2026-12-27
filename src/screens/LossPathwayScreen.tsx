@@ -145,9 +145,9 @@ export const LossPathwayScreen: React.FC<LossPathwayScreenProps> = ({
                 ? 'Mwanamke wa Kenya akiwa na kikombe cha chai karibu na mwanga tulivu'
                 : 'A Kenyan woman resting calmly with warm tea in soft light'
             }
-            className="w-full h-56 sm:h-64"
+            className="w-full max-w-[520px] aspect-[4/3] mx-auto"
             roundedClass="rounded-[22px]"
-            imgClassName="object-cover object-center"
+            imgClassName="object-cover object-[65%_25%]"
           />
 
           <div className="flex items-center justify-between">
@@ -247,9 +247,9 @@ export const LossPathwayScreen: React.FC<LossPathwayScreenProps> = ({
               ? 'Mwanamke wa Kenya akiwa na kikombe cha chai karibu na mwanga tulivu'
               : 'A Kenyan woman resting calmly with warm tea in soft light'
           }
-          className="w-full h-52 sm:h-60"
+          className="w-full max-w-[520px] aspect-[4/3] mx-auto"
           roundedClass="rounded-[20px]"
-          imgClassName="object-cover object-center"
+          imgClassName="object-cover object-[65%_25%]"
         />
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-2">
