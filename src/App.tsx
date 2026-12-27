@@ -638,6 +638,7 @@ export default function App() {
             </span>
           </div>
 
+          <div key={activeScreen} className="spatial-enter space-y-6">
           {activeScreen === 'home' && (
             <HomeScreen
               language={language}
@@ -834,6 +835,7 @@ export default function App() {
           {activeScreen === 'tracker' && (
             <TrackerScreen
               language={language}
+              theme={profile.theme}
               trackingEnabled={trackingEnabled}
               entries={trackerEntries}
               journalEntries={journalEntries}
@@ -920,6 +922,7 @@ export default function App() {
               onQuickExit={() => setQuickExitActive(true)}
             />
           )}
+          </div>
         </main>
       </div>
 

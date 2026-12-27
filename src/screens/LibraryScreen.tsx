@@ -5,6 +5,7 @@ import { LIBRARY_ARTICLES } from '../data/articles';
 import { TRANSLATIONS } from '../config/translations';
 import { BotanicalAccent, CalmEmptyIllustration, CurvedDivider } from '../components/Illustrations';
 import { ReadAloudButton } from '../components/AccessibilityControls';
+import { Tilt3DCard } from '../components/Tilt3DCard';
 
 interface LibraryScreenProps {
   language: Language;
@@ -312,15 +313,16 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
             const isBookmarked = bookmarkedIds.includes(art.id);
             const isOffline = offlineSavedIds.includes(art.id);
             return (
-              <article
+              <Tilt3DCard
                 key={art.id}
-                className="rounded-3xl border p-6 flex flex-col justify-between gap-4"
+                className="rounded-3xl border p-6"
                 style={{
                   backgroundColor: 'var(--theme-surface)',
                   borderColor: 'var(--theme-border)',
                   boxShadow: 'var(--theme-shadow)',
                 }}
               >
+                <article className="h-full flex flex-col justify-between gap-4">
                 <div className="space-y-2.5">
                   <p className="text-sm text-[#5C4752] tabular-nums">
                     {art.readMinutes} min · {isSw ? 'Imepitiwa' : 'Reviewed'} {art.lastReviewed}
@@ -381,7 +383,8 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
                     </button>
                   </div>
                 </div>
-              </article>
+                </article>
+              </Tilt3DCard>
             );
           })}
         </div>

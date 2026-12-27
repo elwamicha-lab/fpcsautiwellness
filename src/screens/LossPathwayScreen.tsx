@@ -22,10 +22,10 @@ import { TRANSLATIONS } from '../config/translations';
 import { LOSS_MOOD_PALETTE } from '../config/theme';
 import {
   BotanicalAccent,
-  BreathingCircle,
   CalmEmptyIllustration,
   CurvedDivider,
 } from '../components/Illustrations';
+import { ThreeBreathingOrb } from '../components/ThreeBreathingOrb';
 import { ReadAloudButton, VoiceInputButton } from '../components/AccessibilityControls';
 
 interface LossPathwayScreenProps {
@@ -264,7 +264,7 @@ export const LossPathwayScreen: React.FC<LossPathwayScreenProps> = ({
         </div>
       </div>
 
-      <BreathingCircle language={language} muted />
+      <ThreeBreathingOrb language={language} muted />
 
       {/* Type of loss & Stage (skippable) */}
       <section className="rounded-3xl border p-6 sm:p-8 space-y-6" style={mutedCardStyle}>

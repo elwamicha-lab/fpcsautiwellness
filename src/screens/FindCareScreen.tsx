@@ -26,6 +26,7 @@ import { INSURANCE_OPTIONS } from '../data/insurers';
 import { TRANSLATIONS } from '../config/translations';
 import { CalmEmptyIllustration, CurvedDivider } from '../components/Illustrations';
 import { VoiceInputButton } from '../components/AccessibilityControls';
+import { Tilt3DCard } from '../components/Tilt3DCard';
 
 interface FindCareScreenProps {
   language: Language;
@@ -489,15 +490,16 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
       {/* Providers List */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {filteredProviders.map((prov) => (
-          <article
+          <Tilt3DCard
             key={prov.id}
-            className="rounded-3xl border p-6 flex flex-col justify-between gap-4"
+            className="rounded-3xl border p-6"
             style={{
               backgroundColor: 'var(--theme-surface)',
               borderColor: 'var(--theme-border)',
               boxShadow: 'var(--theme-shadow)',
             }}
           >
+            <article className="h-full flex flex-col justify-between gap-4">
             <div className="space-y-3">
               <div className="flex items-start justify-between gap-3">
                 <h2 className="text-lg font-semibold text-[#3A2A33] leading-snug">
@@ -584,7 +586,8 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
                 {isSw ? 'Omba rufaa' : 'Request referral'}
               </button>
             </div>
-          </article>
+            </article>
+          </Tilt3DCard>
         ))}
       </div>
 

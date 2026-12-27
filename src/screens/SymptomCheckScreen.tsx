@@ -41,6 +41,7 @@ import {
 import { LIBRARY_ARTICLES } from '../data/articles';
 import { CurvedDivider } from '../components/Illustrations';
 import { ReadAloudButton, VoiceInputButton } from '../components/AccessibilityControls';
+import { Tilt3DCard } from '../components/Tilt3DCard';
 
 interface SymptomCheckScreenProps {
   language: Language;
@@ -194,14 +195,16 @@ export const SymptomCheckScreen: React.FC<SymptomCheckScreenProps> = ({
       </div>
 
       {result ? (
-        <section
-          className="rounded-3xl border p-6 sm:p-7 space-y-6"
+        <Tilt3DCard
+          maxTiltDeg={2.5}
+          className="rounded-3xl border p-6 sm:p-7"
           style={{
             backgroundColor: 'var(--theme-surface)',
             borderColor: 'var(--theme-border)',
             boxShadow: 'var(--theme-shadow)',
           }}
         >
+        <section className="space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div
               className="p-4 rounded-2xl border flex items-start gap-3 flex-1 min-w-[240px]"
@@ -299,6 +302,7 @@ export const SymptomCheckScreen: React.FC<SymptomCheckScreenProps> = ({
             </button>
           </div>
         </section>
+        </Tilt3DCard>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Category Icon Tabs (Period-tracker style) */}

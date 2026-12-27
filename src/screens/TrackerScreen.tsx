@@ -6,6 +6,7 @@ import {
   Language,
   LossPathwayState,
   ScreenId,
+  ThemeChoice,
   TrackerEntry,
 } from '../types/app';
 import { URGENT_PALETTE } from '../config/theme';
@@ -15,10 +16,12 @@ import {
   CircleProgressRing,
   CurvedDivider,
 } from '../components/Illustrations';
+import { ThreeMoodLandscape } from '../components/ThreeMoodLandscape';
 import { ReadAloudButton, VoiceInputButton } from '../components/AccessibilityControls';
 
 interface TrackerScreenProps {
   language: Language;
+  theme?: ThemeChoice;
   trackingEnabled: boolean;
   entries: TrackerEntry[];
   journalEntries: JournalEntry[];
@@ -42,6 +45,7 @@ const JOURNAL_FOLDERS: { id: JournalFolder; en: string; sw: string }[] = [
 
 export const TrackerScreen: React.FC<TrackerScreenProps> = ({
   language,
+  theme = 'warm',
   trackingEnabled,
   entries,
   journalEntries,
@@ -55,6 +59,7 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
   onNavigate,
 }) => {
   const [activeTab, setActiveTab] = useState<'mood' | 'journal'>('mood');
+  const [chartMode, setChartMode] = useState<'3d' | '2d'>('3d');
 
   // Mood / symptom tracker state
   const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
@@ -608,21 +613,51 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
               <h2 className="text-lg font-semibold text-[#3A2A33]">
                 {isSw ? 'Mwenendo wa hisia na maumivu (Siku 30)' : '30-day mood & pain trend'}
               </h2>
-              <div className="flex items-center gap-4 text-sm text-[#5C4752]">
-                <span className="inline-flex items-center gap-2">
-                  <span
-                    className="w-3.5 h-1 rounded-full inline-block"
-                    style={{ backgroundColor: 'var(--theme-accent)' }}
-                  />
-                  {isSw ? 'Maumivu (0–10)' : 'Pain (0–10)'}
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <span
-                    className="w-3.5 h-1 rounded-full inline-block"
-                    style={{ backgroundColor: 'var(--theme-primary)' }}
-                  />
-                  {isSw ? 'Hisia (1–5)' : 'Mood (1–5)'}
-                </span>
+              <div className="flex flex-wrap items-center gap-3">
+                <div
+                  className="inline-flex rounded-full border p-1 bg-[#FBF6F1]"
+                  style={{ borderColor: 'var(--theme-border)' }}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setChartMode('3d')}
+                    className="min-h-[38px] px-3.5 py-1 rounded-full text-xs sm:text-sm font-semibold"
+                    style={{
+                      backgroundColor: chartMode === '3d' ? 'var(--theme-primary)' : 'transparent',
+                      color: chartMode === '3d' ? '#FBF6F1' : '#3A2A33',
+                    }}
+                  >
+                    {isSw ? 'Mandhari ya 3D' : '3D Landscape'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setChartMode('2d')}
+                    className="min-h-[38px] px-3.5 py-1 rounded-full text-xs sm:text-sm font-semibold"
+                    style={{
+                      backgroundColor: chartMode === '2d' ? 'var(--theme-primary)' : 'transparent',
+                      color: chartMode === '2d' ? '#FBF6F1' : '#3A2A33',
+                    }}
+                  >
+                    {isSw ? 'Chati ya 2D' : '2D Chart'}
+                  </button>
+                </div>
+
+                <div className="flex items-center gap-4 text-sm text-[#5C4752]">
+                  <span className="inline-flex items-center gap-2">
+                    <span
+                      className="w-3.5 h-1 rounded-full inline-block"
+                      style={{ backgroundColor: 'var(--theme-accent)' }}
+                    />
+                    {isSw ? 'Maumivu (0–10)' : 'Pain (0–10)'}
+                  </span>
+                  <span className="inline-flex items-center gap-2">
+                    <span
+                      className="w-3.5 h-1 rounded-full inline-block"
+                      style={{ backgroundColor: 'var(--theme-primary)' }}
+                    />
+                    {isSw ? 'Hisia (1–5)' : 'Mood (1–5)'}
+                  </span>
+                </div>
               </div>
             </div>
 
@@ -675,6 +710,8 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
                   {isSw ? 'Hakuna data iliyohifadhiwa bado.' : 'No entries logged yet.'}
                 </p>
               </div>
+            ) : chartMode === '3d' ? (
+              <ThreeMoodLandscape language={language} theme={theme} entries={chartData} />
             ) : (
               <div
                 className="overflow-x-auto rounded-2xl bg-[#FBF6F1] p-3 border"
