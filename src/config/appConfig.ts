@@ -1,5 +1,5 @@
 export const APP_CONFIG = {
-  workingTitle: "AI Compact Women's Health & Community Support",
+  workingTitle: 'FPCSAutiWellness',
   discreetTitle: 'Notes',
   countryDefault: 'Kenya',
   prototypeBanner: {

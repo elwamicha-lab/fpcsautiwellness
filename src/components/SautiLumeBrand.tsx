@@ -33,8 +33,8 @@ export const SautiLumeWordmark: React.FC<{
   <span
     className={`font-display font-semibold tracking-tight leading-none inline-flex items-baseline ${sizeClass} ${className}`}
   >
-    <span className="text-[#2B211D]">Sauti</span>
-    <span className="text-[#9A4A32]">Lume</span>
+    <span className="text-[#2B211D]">FPCSAuti</span>
+    <span className="text-[#9A4A32]">Wellness</span>
   </span>
 );
 

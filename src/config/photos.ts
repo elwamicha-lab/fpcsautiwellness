@@ -6,7 +6,7 @@ import clinicianPhoto from '../assets/images/clinician_1798403978425.jpg';
 import friendsPhoto from '../assets/images/friends_1798403979036.jpg';
 
 /**
- * Client-only registry of editorial photography for SautiLume.
+ * Client-only registry of editorial photography for FPCSAutiWellness.
  * Each photo is used in one slot only. Slots without an image file resolve to
  * null so <SafePhoto /> renders a soft Rose clay (#F1DFD5) panel of the same
  * dimensions instead of a broken image.
