@@ -28,7 +28,6 @@ import { SAUTILUME_PHOTOS } from '../config/photos';
 import { CalmEmptyIllustration, CurvedDivider } from '../components/Illustrations';
 import { SafePhoto } from '../components/SautiLumeBrand';
 import { VoiceInputButton } from '../components/AccessibilityControls';
-import { Tilt3DCard } from '../components/Tilt3DCard';
 
 interface FindCareScreenProps {
   language: Language;
@@ -477,7 +476,7 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
       {/* Providers List */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {filteredProviders.map((prov) => (
-          <Tilt3DCard
+          <div
             key={prov.id}
             className="rounded-[22px] border border-[#E6D8CC] bg-[#FFFCF8] p-6"
           >
@@ -561,7 +560,7 @@ export const FindCareScreen: React.FC<FindCareScreenProps> = ({
               </button>
             </div>
             </article>
-          </Tilt3DCard>
+          </div>
         ))}
       </div>
 

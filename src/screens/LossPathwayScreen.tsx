@@ -24,11 +24,11 @@ import { LOSS_MOOD_PALETTE } from '../config/theme';
 import { SAUTILUME_PHOTOS } from '../config/photos';
 import {
   BotanicalAccent,
+  BreathingCircle,
   CalmEmptyIllustration,
   CurvedDivider,
 } from '../components/Illustrations';
 import { SafePhoto } from '../components/SautiLumeBrand';
-import { ThreeBreathingOrb } from '../components/ThreeBreathingOrb';
 import { ReadAloudButton, VoiceInputButton } from '../components/AccessibilityControls';
 
 interface LossPathwayScreenProps {
@@ -276,7 +276,7 @@ export const LossPathwayScreen: React.FC<LossPathwayScreenProps> = ({
         </div>
       </div>
 
-      <ThreeBreathingOrb language={language} muted />
+      <BreathingCircle language={language} muted />
 
       {/* Type of loss & Stage (skippable) */}
       <section className="rounded-[22px] border p-5 sm:p-7 space-y-5" style={mutedCardStyle}>

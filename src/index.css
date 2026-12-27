@@ -126,10 +126,6 @@
   animation: spatialEnter 200ms ease both;
 }
 
-.card-3d-surface {
-  box-shadow: 0 2px 12px rgba(43, 33, 29, 0.045);
-}
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

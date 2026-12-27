@@ -7,7 +7,6 @@ import { SAUTILUME_PHOTOS } from '../config/photos';
 import { BotanicalAccent, CalmEmptyIllustration, CurvedDivider } from '../components/Illustrations';
 import { SafePhoto } from '../components/SautiLumeBrand';
 import { ReadAloudButton } from '../components/AccessibilityControls';
-import { Tilt3DCard } from '../components/Tilt3DCard';
 
 interface LibraryScreenProps {
   language: Language;
@@ -296,10 +295,9 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
             const isOffline = offlineSavedIds.includes(art.id);
             const showThumb = index < 3;
             return (
-              <Tilt3DCard
+              <div
                 key={art.id}
                 className="rounded-[22px] bg-[#FFFCF8] border border-[#E6D8CC] p-5"
-                maxTiltDeg={2}
               >
                 <article className="h-full flex flex-col justify-between gap-4">
                   <div className="flex items-start gap-3.5">
@@ -367,7 +365,7 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
                     </div>
                   </div>
                 </article>
-              </Tilt3DCard>
+              </div>
             );
           })}
         </div>

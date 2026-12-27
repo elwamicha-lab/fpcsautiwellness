@@ -15,7 +15,6 @@ import {
   CircleProgressRing,
   CurvedDivider,
 } from '../components/Illustrations';
-import { ThreeMoodLandscape } from '../components/ThreeMoodLandscape';
 import { ReadAloudButton, VoiceInputButton } from '../components/AccessibilityControls';
 
 interface TrackerScreenProps {
@@ -58,7 +57,6 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
   onNavigate,
 }) => {
   const [activeTab, setActiveTab] = useState<'mood' | 'journal'>('mood');
-  const [chartMode, setChartMode] = useState<'3d' | '2d'>('3d');
 
   // Mood / symptom tracker state
   const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
@@ -538,42 +536,15 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
               <h2 className="text-[19px] font-semibold text-[#2B211D] font-display">
                 {isSw ? 'Mwenendo wa hisia na maumivu (Siku 30)' : '30-day mood & pain trend'}
               </h2>
-              <div className="flex flex-wrap items-center gap-3">
-                <div className="inline-flex rounded-full border border-[#E6D8CC] p-1 bg-[#F7F1EA]">
-                  <button
-                    type="button"
-                    onClick={() => setChartMode('3d')}
-                    className={`min-h-[38px] px-3.5 py-1 rounded-full text-[13px] font-bold ${
-                      chartMode === '3d'
-                        ? 'bg-[#9A4A32] text-white'
-                        : 'bg-transparent text-[#2B211D]'
-                    }`}
-                  >
-                    {isSw ? 'Mandhari ya 3D' : '3D Landscape'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setChartMode('2d')}
-                    className={`min-h-[38px] px-3.5 py-1 rounded-full text-[13px] font-bold ${
-                      chartMode === '2d'
-                        ? 'bg-[#9A4A32] text-white'
-                        : 'bg-transparent text-[#2B211D]'
-                    }`}
-                  >
-                    {isSw ? 'Chati ya 2D' : '2D Chart'}
-                  </button>
-                </div>
-
-                <div className="flex items-center gap-4 text-[13.5px] text-[#6B5A52]">
-                  <span className="inline-flex items-center gap-2">
-                    <span className="w-3.5 h-1 rounded-full inline-block bg-[#7A3824]" />
-                    {isSw ? 'Maumivu (0–10)' : 'Pain (0–10)'}
-                  </span>
-                  <span className="inline-flex items-center gap-2">
-                    <span className="w-3.5 h-1 rounded-full inline-block bg-[#9A4A32]" />
-                    {isSw ? 'Hisia (1–5)' : 'Mood (1–5)'}
-                  </span>
-                </div>
+              <div className="flex items-center gap-4 text-[13.5px] text-[#6B5A52]">
+                <span className="inline-flex items-center gap-2">
+                  <span className="w-3.5 h-1 rounded-full inline-block bg-[#7A3824]" />
+                  {isSw ? 'Maumivu (0–10)' : 'Pain (0–10)'}
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <span className="w-3.5 h-1 rounded-full inline-block bg-[#9A4A32]" />
+                  {isSw ? 'Hisia (1–5)' : 'Mood (1–5)'}
+                </span>
               </div>
             </div>
 
@@ -620,8 +591,6 @@ export const TrackerScreen: React.FC<TrackerScreenProps> = ({
                   {isSw ? 'Hakuna data iliyohifadhiwa bado.' : 'No entries logged yet.'}
                 </p>
               </div>
-            ) : chartMode === '3d' ? (
-              <ThreeMoodLandscape language={language} theme={theme} entries={chartData} />
             ) : (
               <div className="overflow-x-auto rounded-[18px] bg-[#F7F1EA] p-3 border border-[#E6D8CC]">
                 <svg

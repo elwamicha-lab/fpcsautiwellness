@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import {
   Activity,
   BookOpen,
-  Box,
   Calendar,
   Compass,
   Eye,
@@ -33,9 +32,6 @@ import {
   CurvedDivider,
 } from '../components/Illustrations';
 import { SafePhoto } from '../components/SautiLumeBrand';
-import { ThreeCircleOfCareScene } from '../components/ThreeCircleOfCareScene';
-import { ThreeBreathingOrb } from '../components/ThreeBreathingOrb';
-import { Tilt3DCard } from '../components/Tilt3DCard';
 
 interface HomeScreenProps {
   language: Language;
@@ -61,7 +57,6 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   onNavigate,
 }) => {
   const [customizeOpen, setCustomizeOpen] = useState(false);
-  const [view3D, setView3D] = useState(true);
   const t = TRANSLATIONS[language];
   const isSw = language === 'sw';
 
@@ -108,42 +103,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             <MessageSquareHeart className="w-4 h-4 stroke-[1.75]" />
             <span>{t.nav.companion}</span>
           </button>
-          <button
-            type="button"
-            onClick={() => setView3D((v) => !v)}
-            className="min-h-[44px] px-4 py-2 rounded-full border border-[#E6D8CC] bg-[#F7F1EA] text-[#2B211D] hover:border-[#9A4A32] text-sm font-bold flex items-center gap-2"
-          >
-            <Box className="w-4 h-4 text-[#9A4A32] stroke-[1.75]" />
-            <span>
-              {view3D
-                ? isSw
-                  ? 'Mandhari ya 3D'
-                  : '3D Interactive'
-                : isSw
-                ? 'Mwonekano rahisi'
-                : 'Simple 2D'}
-            </span>
-          </button>
         </div>
       </section>
 
-      {/* Interactive 3D Circle of Care Sanctuary */}
-      {view3D && (
-        <ThreeCircleOfCareScene
-          language={language}
-          theme={profile.theme}
-          lossRecorded={lossState.recorded}
-          displayName={profile.displayName}
-          onNavigate={onNavigate}
-        />
-      )}
-
-      {/* Circle of Care Breathing Exercise (3D Orb when 3D view enabled, 2D fallback option) */}
-      {view3D ? (
-        <ThreeBreathingOrb language={language} muted={lossState.recorded} />
-      ) : (
-        <BreathingCircle language={language} muted={lossState.recorded} />
-      )}
+      {/* Circle of Care Breathing Exercise */}
+      <BreathingCircle language={language} muted={lossState.recorded} />
 
       <CurvedDivider />
 
@@ -213,7 +177,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       {/* 7 Dashboard Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {isVisible('my_journey') && (
-          <Tilt3DCard className={cardClass} maxTiltDeg={2}>
+          <div className={cardClass}>
             <article className="h-full flex flex-col justify-between gap-4">
               <div className="space-y-3">
                 <div className="flex items-start justify-between gap-2">
@@ -286,11 +250,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 )}
               </div>
             </article>
-          </Tilt3DCard>
+          </div>
         )}
 
         {isVisible('upcoming_appointment') && (
-          <Tilt3DCard className={cardClass} maxTiltDeg={2}>
+          <div className={cardClass}>
             <article className="h-full flex flex-col justify-between gap-4">
               <div className="space-y-3">
                 <div className="flex items-start justify-between gap-2">
@@ -343,11 +307,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 <span>{t.nav.findCare}</span>
               </button>
             </article>
-          </Tilt3DCard>
+          </div>
         )}
 
         {isVisible('recommended_reading') && (
-          <Tilt3DCard className={cardClass} maxTiltDeg={2}>
+          <div className={cardClass}>
             <article className="h-full flex flex-col justify-between gap-4">
               <div className="space-y-3">
                 <SafePhoto
@@ -388,11 +352,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 {isSw ? 'Soma makala' : 'Read article'}
               </button>
             </article>
-          </Tilt3DCard>
+          </div>
         )}
 
         {isVisible('my_circles') && (
-          <Tilt3DCard className={cardClass} maxTiltDeg={2}>
+          <div className={cardClass}>
             <article className="h-full flex flex-col justify-between gap-4">
               <div className="space-y-3">
                 <SafePhoto
@@ -441,11 +405,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 {t.nav.circles}
               </button>
             </article>
-          </Tilt3DCard>
+          </div>
         )}
 
         {isVisible('new_messages') && (
-          <Tilt3DCard className={cardClass} maxTiltDeg={2}>
+          <div className={cardClass}>
             <article className="h-full flex flex-col justify-between gap-4">
               <div className="space-y-3">
                 <div className="flex items-start justify-between gap-2">
@@ -483,11 +447,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 {isSw ? 'Fungua miduara' : 'Open circles'}
               </button>
             </article>
-          </Tilt3DCard>
+          </div>
         )}
 
         {isVisible('available_support') && (
-          <Tilt3DCard className={cardClass} maxTiltDeg={2}>
+          <div className={cardClass}>
             <article className="h-full flex flex-col justify-between gap-4">
               <div className="space-y-3">
                 <SafePhoto
@@ -527,14 +491,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 {t.nav.hotline}
               </button>
             </article>
-          </Tilt3DCard>
+          </div>
         )}
 
         {isVisible('next_steps') && (
-          <Tilt3DCard
-            className="rounded-[22px] border border-[#E6D8CC] bg-[#F1DFD5] p-5 md:col-span-2 lg:col-span-3"
-            maxTiltDeg={1.5}
-          >
+          <div className="rounded-[22px] border border-[#E6D8CC] bg-[#F1DFD5] p-5 md:col-span-2 lg:col-span-3">
             <article className="h-full flex flex-col justify-between gap-4">
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-3">
@@ -603,7 +564,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 </button>
               </div>
             </article>
-          </Tilt3DCard>
+          </div>
         )}
       </div>
     </div>
