@@ -181,7 +181,7 @@ export const LossPathwayScreen: React.FC<LossPathwayScreenProps> = ({
               className="flex-1 min-h-[50px] px-6 py-3 rounded-full text-[#FBF6F1] text-base font-semibold"
               style={{ backgroundColor: LOSS_MOOD_PALETTE.primary }}
             >
-              {isSw ? 'Ndiyo, nionyeshe msaada wa upole' : 'Yes, enter gentle loss support'}
+              {isSw ? 'Ndiyo, nionyeshe msaada wa kupoteza mimba' : 'Yes, enter loss support space'}
             </button>
             <button
               type="button"
@@ -345,7 +345,7 @@ export const LossPathwayScreen: React.FC<LossPathwayScreenProps> = ({
             {(
               [
                 { id: 'keep_private', en: 'Keep it privately', sw: 'Hifadhi kwa siri' },
-                { id: 'gentle_reminder', en: 'Set a gentle reminder', sw: 'Weka ukumbusho wa upole' },
+                { id: 'gentle_reminder', en: 'Set a quiet reminder', sw: 'Weka ukumbusho wa siri' },
                 { id: 'delete', en: 'Delete it completely', sw: 'Futa kabisa' },
               ] as { id: Exclude<DueDateChoice, null>; en: string; sw: string }[]
             ).map((opt) => {
@@ -377,7 +377,7 @@ export const LossPathwayScreen: React.FC<LossPathwayScreenProps> = ({
             lossState.dueDateChoice === 'gentle_reminder') && (
             <div className="max-w-xs space-y-1.5 pt-1">
               <label htmlFor="loss-due-date" className="block text-sm text-[#5B5263]">
-                {isSw ? 'Tarehe (kwa faragha yako)' : 'Date (held gently for you)'}
+                {isSw ? 'Tarehe (kwa faragha yako)' : 'Date (kept private for you)'}
               </label>
               <input
                 id="loss-due-date"

@@ -76,7 +76,7 @@ const PATHWAY_COPY: Record<
     subtitleEn:
       'It was never your fault. Seeking hospital care within 72 hours allows access to HIV prevention (PEP), emergency contraception, and caring trauma support—even if you are not ready to report to police.',
     subtitleSw:
-      'Si kosa lako kamwe. Kufika hospitalini ndani ya saa 72 kunasaidia kupata dawa za kuzuia VVU (PEP), huduma ya dharura, na ushauri wa upole—hata kama hauko tayari kuripoti polisi bado.',
+      'Si kosa lako kamwe. Kufika hospitalini ndani ya saa 72 kunasaidia kupata dawa za kuzuia VVU (PEP), huduma ya dharura, na ushauri wenye huruma—hata kama hauko tayari kuripoti polisi bado.',
   },
 };
 

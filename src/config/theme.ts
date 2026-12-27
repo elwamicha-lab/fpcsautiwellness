@@ -26,7 +26,7 @@ export const APP_THEMES: Record<ThemeChoice, AppThemeTokens> = {
   warm: {
     id: 'warm',
     labelEn: 'Warm',
-    labelSw: 'Joto la Upole',
+    labelSw: 'Rangi za Joto',
     descriptionEn: 'Warm cream, blush, plum, terracotta and sage',
     descriptionSw: 'Kirimu ya joto, waridi hafifu, plamu, udongo mwekundu na sage',
     bg: '#FBF6F1',

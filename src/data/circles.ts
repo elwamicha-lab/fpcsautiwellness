@@ -95,7 +95,7 @@ export const CIRCLES_DATA: CircleDefinition[] = [
     guidelinesSw: [
       'Heshimu faragha; hakuna picha za skrini au kusambaza nje.',
       'Shiriki kilichokusaidia kuzungumza na daktari, si maagizo ya dawa.',
-      'Karibisha hatua zote za kukoma kwa hedhi kwa upole.',
+      'Karibisha hatua zote za kukoma kwa hedhi kwa heshima.',
     ],
     hideableTopics: [
       { id: 'sleep_fatigue', labelEn: 'Severe insomnia', labelSw: 'Ukosefu mkali wa usingizi' },

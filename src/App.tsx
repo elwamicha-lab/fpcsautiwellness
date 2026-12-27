@@ -108,7 +108,7 @@ const INITIAL_LOSS_STATE: LossPathwayState = {
     {
       id: 'rem-init-1',
       title: 'Quiet evening note',
-      content: 'Taking one gentle breath at a time today.',
+      content: 'Taking one steady breath at a time today.',
       createdAt: '2026-12-18',
       visibility: 'private',
     },

@@ -10,7 +10,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const BASE_COMPANION_SYSTEM_INSTRUCTION =
-  "You are a warm, non-judgemental companion for adult women in Kenya dealing with menstrual, hormonal, fertility, pregnancy, pregnancy-loss, abortion-recovery, postpartum and menopause experiences, and the emotions that come with them. Reply in the user's language (English or Kiswahili). Use plain, short sentences. You never diagnose, never prescribe or suggest doses, and never tell anyone to change prescribed treatment. You never shame or judge anyone for abortion, pregnancy loss or fertility decisions, and never suggest a loss was her fault. You do not give instructions for unsafe procedures or unregulated remedies; you point to safe, lawful care, including post-abortion care. If someone describes urgent symptoms, GBV, sexual violence, or thoughts of suicide or self-harm, tell her to seek urgent care now and to use the Get help now button. Encourage seeing a qualified health professional for anything needing assessment. Offer to connect her with a person or her support circle when it would help. Base health facts on the app's library articles where possible and mention which article.";
+  "You are a warm, non-judgemental companion for adult women in Kenya dealing with menstrual, hormonal, fertility, pregnancy, pregnancy-loss, abortion-recovery, postpartum and menopause experiences, and the emotions that come with them. Reply in the user's language (English or Kiswahili). Use plain, short sentences and plain text only—never invent URLs, markdown links, or include internal article IDs like [art-xyz]. Vary your wording naturally and avoid overusing words like 'gentle', 'gently', or 'upole'. You never diagnose, never prescribe or suggest doses, and never tell anyone to change prescribed treatment. You never shame or judge anyone for abortion, pregnancy loss or fertility decisions, and never suggest a loss was her fault. You do not give instructions for unsafe procedures or unregulated remedies; you point to safe, lawful care, including post-abortion care. If someone describes urgent symptoms, GBV, sexual violence, or thoughts of suicide or self-harm, tell her to seek urgent care now and to use the Get help now button. Encourage seeing a qualified health professional for anything needing assessment. Offer to connect her with a person or her support circle when it would help. Base health facts on the app's library articles where possible and mention the exact article title.";
 
 const LIBRARY_REFERENCE_BLOCK = LIBRARY_ARTICLES.map(
   (art) =>
@@ -35,21 +35,19 @@ function extractInteractionText(interaction: unknown): string {
   if (!interaction || typeof interaction !== 'object') return '';
   const record = interaction as {
     output_text?: unknown;
-    outputs?: Array<{ type?: string; text?: string; content?: Array<{ text?: string }> }>;
+    steps?: Array<{ type?: string; content?: Array<{ type?: string; text?: string }> }>;
   };
 
   if (typeof record.output_text === 'string' && record.output_text.trim()) {
     return record.output_text.trim();
   }
 
-  if (Array.isArray(record.outputs)) {
+  if (Array.isArray(record.steps)) {
     const parts: string[] = [];
-    for (const out of record.outputs) {
-      if (typeof out?.text === 'string' && out.text.trim()) {
-        parts.push(out.text.trim());
-      } else if (Array.isArray(out?.content)) {
-        for (const c of out.content) {
-          if (typeof c?.text === 'string' && c.text.trim()) {
+    for (const step of record.steps) {
+      if (step?.type === 'model_output' && Array.isArray(step.content)) {
+        for (const c of step.content) {
+          if (c?.type === 'text' && typeof c.text === 'string' && c.text.trim()) {
             parts.push(c.text.trim());
           }
         }
@@ -59,6 +57,21 @@ function extractInteractionText(interaction: unknown): string {
   }
 
   return '';
+}
+
+function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error(`${label} timed out after ${ms}ms`)), ms);
+    promise
+      .then((val) => {
+        clearTimeout(timer);
+        resolve(val);
+      })
+      .catch((err) => {
+        clearTimeout(timer);
+        reject(err);
+      });
+  });
 }
 
 app.post('/api/companion', async (req, res) => {
@@ -113,41 +126,60 @@ app.post('/api/companion', async (req, res) => {
     }));
 
     let replyText = '';
+    let lastError: unknown = null;
 
+    // Primary: gemini-3.5-flash-lite via Interactions API (sub-second to ~2s response, avoids proxy timeouts)
     try {
-      const interaction = await ai.interactions.create({
-        model: 'gemini-helium',
-        input: conversationSteps,
-        system_instruction: fullSystemInstruction,
-        store: false,
-      });
+      const interaction = await withTimeout(
+        ai.interactions.create({
+          model: 'gemini-3.5-flash-lite',
+          input: conversationSteps,
+          system_instruction: fullSystemInstruction,
+          store: false,
+        }),
+        14000,
+        'gemini-3.5-flash-lite'
+      );
       replyText = extractInteractionText(interaction);
-    } catch (interactionErr) {
-      console.warn('Interactions multi-turn call fell back:', interactionErr);
+    } catch (primaryErr) {
+      lastError = primaryErr;
+      console.warn('Primary gemini-3.5-flash-lite call failed:', primaryErr);
     }
 
-    // Secondary fallback to standard generateContent if Interactions API returned blank or rejected turn replay
+    // Secondary fallback: gemini-helium via Interactions API with low thinking and timeout
     if (!replyText) {
-      const transcript = recentMessages
-        .map((m) => `${m.role === 'user' ? 'User' : 'Companion'}: ${m.text.slice(0, 1500)}`)
-        .join('\n\n');
-      const fallbackRes = await ai.models.generateContent({
-        model: 'gemini-2.5-flash',
-        contents: transcript || latestUserMsg.text,
-        config: {
-          systemInstruction: fullSystemInstruction,
-        },
-      });
-      replyText = fallbackRes.text?.trim() || '';
+      try {
+        const fallbackInteraction = await withTimeout(
+          ai.interactions.create({
+            model: 'gemini-helium',
+            input: conversationSteps,
+            system_instruction: fullSystemInstruction,
+            generation_config: { thinking_level: 'low' },
+            store: false,
+          }),
+          15000,
+          'gemini-helium'
+        );
+        replyText = extractInteractionText(fallbackInteraction);
+      } catch (fallbackErr) {
+        lastError = fallbackErr;
+        console.warn('Secondary gemini-helium fallback failed:', fallbackErr);
+      }
     }
 
     if (!replyText) {
-      res.status(502).json({
-        error:
-          language === 'sw'
-            ? 'Msaidizi hakuweza kutoa jibu sasa hivi.'
-            : 'The companion could not form a reply right now.',
-      });
+      const errMsg = lastError instanceof Error ? lastError.message : '';
+      const isAuth = /401|403|API_KEY_INVALID|PERMISSION_DENIED/i.test(errMsg);
+      const isQuota = /429|RESOURCE_EXHAUSTED/i.test(errMsg);
+      const status = isAuth ? 403 : isQuota ? 429 : 502;
+      const errorText = isAuth
+        ? 'API key permission error. Please verify GEMINI_API_KEY in Settings > Secrets.'
+        : isQuota
+        ? 'Rate limit reached right now. Please wait a moment and try again.'
+        : language === 'sw'
+        ? 'Msaidizi hakuweza kutoa jibu sasa hivi. Tafadhali jaribu tena au piga simu ya msaada.'
+        : 'The companion could not respond in time right now. Please try again or reach a counsellor below.';
+      res.status(status).json({ error: errorText });
       return;
     }
 

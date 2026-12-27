@@ -297,7 +297,7 @@ export const CirclesScreen: React.FC<CirclesScreenProps> = ({
               placeholder={
                 isSw
                   ? `Shiriki kwa jina la ${displayName}...`
-                  : `Share gently as ${displayName}...`
+                  : `Share as ${displayName}...`
               }
               className="w-full p-4 rounded-2xl border bg-[#FBF6F1] text-base text-[#3A2A33]"
               style={{ borderColor }}

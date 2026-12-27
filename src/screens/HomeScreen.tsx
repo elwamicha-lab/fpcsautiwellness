@@ -269,8 +269,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 <div className="space-y-1.5">
                   <p className="text-base text-[#3A2A33] font-semibold">
                     {isSw
-                      ? 'Katika nafasi ya upole ya kupona baada ya kupoteza'
-                      : 'Gentle recovery and remembrance space active'}
+                      ? 'Katika nafasi tulivu ya kupona baada ya kupoteza'
+                      : 'Quiet recovery and remembrance space active'}
                   </p>
                   <p className="text-base text-[#5C4752] leading-relaxed">
                     {isSw

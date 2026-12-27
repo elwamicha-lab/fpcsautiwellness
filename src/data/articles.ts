@@ -155,8 +155,8 @@ export const LIBRARY_ARTICLES: LibraryArticle[] = [
     id: 'art-pcos',
     topic: 'menstrual_hormonal',
     lifeStage: 'reproductive',
-    titleEn: 'Living with PCOS: irregular cycles, hormones, and gentle next steps',
-    titleSw: 'Kuishi na PCOS: hedhi isiyo ya kawaida, homoni, na hatua za upole',
+    titleEn: 'Living with PCOS: irregular cycles, hormones, and practical next steps',
+    titleSw: 'Kuishi na PCOS: hedhi isiyo ya kawaida, homoni, na hatua za vitendo',
     summaryEn:
       'Practical facts on polycystic ovary syndrome, diagnosis checks, and everyday management without shame.',
     summarySw:
@@ -288,9 +288,9 @@ export const LIBRARY_ARTICLES: LibraryArticle[] = [
     titleEn: 'Grief after loss: navigating anniversaries, family questions, and silence',
     titleSw: 'Huzuni baada ya kupoteza: kukabiliana na kumbukumbu, maswali ya familia, na ukimya',
     summaryEn:
-      'Gentle ways to protect your peace, handle well-meaning but painful comments, and honour your loss privately.',
+      'Quiet ways to protect your peace, handle well-meaning but painful comments, and honour your loss privately.',
     summarySw:
-      'Njia za upole za kulinda amani yako, kukabiliana na maswali yanayoumiza, na kuheshimu kumbukumbu yako kwa faragha.',
+      'Njia tulivu za kulinda amani yako, kukabiliana na maswali yanayoumiza, na kuheshimu kumbukumbu yako kwa faragha.',
     bodyEn: [
       'Grief does not follow a neat calendar. Some days feel lighter, and then a due date, family gathering, or casual question brings the ache right back.',
       'It is okay to set boundaries: you do not owe anyone an explanation of your body or your timeline. A simple "We are focusing on healing right now" is enough.',

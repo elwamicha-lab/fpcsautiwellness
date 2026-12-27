@@ -276,7 +276,7 @@ export const BreathingCircle: React.FC<{ language: Language; muted?: boolean }> 
     : phase === 'in'
     ? isSw
       ? 'Vuta pumzi polepole'
-      : 'Breathe in gently'
+      : 'Breathe in slowly'
     : phase === 'hold'
     ? isSw
       ? 'Tulia kidogo'

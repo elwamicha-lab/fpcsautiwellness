@@ -50,7 +50,7 @@ const MANUAL_SECTIONS: ManualSection[] = [
     ],
     stepsSw: [
       'Chagua Kiingereza au Kiswahili kwanza. Unaweza kubadilisha lugha kwenye skrini yoyote.',
-      'Weka tarehe yako ya kuzaliwa. Walio chini ya miaka 18 huona ujumbe wa upole ukieleza programu ni ya watu wazima na mzazi au mlezi anahitaji kushirikishwa, pamoja na Laini ya Msaada kwa Watoto (PLACEHOLDER - VERIFY), na hawaruhusiwi kufungua skrini nyingine.',
+      'Weka tarehe yako ya kuzaliwa. Walio chini ya miaka 18 huona ujumbe wenye heshima ukieleza programu ni ya watu wazima na mzazi au mlezi anahitaji kushirikishwa, pamoja na Laini ya Msaada kwa Watoto (PLACEHOLDER - VERIFY), na hawaruhusiwi kufungua skrini nyingine.',
       'Kubali Masharti na Faragha, kisha chagua kando iwapo unakubali kuhifadhi taarifa nyeti za afya.',
       'Chagua jina bandia na ishara ya mmea — hatuombi picha ya uso, anwani kamili, wala eneo la GPS.',
       'Chagua kaunti yako (kaunti zote 47 za Kenya) na mji wako, kisha chagua msaada unaotaka.',
@@ -103,11 +103,11 @@ const MANUAL_SECTIONS: ManualSection[] = [
     titleEn: '4. AI Companion – Not a Doctor',
     titleSw: '4. Msaidizi wa AI – Si Daktari',
     summaryEn: 'Have a warm, judgement-free conversation in English or Kiswahili, with voice input and read-aloud support.',
-    summarySw: 'Zungumza kwa upole na bila hukumu kwa Kiingereza au Kiswahili, ukitumia sauti au kusikiliza majibu.',
+    summarySw: 'Zungumza kwa uhuru na bila hukumu kwa Kiingereza au Kiswahili, ukitumia sauti au kusikiliza majibu.',
     stepsEn: [
       'Before any message is sent, the app checks it against the local urgent safety rules first.',
       'You can speak using the microphone button or have any assistant reply read aloud.',
-      'If the companion cannot reach the server, it shows a gentle helpline fallback message with "Talk to a person" and "Get help now" buttons.',
+      'If the companion cannot reach the server, it shows a helpline fallback message with "Talk to a person" and "Get help now" buttons.',
       'Use "New private chat" or "Delete chat" anytime to clear the conversation.',
     ],
     stepsSw: [
@@ -145,17 +145,17 @@ const MANUAL_SECTIONS: ManualSection[] = [
     titleEn: '6. Pregnancy Loss Pathway',
     titleSw: '6. Msaada Baada ya Kupoteza Mimba',
     summaryEn: 'Skippable, trauma-informed support that protects you from pregnancy content.',
-    summarySw: 'Msaada wa upole unaoweza kurukwa na unaoondoa maudhui yote ya ujauzito.',
+    summarySw: 'Msaada tulivu unaoweza kurukwa na unaoondoa maudhui yote ya ujauzito.',
     stepsEn: [
       'Every question—including loss type and current stage—is optional and can be skipped.',
       'Recording a loss immediately removes all pregnancy-progress content and reminders across the entire app.',
-      'Choose what to do with your due date: keep it privately, set a gentle reminder, or delete it completely.',
+      'Choose what to do with your due date: keep it privately, set a quiet reminder, or delete it completely.',
       'Use "Read aloud" for quiet audio reading and write private remembrance notes by typing or using voice input.',
     ],
     stepsSw: [
       'Kila swali—ikiwemo aina ya kupoteza na hatua yako—ni la hiari na linaweza kurukwa.',
       'Ukirekodi kupoteza mimba, maudhui yote ya ujauzito huondolewa mara moja kwenye programu nzima.',
-      'Chagua cha kufanya na tarehe iliyotarajiwa: hifadhi kwa siri, weka ukumbusho wa upole, au futa kabisa.',
+      'Chagua cha kufanya na tarehe iliyotarajiwa: hifadhi kwa siri, weka ukumbusho wa siri, au futa kabisa.',
       'Tumia "Soma kwa sauti" au uandike kumbukumbu za siri kwa kuandika au kipaza sauti.',
     ],
     targetScreen: 'loss',

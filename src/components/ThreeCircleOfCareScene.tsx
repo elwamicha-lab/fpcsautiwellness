@@ -62,7 +62,7 @@ const CARE_STATIONS: StationMeta[] = [
     titleEn: 'AI Companion',
     titleSw: 'Msaidizi wa AI',
     descEn: 'Warm, judgement-free support in English or Kiswahili.',
-    descSw: 'Msaada wa upole bila hukumu kwa Kiingereza au Kiswahili.',
+    descSw: 'Msaada wenye huruma bila hukumu kwa Kiingereza au Kiswahili.',
     ctaEn: 'Open companion',
     ctaSw: 'Fungua msaidizi',
     angleRad: -Math.PI * 0.43,
@@ -110,7 +110,7 @@ const CARE_STATIONS: StationMeta[] = [
     titleEn: 'Loss support',
     titleSw: 'Msaada wa kupoteza',
     descEn: 'Quiet, skippable care and private remembrance notes.',
-    descSw: 'Msaada wa upole unaoweza kurukwa na kumbukumbu za siri.',
+    descSw: 'Msaada tulivu unaoweza kurukwa na kumbukumbu za siri.',
     ctaEn: 'Open space',
     ctaSw: 'Fungua nafasi',
     angleRad: Math.PI * 0.72,
@@ -892,7 +892,7 @@ export const ThreeCircleOfCareScene: React.FC<ThreeCircleOfCareSceneProps> = ({
           <p className="text-base text-[#5C4752]">
             {isSw
               ? 'Chagua huduma unayohitaji leo kwa kubofya kadi zilizo hapa chini.'
-              : 'Choose any care station below to move gently at your pace.'}
+              : 'Choose any care station below to move at your own pace.'}
           </p>
         </div>
         <HomeCircleIllustration className="w-44 h-28 shrink-0" />
@@ -1025,7 +1025,7 @@ export const ThreeCircleOfCareScene: React.FC<ThreeCircleOfCareSceneProps> = ({
                         : breathPhase === 'hold'
                         ? isSw
                           ? 'Tulia'
-                          : 'Hold gently'
+                          : 'Pause and hold'
                         : isSw
                         ? 'Toa pumzi'
                         : 'Breathe out'}

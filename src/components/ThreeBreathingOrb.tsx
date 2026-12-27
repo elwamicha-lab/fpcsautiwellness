@@ -323,7 +323,7 @@ export const ThreeBreathingOrb: React.FC<ThreeBreathingOrbProps> = ({
     : phase === 'in'
     ? isSw
       ? 'Vuta pumzi polepole...'
-      : 'Breathe in gently...'
+      : 'Breathe in slowly...'
     : phase === 'hold'
     ? isSw
       ? 'Tulia kidogo...'
@@ -381,8 +381,8 @@ export const ThreeBreathingOrb: React.FC<ThreeBreathingOrbProps> = ({
           >
             {pace === 'gentle'
               ? isSw
-                ? 'Mwendo: Wa upole (10s)'
-                : 'Pace: Gentle (10s)'
+                ? 'Mwendo: Wa kawaida (10s)'
+                : 'Pace: Steady (10s)'
               : isSw
               ? 'Mwendo: Mrefu (14s)'
               : 'Pace: Deep (14s)'}

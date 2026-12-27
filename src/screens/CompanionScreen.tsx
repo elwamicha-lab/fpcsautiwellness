@@ -41,13 +41,17 @@ export const CompanionScreen: React.FC<CompanionScreenProps> = ({
   const t = TRANSLATIONS[language];
   const isSw = language === 'sw';
 
-  const createFallbackAssistantMessage = (): CompanionMessage => ({
+  const createFallbackAssistantMessage = (reason?: string): CompanionMessage => ({
     id: `a-fallback-${Date.now()}`,
     role: 'assistant',
     isFallback: true,
     text: isSw
-      ? `Samahani, msaidizi wa AI hakuweza kujibu sasa hivi. Hauko peke yako — unaweza kuzungumza na mshauri wa kibinadamu au kupiga laini ya msaada (${PHONE_NUMBERS.talkToPersonHotline}).`
-      : `I am sorry, the AI companion could not respond right now. You do not have to carry this alone — you can talk directly with a trained Kenyan counsellor or call our helpline (${PHONE_NUMBERS.talkToPersonHotline}).`,
+      ? `${
+          reason ? `${reason} ` : 'Samahani, msaidizi wa AI hakuweza kujibu sasa hivi. '
+        }Hauko peke yako — unaweza kuzungumza na mshauri wa kibinadamu au kupiga laini ya msaada (${PHONE_NUMBERS.talkToPersonHotline}).`
+      : `${
+          reason ? `${reason} ` : 'I am sorry, the AI companion could not respond right now. '
+        }You do not have to carry this alone — you can talk directly with a trained Kenyan counsellor or call our helpline (${PHONE_NUMBERS.talkToPersonHotline}).`,
     timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
   });
 
@@ -74,10 +78,14 @@ export const CompanionScreen: React.FC<CompanionScreenProps> = ({
     setInput('');
     setIsSending(true);
 
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 32000);
+
     try {
       const response = await fetch('/api/companion', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
         body: JSON.stringify({
           language,
           messages: nextMessages
@@ -86,15 +94,18 @@ export const CompanionScreen: React.FC<CompanionScreenProps> = ({
         }),
       });
 
-      const data = (await response.json()) as {
-        redFlagIds?: string[];
-        reply?: string;
-        referencedArticleIds?: string[];
-        error?: string;
-      };
+      const contentType = response.headers.get('content-type') || '';
+      const data = contentType.includes('application/json')
+        ? ((await response.json()) as {
+            redFlagIds?: string[];
+            reply?: string;
+            referencedArticleIds?: string[];
+            error?: string;
+          })
+        : { error: undefined, redFlagIds: undefined, reply: undefined, referencedArticleIds: undefined };
 
       if (!response.ok) {
-        onUpdateMessages([...nextMessages, createFallbackAssistantMessage()]);
+        onUpdateMessages([...nextMessages, createFallbackAssistantMessage(data.error)]);
         return;
       }
 
@@ -106,7 +117,7 @@ export const CompanionScreen: React.FC<CompanionScreenProps> = ({
 
       const cleanReply = data.reply?.trim();
       if (!cleanReply) {
-        onUpdateMessages([...nextMessages, createFallbackAssistantMessage()]);
+        onUpdateMessages([...nextMessages, createFallbackAssistantMessage(data.error)]);
         return;
       }
 
@@ -118,9 +129,20 @@ export const CompanionScreen: React.FC<CompanionScreenProps> = ({
         referencedArticleIds: data.referencedArticleIds ?? [],
       };
       onUpdateMessages([...nextMessages, botMsg]);
-    } catch {
-      onUpdateMessages([...nextMessages, createFallbackAssistantMessage()]);
+    } catch (err) {
+      const timedOut = err instanceof DOMException && err.name === 'AbortError';
+      onUpdateMessages([
+        ...nextMessages,
+        createFallbackAssistantMessage(
+          timedOut
+            ? isSw
+              ? 'Muunganisho umechukua muda mrefu sana kujibu.'
+              : 'The connection took too long to respond.'
+            : undefined
+        ),
+      ]);
     } finally {
+      window.clearTimeout(timeoutId);
       setIsSending(false);
     }
   };
